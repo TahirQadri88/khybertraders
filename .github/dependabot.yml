@@ -1,0 +1,14 @@
+version: 2
+updates:
+  # scripts/requirements.txt pins the page generator's dependencies exactly
+  # (see that file's header for why) -- let Dependabot open PRs to bump
+  # them deliberately, instead of letting any of them float unpinned again.
+  - package-ecosystem: "pip"
+    directory: "/scripts"
+    schedule:
+      interval: "weekly"
+
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"
