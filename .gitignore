@@ -1,3 +1,9 @@
 __pycache__/
 *.pyc
 .pytest_cache/
+
+# Firebase CLI local debug output -- not build output, never meant to be
+# committed (one was accidentally checked in from a Windows machine).
+firebase-debug.log
+*-debug.log
+.firebase/
