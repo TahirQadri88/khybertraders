@@ -36,7 +36,13 @@ jobs:
         # google-api-core below the broken release does. Neither pin
         # conflicts with firebase-admin's own requirements (verified with a
         # dry-run install).
-        run: pip install firebase-admin "google-api-core<2.35.0" "google-cloud-firestore<2.29.0" pillow
+        run: pip install firebase-admin "google-api-core<2.35.0" "google-cloud-firestore<2.29.0" pillow pytest
+
+      - name: Test Generator Helpers
+        # Pure functions only (slug/title/price formatting, icon mapping) --
+        # no network or Firestore credentials needed. Fails the run before
+        # any Firestore fetch or commit happens if one of these regresses.
+        run: python -m pytest scripts/ -q
 
       - name: Generate Product & Category Pages
         env:
