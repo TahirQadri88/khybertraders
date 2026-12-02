@@ -49,6 +49,13 @@ jobs:
           FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
         run: python scripts/generate_pages.py
 
+      - name: Validate Generated Output
+        # Structural sanity check on what the generator just wrote (valid
+        # JSON/XML, matching slugs, no truncated/malformed HTML) -- catches
+        # a broken generator run here, before it's committed and deployed,
+        # instead of shipping bad output straight to production.
+        run: python scripts/validate_output.py
+
       - name: Commit and Push Changes
         id: commit
         run: |
