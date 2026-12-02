@@ -6,7 +6,6 @@
       "**/.*",
       "firestore.rules",
       "storage.rules",
-      "cloudbuild.yaml",
       "README.md"
     ],
     "headers": [

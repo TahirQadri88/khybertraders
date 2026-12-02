@@ -859,6 +859,12 @@ function updateSlugPreview() {
         slug ? `Link: animalhealth.pk/s/${slug}.html` : '';
 }
 
+// Must stay identical to getCleanSlug() in assets/cart.js and
+// get_clean_slug() in scripts/pagegen_helpers.py -- this page can't just
+// load cart.js instead (both call firebase.initializeApp() at module
+// scope, so loading both throws a duplicate-app error), so this copy is
+// checked against the other two by scripts/test_js_python_parity.py
+// instead of being physically merged.
 function getCleanSlug(name) {
     if (!name) return '';
     return name.toLowerCase()

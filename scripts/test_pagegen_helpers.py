@@ -1,0 +1,127 @@
+"""Tests for the pure helpers in pagegen_helpers.py.
+
+Run with: python -m pytest scripts/ -q
+(No Firestore credentials or network access needed — these are the only
+pure, dependency-free functions in the generator, split out specifically
+so they can be tested in isolation. See CLAUDE.md / repo history for two
+real production bugs this module's edge cases are regression tests for:
+a trailing-hyphen slug from a product name ending in an emoji flag, and
+a slug/filename mismatch from a product rename.)
+"""
+from pagegen_helpers import (
+    get_clean_slug,
+    parse_price_num,
+    cat_title,
+    truncate_meta,
+    cld_optimize,
+    icon_for,
+)
+
+
+class TestGetCleanSlug:
+    def test_basic_name(self):
+        assert get_clean_slug("Heavy Gold 5 in 1 Powder 20kg") == "heavy-gold-5-in-1-powder-20kg"
+
+    def test_ampersand_becomes_and(self):
+        assert get_clean_slug("Feed Premix & Minerals Mixture") == "feed-premix-and-minerals-mixture"
+
+    def test_trailing_emoji_flag_leaves_trailing_hyphen(self):
+        # Regression test: "Dilphes (HS Vaccine) 100ml Spain 🇪🇸" produced
+        # the live slug "dilphes-hs-vaccine-100ml-spain-" (trailing hyphen,
+        # no 404) because the flag emoji is stripped as a non a-z0-9 char
+        # but the space before it already became a hyphen. Any change to
+        # this function must keep producing that same slug for this name,
+        # since it's what the live product page is actually named.
+        assert get_clean_slug("Dilphes (HS Vaccine) 100ml Spain 🇪🇸") == "dilphes-hs-vaccine-100ml-spain-"
+
+    def test_parentheses_are_stripped_not_replaced(self):
+        assert get_clean_slug("Royal CAINA (R) Original Steel Needles") == "royal-caina-r-original-steel-needles"
+
+    def test_multiple_spaces_collapse_to_one_hyphen(self):
+        assert get_clean_slug("Lactosol   4 in 1") == "lactosol-4-in-1"
+
+    def test_empty_and_none_return_empty_string(self):
+        assert get_clean_slug("") == ""
+        assert get_clean_slug(None) == ""
+
+
+class TestParsePriceNum:
+    def test_extracts_digits_with_thousands_separator(self):
+        assert parse_price_num("Rs. 3,500") == "3500"
+
+    def test_extracts_first_number_only(self):
+        assert parse_price_num("Rs 2000 (per bag)") == "2000"
+
+    def test_no_digits_returns_none(self):
+        assert parse_price_num("Price on confirmation") is None
+
+    def test_empty_and_none_return_none(self):
+        assert parse_price_num("") is None
+        assert parse_price_num(None) is None
+
+
+class TestCatTitle:
+    def test_title_cases_category(self):
+        assert cat_title("vaccines") == "Vaccines"
+
+    def test_lowercases_and_for_of(self):
+        assert cat_title("feed premix and minerals mixture") == "Feed Premix and Minerals Mixture"
+        assert cat_title("steel needles for vet use") == "Steel Needles for Vet Use"
+        assert cat_title("protocol of artificial insemination") == "Protocol of Artificial Insemination"
+
+
+class TestTruncateMeta:
+    def test_short_text_unchanged(self):
+        text = "A short description."
+        assert truncate_meta(text) == text
+
+    def test_long_text_truncated_at_word_boundary(self):
+        text = "word " * 50  # well over the default 157-char limit
+        result = truncate_meta(text)
+        assert len(result) <= 158  # limit + ellipsis char
+        assert result.endswith("…")
+        assert not result[:-1].endswith(" ")  # no dangling space before the ellipsis
+
+    def test_trailing_punctuation_stripped_before_ellipsis(self):
+        text = ("Clostridial vaccine for cattle, sheep and goats, protects against " * 3) + "enterotoxemia,"
+        result = truncate_meta(text, limit=60)
+        assert result.endswith("…")
+        assert result[-2] not in ".,;:—-"
+
+    def test_custom_limit_respected(self):
+        text = "a" * 100
+        assert truncate_meta(text, limit=10) == "aaaaaaaaaa…"
+
+
+class TestCldOptimize:
+    def test_rewrites_cloudinary_upload_url(self):
+        url = "https://res.cloudinary.com/dkay9chpe/image/upload/v123/khybertraders/products/abc.jpg"
+        result = cld_optimize(url, 450)
+        assert "/upload/w_450,q_auto,f_auto,c_limit/" in result
+        assert result.startswith("https://res.cloudinary.com/dkay9chpe/image/upload/w_450,q_auto,f_auto,c_limit/v123/")
+
+    def test_non_cloudinary_url_passed_through(self):
+        url = "https://animalhealth.pk/images/og/vaccines.png"
+        assert cld_optimize(url, 450) == url
+
+    def test_empty_url_passed_through(self):
+        assert cld_optimize("", 450) == ""
+        assert cld_optimize(None, 450) is None
+
+
+class TestIconFor:
+    def test_exact_override_match(self):
+        assert icon_for("vaccines") == "shield-virus"
+
+    def test_keyword_fallback_match(self):
+        assert icon_for("some new vaccine category") == "shield-virus"
+
+    def test_no_match_falls_back_to_box(self):
+        assert icon_for("completely unrelated category xyz") == "box-open"
+
+    def test_case_and_whitespace_insensitive(self):
+        assert icon_for("  VACCINES  ") == "shield-virus"
+
+    def test_empty_and_none(self):
+        assert icon_for("") == "box-open"
+        assert icon_for(None) == "box-open"

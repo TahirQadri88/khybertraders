@@ -71,15 +71,23 @@ function findProduct(name) {
     return null;
 }
 
+// Must stay identical to the private copy in admin.html and to
+// get_clean_slug() in scripts/pagegen_helpers.py -- checked by
+// scripts/test_js_python_parity.py rather than physically shared, since
+// admin.html can't also load this file (duplicate firebase.initializeApp()).
 function getCleanSlug(name) {
     if (!name) return '';
     return name.toLowerCase().replace(/&/g, 'and').replace(/\s+/g, '-').replace(/[^a-z0-9-]/g, '');
 }
 
-// Mirrors cat_title() in sync_products.yml so share captions match the
-// category-page headings instead of shouting in ALL CAPS.
+// Mirrors cat_title() in scripts/pagegen_helpers.py so share captions match
+// the category-page headings instead of shouting in ALL CAPS. Checked by
+// scripts/test_js_python_parity.py. Capitalizes each run of letters
+// separately (matching Python's str.title(), which treats a hyphen as a
+// word boundary) rather than each whitespace-delimited token -- otherwise
+// "anti-lice" only capitalized the leading "A" and stayed "Anti-lice".
 function catTitle(cat) {
-    return (cat || '').replace(/\w\S*/g, w => w.charAt(0).toUpperCase() + w.slice(1).toLowerCase())
+    return (cat || '').replace(/[a-z]+/gi, w => w.charAt(0).toUpperCase() + w.slice(1).toLowerCase())
         .replace(/\bAnd\b/g, 'and').replace(/\bFor\b/g, 'for').replace(/\bOf\b/g, 'of');
 }
 

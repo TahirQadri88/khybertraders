@@ -1,0 +1,88 @@
+"""Pure, dependency-free helpers shared by the page generator and its tests.
+
+Split out of generate_pages.py so these can be imported and unit-tested
+without triggering that script's top-level Firestore fetch and file writes.
+"""
+import re
+
+def get_clean_slug(name):
+    if not name: return ""
+    name = name.lower()
+    name = re.sub(r'&', 'and', name)
+    name = re.sub(r'\s+', '-', name)
+    name = re.sub(r'[^a-z0-9-]', '', name)
+    return name
+
+def parse_price_num(s):
+    if not s: return None
+    m = re.search(r'\d[\d,]*', s.replace(',', ''))
+    return m.group(0) if m else None
+
+def cat_title(cat):
+    return cat.title().replace('And', 'and').replace('For', 'for').replace(' Of ', ' of ')
+
+def truncate_meta(text, limit=157):
+    # Truncate on the raw string before HTML-escaping (escaping can
+    # expand length, e.g. " -> &quot;) and break at a word boundary
+    # instead of mid-word, so search/social snippets never end on a
+    # half-cut word.
+    if len(text) <= limit:
+        return text
+    cut = text[:limit].rsplit(' ', 1)[0].rstrip('.,;:—-')
+    return cut + '…'
+
+def cld_optimize(url, width):
+    # Cloudinary-hosted product photos are served at whatever
+    # resolution they were uploaded at, with no resize applied --
+    # pages were shipping full-size originals just to paint small
+    # thumbnails. Non-destructive: the original upload is untouched,
+    # this only requests a resized/compressed on-the-fly derivative.
+    # Non-Cloudinary images (plain files under /images/) pass
+    # through unchanged since there's no transform service for them.
+    if not url or 'res.cloudinary.com' not in url or '/upload/' not in url:
+        return url
+    return url.replace('/upload/', f'/upload/w_{width},q_auto,f_auto,c_limit/', 1)
+
+# Exact-match icon overrides, kept in sync with CATEGORY_ICON_OVERRIDES in
+# index.html's homepage tile grid so a category's OG share thumbnail always
+# shows the same icon as its tile. Checked before the keyword fallback below.
+ICON_OVERRIDES = {
+    'anti-lice shampoo for cattle': 'pump-soap',
+    'butter milk for fattening cattle': 'glass-water',
+    'dewromer drenches': 'bottle-droplet',
+    'drench guns and drencher syringes': 'screwdriver-wrench',
+    'ear tags for cattle & goats': 'tags',
+    'feed premix & minerals mixture': 'wheat-awn',
+    'gripe water': 'prescription-bottle-medical',
+    'ivomec & other skin inj.': 'syringe',
+    'liver tonic / growth promoter / digestive support': 'flask',
+    'protocol of artificial insemination (ai)': 'dna',
+    'steel needles and reusable injectors for vet use': 'toolbox',
+    'toxin binders': 'filter',
+    'vaccine chart and dosage schedule': 'calendar-days',
+    'vaccines': 'shield-virus',
+}
+# Keyword fallback for any category not in the exact-match table above.
+ICON_RULES = [
+    ("shampoo", "pump-soap"), ("lice", "pump-soap"),
+    ("milk", "glass-water"), ("fatten", "cow"),
+    ("drench", "bottle-droplet"), ("dewormer", "bottle-droplet"), ("dewromer", "bottle-droplet"),
+    ("tag", "tags"),
+    ("feed", "wheat-awn"), ("premix", "wheat-awn"), ("mineral", "wheat-awn"),
+    ("gripe", "prescription-bottle-medical"),
+    ("insemination", "dna"),
+    ("toxin", "filter"),
+    ("chart", "calendar-days"), ("schedule", "calendar-days"),
+    ("vaccine", "shield-virus"),
+    ("inj", "syringe"), ("ivomec", "syringe"),
+    ("liver", "flask"), ("tonic", "flask"), ("digestive", "flask"),
+    ("protocol", "clipboard-list"),
+]
+
+def icon_for(cat):
+    c = (cat or '').strip().lower()
+    if c in ICON_OVERRIDES: return ICON_OVERRIDES[c]
+    for kw, ic in ICON_RULES:
+        if kw in c: return ic
+    return "box-open"
+
