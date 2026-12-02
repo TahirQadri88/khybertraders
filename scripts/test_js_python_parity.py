@@ -1,0 +1,152 @@
+"""Cross-language consistency check for slug/title logic.
+
+getCleanSlug() and catTitle() exist independently in three places that
+can't share a single source: assets/cart.js (loaded by index.html and
+every generated /s/ and /c/ page), admin.html (its own private copy,
+since it can't also load cart.js -- both call firebase.initializeApp()
+at module scope, so loading both throws a duplicate-app error), and
+pagegen_helpers.py's get_clean_slug()/cat_title() (used server-side by
+the page generator).
+
+These three independent implementations have already caused two real
+bugs in this project when they silently drifted: a product name ending
+in an emoji flag produced a client-side link the generator didn't
+reproduce, and a product rename left the client slug and the generated
+filename out of sync. Physically merging the three isn't practical (see
+above), so this test is the actual fix: it runs a fixed list of real
+and edge-case names through all three implementations and fails loudly
+if any of them disagree, instead of letting drift ship silently.
+
+Requires `node` on PATH (present on GitHub's ubuntu-latest runners by
+default; no extra setup step needed).
+"""
+import json
+import re
+import shutil
+import subprocess
+from pathlib import Path
+
+import pytest
+
+from pagegen_helpers import get_clean_slug, cat_title
+
+REPO_ROOT = Path(__file__).resolve().parent.parent
+
+# Real product/category names (including the two that already caused
+# bugs) plus deliberately tricky edge cases.
+SLUG_FIXTURES = [
+    "Heavy Gold 5 in 1 Powder 20kg",
+    "Feed Premix & Minerals Mixture",
+    "Dilphes (HS Vaccine) 100ml Spain 🇪🇸",
+    "Royal CAINA ®️ Original Steel Needles 17G and 16G and 18G 3/4\" (I.M)",
+    "Lactosol (4 in 1) 20 kg",
+    "Lactosol   4 in 1",
+    "",
+]
+
+TITLE_FIXTURES = [
+    # Every category currently live in Firestore (keep this list in sync by
+    # re-checking products.json's distinct `category` values if this test
+    # ever needs updating), plus the hyphenated-word edge case
+    # ("anti-lice") that caused a real display mismatch: cart.js's catTitle
+    # used to capitalize only the leading letter of "anti-lice" ("Anti-lice")
+    # while Python's str.title()-based cat_title capitalized both halves
+    # ("Anti-Lice"), because a hyphen is a word boundary for .title() but
+    # cart.js's old regex treated "anti-lice" as a single non-whitespace
+    # token. Fixed in cart.js's catTitle; this fixture prevents it recurring.
+    "anti-lice shampoo for cattle",
+    "butter milk for fattening cattle",
+    "dewromer drenches",
+    "drench guns and drencher syringes",
+    "ear tags for cattle & goats",
+    "feed premix & minerals mixture",
+    "feeders and nipples",
+    "gripe water",
+    "ivomec & other skin inj.",
+    "liver tonic / growth promoter / digestive support",
+    "protocol of artificial insemination (ai)",
+    "some basics for fattening & qurbani animals",
+    "steel needles and reusable injectors for vet use",
+    "toxin binders",
+    "vaccine chart and dosage schedule",
+    "vaccines",
+]
+
+
+def _extract_js_function(source: str, name: str) -> str:
+    """Pulls a top-level `function NAME(...) { ... }` body out of a JS
+    file by brace counting, so the test runs the *actual* shipped
+    function text rather than a hand-copied stand-in that could drift
+    from the real implementation on its own."""
+    marker = f"function {name}("
+    start = source.index(marker)
+    brace_start = source.index("{", start)
+    depth = 0
+    for i in range(brace_start, len(source)):
+        if source[i] == "{":
+            depth += 1
+        elif source[i] == "}":
+            depth -= 1
+            if depth == 0:
+                return source[start:i + 1]
+    raise ValueError(f"Could not find end of function {name}")
+
+
+def _run_js(js_source: str, calls: list) -> list:
+    """Runs one or more JS function source blocks in Node, calling
+    each name in `calls` (a list of (function_name, arg) tuples) and
+    returning the JSON-decoded results in order."""
+    if shutil.which("node") is None:
+        pytest.skip("node is not available in this environment")
+    results_expr = ",".join(
+        f"{fn}({json.dumps(arg)})" for fn, arg in calls
+    )
+    script = f"{js_source}\nconsole.log(JSON.stringify([{results_expr}]));"
+    proc = subprocess.run(
+        ["node", "-e", script],
+        capture_output=True, text=True, timeout=10,
+    )
+    assert proc.returncode == 0, f"node failed: {proc.stderr}"
+    return json.loads(proc.stdout)
+
+
+class TestSlugParityAcrossCartJsAndPython:
+    def test_cart_js_matches_python(self):
+        cart_js = (REPO_ROOT / "assets" / "cart.js").read_text(encoding="utf-8")
+        js_fn = _extract_js_function(cart_js, "getCleanSlug")
+        calls = [("getCleanSlug", name) for name in SLUG_FIXTURES]
+        js_results = _run_js(js_fn, calls)
+        for name, js_result in zip(SLUG_FIXTURES, js_results):
+            py_result = get_clean_slug(name)
+            assert js_result == py_result, (
+                f"getCleanSlug({name!r}) diverges: "
+                f"cart.js={js_result!r} python={py_result!r}"
+            )
+
+
+class TestSlugParityAcrossAdminHtmlAndPython:
+    def test_admin_html_matches_python(self):
+        admin_html = (REPO_ROOT / "admin.html").read_text(encoding="utf-8")
+        js_fn = _extract_js_function(admin_html, "getCleanSlug")
+        calls = [("getCleanSlug", name) for name in SLUG_FIXTURES]
+        js_results = _run_js(js_fn, calls)
+        for name, js_result in zip(SLUG_FIXTURES, js_results):
+            py_result = get_clean_slug(name)
+            assert js_result == py_result, (
+                f"admin.html getCleanSlug({name!r}) diverges: "
+                f"admin.html={js_result!r} python={py_result!r}"
+            )
+
+
+class TestCatTitleParityAcrossCartJsAndPython:
+    def test_cart_js_matches_python(self):
+        cart_js = (REPO_ROOT / "assets" / "cart.js").read_text(encoding="utf-8")
+        js_fn = _extract_js_function(cart_js, "catTitle")
+        calls = [("catTitle", name) for name in TITLE_FIXTURES]
+        js_results = _run_js(js_fn, calls)
+        for name, js_result in zip(TITLE_FIXTURES, js_results):
+            py_result = cat_title(name)
+            assert js_result == py_result, (
+                f"catTitle({name!r}) diverges: "
+                f"cart.js={js_result!r} python={py_result!r}"
+            )
