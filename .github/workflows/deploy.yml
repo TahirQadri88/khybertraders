@@ -40,7 +40,7 @@ jobs:
             [ -f "$f" ] && sed -i "s|assets/cart\.js\"|assets/cart.js?v=${SHA_SHORT}\"|g" "$f"
           done
 
-      - uses: actions/configure-pages@v5
+      - uses: actions/configure-pages@v6
 
       - uses: actions/upload-pages-artifact@v3
         with:
