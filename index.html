@@ -99,7 +99,7 @@
     <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore-compat.js"></script>
 
     <!-- 5. STYLING & FONTS -->
-    <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800&family=Manrope:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,700;0,800;1,700&family=Manrope:wght@300;400;500;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
     <script src="https://cdn.tailwindcss.com"></script>
@@ -156,7 +156,7 @@
             --font-display: 'Archivo', sans-serif;
             --font-body: 'Manrope', sans-serif;
         }
-        :focus-visible { outline: 2px solid var(--color-ink) !important; outline-offset: 2px; }
+        :focus-visible { outline: 2px solid var(--color-ink) !important; outline-offset: 2px; box-shadow: 0 0 0 6px #FFF200 !important; }
         .fade-in { animation: fadeIn 1s ease-out; }
         @keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
         ::-webkit-scrollbar { width: 8px; }
@@ -282,7 +282,7 @@
                 <a href="#products" class="hover:text-brand-maroon transition" onclick="closeMobileMenu()">Products</a>
                 <a href="#about" class="hover:text-brand-maroon transition" onclick="closeMobileMenu()">Profile</a>
                 <a href="#contact" class="hover:text-brand-maroon transition" onclick="closeMobileMenu()">Contact</a>
-                <a href="https://wa.me/923352999006" class="text-green-600 font-bold flex items-center gap-2"><i class="fab fa-whatsapp text-lg"></i> WhatsApp Us</a>
+                <a href="https://wa.me/923352999006" class="text-green-700 font-bold flex items-center gap-2"><i class="fab fa-whatsapp text-lg"></i> WhatsApp Us</a>
             </div>
         </div>
     </nav>
@@ -333,15 +333,12 @@
     <!-- Catalog Section with Compact Tiles -->
     <section id="products" class="py-6 sm:py-10 bg-brand-light border-y border-gray-200">
         <div class="container mx-auto px-4 sm:px-6 text-center">
-            <div class="mb-4 flex items-center justify-between max-w-2xl mx-auto text-left">
-                <div>
-                    <span class="text-brand-maroon font-bold uppercase tracking-widest text-[10px] font-mono">Catalog</span>
-                    <h2 class="text-xl sm:text-2xl font-serif font-bold text-brand-dark mt-0.5 leading-tight">Product Categories</h2>
-                </div>
-                <div class="h-6 w-1 bg-brand-gold flex-shrink-0 ml-4"></div>
+            <div class="mb-4 max-w-[1280px] mx-auto md:px-6 text-left">
+                <span class="text-brand-maroon font-bold uppercase tracking-widest text-[10px] font-mono">Catalog</span>
+                <h2 class="text-xl sm:text-2xl font-serif font-bold text-brand-dark mt-0.5 leading-tight">Product Categories</h2>
             </div>
-            <div class="mb-4 max-w-2xl mx-auto">
-                <div class="relative">
+            <div class="mb-4 max-w-[1280px] mx-auto md:px-6">
+                <div class="relative max-w-2xl">
                     <i class="fas fa-search absolute left-4 top-1/2 -translate-y-1/2 text-gray-400 pointer-events-none"></i>
                     <input id="product-search" type="text" placeholder="Search products, e.g. Antox, Vaccine, Liver Tonic..."
                         class="w-full pl-11 pr-10 py-3 border border-gray-200 bg-white focus:outline-none focus:border-brand-maroon text-sm shadow-sm transition"
@@ -417,7 +414,6 @@
                     <span class="text-brand-maroon font-bold uppercase tracking-widest text-[10px] font-mono">Downloads</span>
                     <h2 class="text-xl sm:text-2xl font-serif font-bold text-brand-dark mt-0.5 leading-tight">Free Resources &amp; Charts</h2>
                 </div>
-                <div class="h-6 w-1 bg-brand-gold flex-shrink-0 ml-4"></div>
             </div>
             <div id="resources-container" class="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5 max-w-3xl mx-auto text-left"></div>
         </div>
@@ -482,7 +478,7 @@
                     </div>
                 </div>
             </div>
-            <div class="border-t border-gray-800 mt-16 pt-8 flex flex-col sm:flex-row justify-between items-center gap-3 text-[10px] uppercase tracking-widest text-gray-500 font-mono">
+            <div class="border-t border-gray-800 mt-16 pt-8 flex flex-col sm:flex-row justify-between items-center gap-3 text-[10px] uppercase tracking-widest text-gray-400 font-mono">
                 <p>&copy; <span id="copyright-year">2024</span> Khyber Traders. All rights reserved.</p>
                 <div class="flex items-center gap-4">
                     <a href="/policy.html" class="hover:text-brand-goldBright transition">Returns &amp; Delivery Policy</a>
@@ -570,7 +566,7 @@
             </div>
             <button onclick="closeCart()" aria-label="Close order list" class="text-gray-400 hover:text-white text-2xl leading-none p-2">&times;</button>
         </div>
-        <div id="cart-empty-state" class="flex-1 flex flex-col items-center justify-center text-gray-400 p-8">
+        <div id="cart-empty-state" class="flex-1 flex flex-col items-center justify-center text-gray-500 p-8">
             <i class="fas fa-shopping-cart text-5xl mb-4 text-gray-200"></i>
             <p class="font-bold text-gray-700 mb-1">Your order list is empty</p>
             <p class="text-xs text-center">Browse products and tap <strong>Add to Order</strong> to build your order</p>
@@ -827,7 +823,7 @@
             section.classList.toggle('hidden', resources.length === 0);
             container.innerHTML = resources.map(p => {
                 const img = p.images[0] || '';
-                const plainDesc = (p.desc || '').replace(/\n+/g, ' ').trim();
+                const plainDesc = waDescPlain(p.desc).replace(/\n+/g, ' ').trim();
                 return `
                 <div class="bg-white border border-brand-gold/40 hover:shadow-lg rounded-lg transition-all duration-300 flex flex-col overflow-hidden">
                     <div class="h-1.5 w-full flex-shrink-0 bg-brand-dark"></div>
@@ -865,7 +861,7 @@
                 const slug = getCleanSlug(p.name);
                 const redirectLink = `https://animalhealth.pk/s/${slug}.html`;
                 const imageLink = p.images[0] || '';
-                const plainDesc = (p.desc || '').replace(/\n+/g, ' ').trim();
+                const plainDesc = waDescPlain(p.desc).replace(/\n+/g, ' ').trim();
                 let slides = p.images.length ? `<div class="slider-wrapper" id="slider-${index}" data-current="0">${p.images.map((img, i) => `<img src="${img}" alt="${p.name.replace(/"/g,'&quot;')}" class="slide ${i===0?'active':''}" id="slide-${index}-${i}" onclick="openLightbox('${img}')"${i===0 ? '' : ' loading="lazy"'}>`).join('')}${p.images.length > 1 ? `<button class="slider-btn left-2" onclick="changeSlide(event,${index},-1,${p.images.length})">←</button><button class="slider-btn right-2" onclick="changeSlide(event,${index},1,${p.images.length})">→</button>` : ''}</div>` : '';
 
                 return `
@@ -998,7 +994,7 @@
                    </div>`
                 : `<div class="w-full aspect-square bg-gray-100 flex items-center justify-center border"><i class="fas fa-box-open text-gray-300 text-5xl"></i></div>`;
 
-            const formattedDesc = (product.desc || '').replace(/\n/g, '<br>');
+            const formattedDesc = waDescHtml(product.desc).replace(/\n/g, '<br>');
 
             const packSizeHtml = product.packSizes && product.packSizes.length
                 ? `<div class="mb-4">
@@ -1162,7 +1158,7 @@
                                     <span class="font-bold text-brand-dark text-sm font-serif leading-tight">${highlight(p.name, query)}</span>
                                     <span class="bg-brand-maroon/10 text-brand-maroon text-[8px] font-bold uppercase tracking-widest px-1.5 py-0.5 flex-shrink-0 font-mono">${highlight(p.category, query)}</span>
                                 </div>
-                                <p class="text-xs text-gray-700 leading-relaxed line-clamp-2">${highlight(snippet(p.desc, q), query)}</p>
+                                <p class="text-xs text-gray-700 leading-relaxed line-clamp-2">${highlight(snippet(waDescPlain(p.desc), q), query)}</p>
                             </div>
                             <i class="fas fa-chevron-right text-gray-300 self-center flex-shrink-0 text-xs"></i>
                         </div>`;

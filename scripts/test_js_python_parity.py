@@ -28,7 +28,7 @@ from pathlib import Path
 
 import pytest
 
-from pagegen_helpers import get_clean_slug, cat_title
+from pagegen_helpers import get_clean_slug, cat_title, wa_desc_html
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 
@@ -149,4 +149,25 @@ class TestCatTitleParityAcrossCartJsAndPython:
             assert js_result == py_result, (
                 f"catTitle({name!r}) diverges: "
                 f"cart.js={js_result!r} python={py_result!r}"
+            )
+
+
+DESC_FIXTURES = [
+    "*BABY GOAT NIPPLES with CAP* \u2705 Easy Feed",
+    "Power V Mix Turkey 5kg*",
+    "\U0001F404 *Qurbani / Fattening Animals \u2014 Basics*\nLine two",
+    "Farmer's choice <b>\"strong\"</b> & more",
+    "#Vaccinate_Your_Herd",
+    "",
+]
+
+
+class TestDescParityAcrossCartJsAndPython:
+    def test_cart_js_matches_python(self):
+        cart_js = (REPO_ROOT / "assets" / "cart.js").read_text(encoding="utf-8")
+        js_fn = _extract_js_function(cart_js, "waDescHtml")
+        js_results = _run_js(js_fn, [("waDescHtml", d) for d in DESC_FIXTURES])
+        for d, js_result in zip(DESC_FIXTURES, js_results):
+            assert js_result == wa_desc_html(d), (
+                f"waDescHtml({d!r}) diverges: cart.js={js_result!r} python={wa_desc_html(d)!r}"
             )

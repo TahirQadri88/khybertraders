@@ -3,6 +3,7 @@
 Split out of generate_pages.py so these can be imported and unit-tested
 without triggering that script's top-level Firestore fetch and file writes.
 """
+import html
 import re
 
 def get_clean_slug(name):
@@ -42,6 +43,13 @@ def cld_optimize(url, width):
     if not url or 'res.cloudinary.com' not in url or '/upload/' not in url:
         return url
     return url.replace('/upload/', f'/upload/w_{width},q_auto,f_auto,c_limit/', 1)
+
+def wa_desc_html(text):
+    # Product descriptions are typed for WhatsApp, where *text* means bold.
+    # Escape first, then turn *text* into <strong> and drop stray asterisks,
+    # so pages don't show literal asterisks. Mirrors waDescHtml() in cart.js.
+    escaped = html.escape(text or '')
+    return re.sub(r'\*([^*\n]+)\*', r'<strong>\1</strong>', escaped).replace('*', '')
 
 # Exact-match icon overrides, kept in sync with CATEGORY_ICON_OVERRIDES in
 # index.html's homepage tile grid so a category's OG share thumbnail always

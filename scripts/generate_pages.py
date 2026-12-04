@@ -1,6 +1,6 @@
 import os, re, json, urllib.parse, tempfile, html as H
 from datetime import datetime, timezone
-from pagegen_helpers import get_clean_slug, parse_price_num, cat_title, truncate_meta, cld_optimize, icon_for
+from pagegen_helpers import get_clean_slug, parse_price_num, cat_title, truncate_meta, cld_optimize, icon_for, wa_desc_html
 
 BASE_URL = "https://animalhealth.pk"
 TODAY = datetime.now(timezone.utc).strftime('%Y-%m-%d')
@@ -392,7 +392,7 @@ for p in rows:
     else:
         price_html = ''
     stock_html = '' if is_resource else ('<span class="stock-in">In Stock</span>' if p['inStock'] else '<span class="stock-out">Out of Stock</span>')
-    desc_html = H.escape(desc) if desc else 'Contact us on WhatsApp for full product details.'
+    desc_html = wa_desc_html(desc) if desc else 'Contact us on WhatsApp for full product details.'
     alt_e = f"{name_e} — {cat_e} | Khyber Traders"
     thumbs_html = ''
     if len(imgs) > 1:
