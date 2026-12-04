@@ -304,7 +304,7 @@
     "category": "vaccines",
     "name": "FMD (Foot & Mouth Disease) Vaccine Russian Oil Base",
     "slug": "fmd-foot-and-mouth-disease-vaccine-russian-oil-base",
-    "inStock": true,
+    "inStock": false,
     "priceDisplay": "Rs. 10500"
   },
   {
