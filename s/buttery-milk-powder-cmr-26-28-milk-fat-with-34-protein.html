@@ -36,6 +36,10 @@ h1 { font-family: 'Archivo', sans-serif; font-size: 28px; color: #131313; margin
 .stock-out { display: inline-block; background: #fee2e2; color: #991b1b; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; padding: 4px 10px; margin-bottom: 16px; }
 .product-img { width: 100%; max-width: 380px; display: block; background: #fff; border: 1px solid #e5e7eb; margin-bottom: 10px; }
 #share-canvas { display: none; }
+.charts { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; margin-bottom: 24px; }
+.chart figcaption { font-family: 'Archivo', sans-serif; font-weight: 700; font-size: 15px; margin-bottom: 8px; }
+.chart img { width: 100%; height: auto; display: block; border: 1px solid #e5e7eb; margin-bottom: 10px; }
+.chart .btn { width: 100%; justify-content: center; }
 .thumbs { display: flex; gap: 8px; margin-bottom: 20px; flex-wrap: wrap; }
 .thumbs img { width: 64px; height: 64px; object-fit: cover; background: #fff; border: 2px solid #e5e7eb; cursor: pointer; transition: border-color 0.15s; }
 .thumbs img:hover { border-color: #FFF200; }
@@ -110,8 +114,7 @@ tailwind.config = {
     <a href="https://animalhealth.pk/c/butter-milk-for-fattening-cattle.html" class="btn btn-outline"><i class="fas fa-arrow-left"></i> Butter Milk for Fattening Cattle</a>
     </div>
     <div class="crumb"><a href="https://animalhealth.pk/">Home</a> &rsaquo; <a href="https://animalhealth.pk/c/butter-milk-for-fattening-cattle.html">Butter Milk for Fattening Cattle</a> &rsaquo; Buttery Milk Powder (CMR) (26-28% Milk Fat with 34% Protein)</div>
-    <img class="product-img" id="main-img" src="https://res.cloudinary.com/dkay9chpe/image/upload/w_700,q_auto,f_auto,c_limit/v1782774236/khybertraders/products/ysycluzkieuasdwr5fyb.jpg" alt="Buttery Milk Powder (CMR) (26-28% Milk Fat with 34% Protein) — Butter Milk for Fattening Cattle | Khyber Traders" loading="lazy">
-    <div class="thumbs"><img src="https://res.cloudinary.com/dkay9chpe/image/upload/w_150,q_auto,f_auto,c_limit/v1782774236/khybertraders/products/ysycluzkieuasdwr5fyb.jpg" data-full="https://res.cloudinary.com/dkay9chpe/image/upload/w_700,q_auto,f_auto,c_limit/v1782774236/khybertraders/products/ysycluzkieuasdwr5fyb.jpg" alt="Buttery Milk Powder (CMR) (26-28% Milk Fat with 34% Protein) — Butter Milk for Fattening Cattle | Khyber Traders" loading="lazy" onclick="document.getElementById('main-img').src=this.dataset.full"><img src="https://animalhealth.pk/images/BUTTER.jpeg" data-full="https://animalhealth.pk/images/BUTTER.jpeg" alt="Buttery Milk Powder (CMR) (26-28% Milk Fat with 34% Protein) — Butter Milk for Fattening Cattle | Khyber Traders" loading="lazy" onclick="document.getElementById('main-img').src=this.dataset.full"></div>
+    <img class="product-img" id="main-img" src="https://res.cloudinary.com/dkay9chpe/image/upload/w_700,q_auto,f_auto,c_limit/v1782774236/khybertraders/products/ysycluzkieuasdwr5fyb.jpg" alt="Buttery Milk Powder (CMR) (26-28% Milk Fat with 34% Protein) — Butter Milk for Fattening Cattle | Khyber Traders" loading="lazy"><div class="thumbs"><img src="https://res.cloudinary.com/dkay9chpe/image/upload/w_150,q_auto,f_auto,c_limit/v1782774236/khybertraders/products/ysycluzkieuasdwr5fyb.jpg" data-full="https://res.cloudinary.com/dkay9chpe/image/upload/w_700,q_auto,f_auto,c_limit/v1782774236/khybertraders/products/ysycluzkieuasdwr5fyb.jpg" alt="Buttery Milk Powder (CMR) (26-28% Milk Fat with 34% Protein) — Butter Milk for Fattening Cattle | Khyber Traders" loading="lazy" onclick="document.getElementById('main-img').src=this.dataset.full"><img src="https://animalhealth.pk/images/BUTTER.jpeg" data-full="https://animalhealth.pk/images/BUTTER.jpeg" alt="Buttery Milk Powder (CMR) (26-28% Milk Fat with 34% Protein) — Butter Milk for Fattening Cattle | Khyber Traders" loading="lazy" onclick="document.getElementById('main-img').src=this.dataset.full"></div>
     <h1>Buttery Milk Powder (CMR) (26-28% Milk Fat with 34% Protein)</h1>
     <div class="packs" id="pack-selector"><button type="button" class="pack-btn active" data-idx="0" onclick="selectOrderPack(0)">5 kg bag — Rs 11500</button><button type="button" class="pack-btn" data-idx="1" onclick="selectOrderPack(1)">20kg bag — Rs 40500</button></div>
     <span class="stock-in">In Stock</span>
@@ -209,7 +212,7 @@ CMR (26-28% Milk Fat with 34% Protein)</p>
     <canvas id="share-canvas"></canvas>
     <script src="https://animalhealth.pk/assets/cart.js"></script>
     <script>
-    window.__PRODUCT__ = {"name": "Buttery Milk Powder (CMR) (26-28% Milk Fat with 34% Protein)", "category": "butter milk for fattening cattle", "desc": "1 kg makes 10 Liters of Milk\nCMR (26-28% Milk Fat with 34% Protein)", "packSizes": [{"price": "Rs 11500", "size": "5 kg bag"}, {"price": "Rs 40500", "size": "20kg bag"}], "priceDisplay": "", "images": ["https://res.cloudinary.com/dkay9chpe/image/upload/v1782774236/khybertraders/products/ysycluzkieuasdwr5fyb.jpg", "https://animalhealth.pk/images/BUTTER.jpeg"], "inStock": true, "minQty": 1, "isResource": false};
+    window.__PRODUCT__ = {"name": "Buttery Milk Powder (CMR) (26-28% Milk Fat with 34% Protein)", "category": "butter milk for fattening cattle", "desc": "1 kg makes 10 Liters of Milk\nCMR (26-28% Milk Fat with 34% Protein)", "packSizes": [{"size": "5 kg bag", "price": "Rs 11500"}, {"size": "20kg bag", "price": "Rs 40500"}], "priceDisplay": "", "images": ["https://res.cloudinary.com/dkay9chpe/image/upload/v1782774236/khybertraders/products/ysycluzkieuasdwr5fyb.jpg", "https://animalhealth.pk/images/BUTTER.jpeg"], "inStock": true, "minQty": 1, "isResource": false};
     window.__SELECTED_PACK__ = (window.__PRODUCT__.packSizes && window.__PRODUCT__.packSizes.length) ? window.__PRODUCT__.packSizes[0] : null;
     function selectOrderPack(idx) {
         window.__SELECTED_PACK__ = window.__PRODUCT__.packSizes[idx];
