@@ -16,6 +16,7 @@ from pagegen_helpers import (
     cld_optimize,
     icon_for,
     wa_desc_html,
+    fmt_price,
 )
 
 
@@ -162,3 +163,29 @@ def test_charts_html_bilingual_with_pdfs():
                 assert os.path.exists(os.path.join(root, "images", "charts", f"{key}-{lang}.{ext}"))
         assert out.count('alt="') == 2
     assert charts_html("some-product", "https://animalhealth.pk") == ""
+
+
+class TestFmtPrice:
+    def test_plain_prices_become_brand_format(self):
+        assert fmt_price("Rs 500") == "Rs. 500"
+        assert fmt_price("Rs. 10000") == "Rs. 10,000"
+        assert fmt_price("Rs.40000") == "Rs. 40,000"
+        assert fmt_price("Rs 12,500") == "Rs. 12,500"
+        assert fmt_price("Rs 80/-") == "Rs. 80"
+
+    def test_bare_number_is_a_price(self):
+        assert fmt_price("2000") == "Rs. 2,000"
+        assert fmt_price("380") == "Rs. 380"
+
+    def test_amount_inside_a_note_formatted_in_place(self):
+        assert fmt_price("@235 (Rs 9400)") == "@235 (Rs. 9,400)"
+
+    def test_non_prices_left_as_typed(self):
+        assert fmt_price("Free to Download") == "Free to Download"
+        assert fmt_price("") == ""
+        assert fmt_price(None) == ""
+
+    def test_idempotent(self):
+        for raw in ["Rs 500", "Rs. 10000", "@235 (Rs 9400)", "2000"]:
+            once = fmt_price(raw)
+            assert fmt_price(once) == once

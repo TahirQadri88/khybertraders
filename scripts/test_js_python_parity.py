@@ -28,7 +28,7 @@ from pathlib import Path
 
 import pytest
 
-from pagegen_helpers import get_clean_slug, cat_title, wa_desc_html
+from pagegen_helpers import get_clean_slug, cat_title, wa_desc_html, fmt_price
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 
@@ -179,3 +179,18 @@ def test_index_chart_images_match_python_charts():
     src = open(os.path.join(os.path.dirname(__file__), "..", "index.html"), encoding="utf-8").read()
     pairs = dict(re.findall(r"\['(useful-information[^']+)', '([a-z-]+)'\]", src))
     assert pairs == {slug: key for slug, (key, _alt) in CHARTS.items()}
+
+
+PRICE_FIXTURES = [
+    "Rs 500", "Rs. 10000", "Rs.40000", "Rs 12,500", "Rs 80/-", "2000", "380",
+    "@235 (Rs 9400)", "Free to Download", "", "Rs. 12,500", "PKR 1500",
+]
+
+
+class TestPriceParityAcrossCartJsAndPython:
+    def test_cart_js_matches_python(self):
+        cart_js = (REPO_ROOT / "assets" / "cart.js").read_text(encoding="utf-8")
+        js_fn = _extract_js_function(cart_js, "fmtPrice")
+        js_results = _run_js(js_fn, [("fmtPrice", p) for p in PRICE_FIXTURES])
+        for p, js_result in zip(PRICE_FIXTURES, js_results):
+            assert js_result == fmt_price(p), f"fmtPrice({p!r}): cart.js={js_result!r} python={fmt_price(p)!r}"

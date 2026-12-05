@@ -44,6 +44,18 @@ def cld_optimize(url, width):
         return url
     return url.replace('/upload/', f'/upload/w_{width},q_auto,f_auto,c_limit/', 1)
 
+def fmt_price(text):
+    # Hand-typed prices ("Rs 500", "Rs. 10000", "Rs 80/-", "2000") in one
+    # brand format, "Rs. 12,500". A plain price becomes that; an Rs amount
+    # inside a longer note is formatted in place; anything else is left as
+    # typed. Idempotent. Mirrors fmtPrice() in assets/cart.js.
+    s = str(text or '').strip()
+    group = lambda n: f"{int(n.replace(',', '')):,}"
+    whole = re.match(r'^(?:Rs\.?|PKR)?\s*(\d{1,3}(?:,\d{3})+|\d+)\s*(?:/-)?$', s, re.I)
+    if whole:
+        return 'Rs. ' + group(whole.group(1))
+    return re.sub(r'(?:Rs\.?|PKR)\s*(\d{1,3}(?:,\d{3})+|\d+)(?:\s*/-)?', lambda m: 'Rs. ' + group(m.group(1)), s, flags=re.I)
+
 def wa_desc_html(text):
     # Product descriptions are typed for WhatsApp, where *text* means bold.
     # Escape first, then turn *text* into <strong> and drop stray asterisks,

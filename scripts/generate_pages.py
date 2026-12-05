@@ -1,6 +1,6 @@
 import os, re, json, urllib.parse, tempfile, html as H
 from datetime import datetime, timezone
-from pagegen_helpers import get_clean_slug, parse_price_num, cat_title, truncate_meta, cld_optimize, icon_for, charts_html, CHARTS, wa_desc_html
+from pagegen_helpers import get_clean_slug, parse_price_num, cat_title, truncate_meta, cld_optimize, icon_for, charts_html, CHARTS, wa_desc_html, fmt_price
 
 BASE_URL = "https://animalhealth.pk"
 TODAY = datetime.now(timezone.utc).strftime('%Y-%m-%d')
@@ -52,8 +52,8 @@ try:
             'category':     (d.get('category') or '').strip(),
             'desc':         (d.get('desc') or '').strip(),
             'images':       d.get('images') or [],
-            'priceDisplay': (d.get('priceDisplay') or '').strip(),
-            'packSizes':    [ps for ps in (d.get('packSizes') or []) if ps.get('size')],
+            'priceDisplay': fmt_price(d.get('priceDisplay')),
+            'packSizes':    [{**ps, 'price': fmt_price(ps.get('price'))} for ps in (d.get('packSizes') or []) if ps.get('size')],
             'inStock':      d.get('inStock', True),
             'sortOrder':    d.get('sortOrder', 0) or 0,
             'minQty':       max(1, int(d.get('minQty') or 1)),
