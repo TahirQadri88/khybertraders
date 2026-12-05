@@ -219,8 +219,9 @@
         .reveal.revealed { opacity: 1; transform: translateY(0); }
         /* Farm Ki Baat video section. Urdu uses Nastaliq (brand rule); its
            stylesheet is only requested when the section nears the viewport. */
+        #useful-info, #products { scroll-margin-top: 88px; }
         .kt-ur { font-family: 'Noto Nastaliq Urdu', 'Manrope', sans-serif; }
-        .kt-ltr { direction: ltr; unicode-bidi: isolate; white-space: nowrap; font: 700 0.86em 'Manrope', sans-serif; }
+        .kt-vid-en { font: 700 11px/16px 'Manrope', sans-serif; letter-spacing: .06em; text-transform: uppercase; color: #131313; min-height: 16px; margin-top: 8px; text-align: right; }
         .kt-vid-row { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(150px, 44%); gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 8px; }
         /* Wider screens show one tidy row; the rest are a tap away on YouTube. */
         @media (min-width: 768px) { .kt-vid-row { grid-auto-flow: row; grid-template-columns: repeat(4, minmax(0, 1fr)); overflow: visible; gap: 16px; } .kt-vid:nth-child(n+5) { display: none; } }
@@ -228,10 +229,10 @@
         .kt-vid { scroll-snap-align: start; min-width: 0; }
         .kt-vid-frame { position: relative; display: block; width: 100%; aspect-ratio: 9 / 16; background: #131313; border: 0; padding: 0; border-radius: 8px; overflow: hidden; cursor: pointer; }
         .kt-vid-frame img, .kt-vid-frame iframe { width: 100%; height: 100%; object-fit: cover; border: 0; display: block; }
-        .kt-vid-play { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: 52px; height: 52px; border-radius: 50%; background: #FFF200; color: #000; display: flex; align-items: center; justify-content: center; font-size: 18px; box-shadow: 0 2px 10px rgba(0,0,0,.35); }
+        .kt-vid-play { position: absolute; left: 8px; bottom: 8px; width: 36px; height: 36px; border-radius: 50%; background: #FFF200; color: #000; display: flex; align-items: center; justify-content: center; font-size: 13px; box-shadow: 0 2px 8px rgba(0,0,0,.35); }
         .kt-vid-frame:hover .kt-vid-play { background: #fff; }
-        .kt-vid-ep { font: 500 12px/1.9 'Noto Nastaliq Urdu', 'Manrope', sans-serif; color: #4b5563; text-align: right; margin-top: 6px; }
-        .kt-vid-title { font: 600 14px/1.9 'Noto Nastaliq Urdu', 'Manrope', sans-serif; color: #131313; text-align: right; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; padding-bottom: 4px; }
+        .kt-vid-ep { font: 500 13px/2 'Noto Nastaliq Urdu', 'Manrope', sans-serif; color: #302E29; text-align: right; margin-top: 6px; }
+        .kt-vid-title { font: 600 16px/2.1 'Noto Nastaliq Urdu', 'Manrope', sans-serif; color: #131313; text-align: right; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; padding-bottom: 4px; }
 
         /* Respect the OS-level "reduce motion" preference: collapse every
            transition/animation to effectively instant rather than removing
@@ -273,11 +274,12 @@
                 <img src="images/KT_Logo_Icon_Black.png" alt="Khyber Traders" class="w-12 h-12 object-contain">
                 <div class="flex flex-col">
                     <span class="text-xl font-serif font-bold text-brand-dark leading-none tracking-tight">Khyber Traders</span>
-                    <span class="text-[10px] uppercase tracking-[0.25em] text-brand-maroon font-bold mt-1 font-mono">Wholesale Veterinary Pharmacy</span>
+                    <span class="text-[10px] uppercase tracking-[0.25em] text-brand-maroon font-bold mt-1 font-mono [text-wrap:balance]">Wholesale Veterinary Pharmacy</span>
                 </div>
             </div>
             <div class="hidden md:flex gap-10 text-xs font-bold uppercase tracking-widest text-gray-700 font-mono">
                 <a href="#products" class="hover:text-brand-maroon transition duration-300">Products</a>
+                <a href="#useful-info" class="hover:text-brand-maroon transition duration-300">Guides</a>
                 <a href="#about" class="hover:text-brand-maroon transition duration-300">Profile</a>
                 <a href="#contact" class="hover:text-brand-maroon transition duration-300">Contact</a>
             </div>
@@ -295,6 +297,7 @@
         <div id="mobile-menu" class="md:hidden border-t border-gray-100 bg-white">
             <div class="container mx-auto px-6 py-4 flex flex-col gap-5 text-xs font-bold uppercase tracking-widest text-gray-700 font-mono">
                 <a href="#products" class="hover:text-brand-maroon transition" onclick="closeMobileMenu()">Products</a>
+                <a href="#useful-info" class="hover:text-brand-maroon transition" onclick="closeMobileMenu()">Guides</a>
                 <a href="#about" class="hover:text-brand-maroon transition" onclick="closeMobileMenu()">Profile</a>
                 <a href="#contact" class="hover:text-brand-maroon transition" onclick="closeMobileMenu()">Contact</a>
                 <a href="https://wa.me/923352999006" class="text-green-700 font-bold flex items-center gap-2"><i class="fab fa-whatsapp text-lg"></i> WhatsApp Us</a>
@@ -316,12 +319,12 @@
                     The Gold Standard&nbsp;in <br>
                     <span class="italic text-brand-gold">Veterinary Health</span>
                 </h1>
-                <p class="text-white text-sm sm:text-lg font-light leading-relaxed mb-5 sm:mb-8 max-w-2xl mx-auto lg:mx-0">
+                <p class="text-white text-sm sm:text-lg font-light leading-relaxed mb-5 sm:mb-8 max-w-2xl mx-auto lg:mx-0 [text-wrap:balance]">
                     Specialized wholesale solutions for the Dairy and Cattle Industry, Karachi.
                 </p>
                 <div class="flex flex-row gap-3 sm:gap-4 justify-center lg:justify-start">
-                    <a href="#products" class="bg-brand-gold text-brand-dark font-bold text-sm sm:text-base py-3 sm:py-4 px-6 sm:px-10 hover:bg-white transition duration-300">Browse Products</a>
-                    <a href="https://wa.me/923352999006" class="border border-white text-white font-bold text-sm sm:text-base py-3 sm:py-4 px-6 sm:px-10 hover:bg-white hover:text-brand-dark transition duration-300">Contact Us</a>
+                    <a href="#products" class="bg-brand-gold text-brand-dark font-bold text-sm sm:text-base py-3 sm:py-4 px-4 sm:px-10 whitespace-nowrap hover:bg-white transition duration-300">Browse Products</a>
+                    <a href="#useful-info" class="border border-white text-white font-bold text-sm sm:text-base py-3 sm:py-4 px-4 sm:px-10 whitespace-nowrap hover:bg-white hover:text-brand-dark transition duration-300">Guides &amp; Videos</a>
                 </div>
             </div>
         </div>
@@ -420,6 +423,9 @@
         </div>
     </section>
 
+    <!-- Useful Information: video explainers + free charts, the target of
+         the hero's "Guides & Videos" button and the nav "Guides" link. -->
+    <div id="useful-info">
     <!-- Farm Ki Baat: YouTube explainer reels. Listed from videos.json, which
          the hourly sync refreshes from the channel's public feed, so new
          uploads appear here without editing the site. -->
@@ -429,7 +435,7 @@
                 <div>
                     <span class="text-brand-maroon font-bold uppercase tracking-widest text-[10px] font-mono">Useful Information</span>
                     <h2 id="videos-heading" class="text-xl sm:text-2xl font-serif font-bold text-brand-dark mt-0.5 leading-tight">Farm Ki Baat &mdash; Video Explainers</h2>
-                    <p class="kt-ur text-gray-600 text-sm mt-1 leading-loose" lang="ur" dir="rtl">جانوروں کی بیماریوں اور دیکھ بھال پر مختصر ویڈیوز</p>
+                    <p class="kt-ur mt-1" style="font-size:17px;line-height:2.1;color:#302E29" lang="ur" dir="rtl">جانوروں کی بیماریوں اور دیکھ بھال پر مختصر ویڈیوز</p>
                 </div>
                 <a href="https://www.youtube.com/@animalhealthpk" target="_blank" rel="noopener" class="text-xs font-bold uppercase tracking-widest text-brand-dark underline underline-offset-4 hover:text-brand-maroon whitespace-nowrap">All videos on YouTube &rarr;</a>
             </div>
@@ -443,13 +449,14 @@
         <div class="container mx-auto px-4 sm:px-6 text-center">
             <div class="mb-4 flex items-center justify-between max-w-2xl mx-auto text-left">
                 <div>
-                    <span class="text-brand-maroon font-bold uppercase tracking-widest text-[10px] font-mono">Downloads</span>
+                    <span class="text-brand-maroon font-bold uppercase tracking-widest text-[10px] font-mono">Free Downloads</span>
                     <h2 class="text-xl sm:text-2xl font-serif font-bold text-brand-dark mt-0.5 leading-tight">Free Resources &amp; Charts</h2>
                 </div>
             </div>
             <div id="resources-container" class="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5 max-w-3xl mx-auto text-left"></div>
         </div>
     </section>
+    </div>
 
     <!-- About Section (compact -- secondary to Products) -->
     <section id="about" class="py-14 bg-white border-b border-gray-100">
@@ -478,8 +485,8 @@
                         <i class="fas fa-boxes text-xl sm:text-2xl text-brand-dark mb-2"></i>
                         <h3 class="font-bold text-[9px] sm:text-[10px] tracking-widest text-brand-dark uppercase text-center">Wholesale</h3>
                     </div>
-                    <div class="bg-gray-800 text-white p-4 h-24 sm:h-28 flex flex-col justify-center items-center shadow-lg">
-                        <i class="fas fa-history text-xl sm:text-2xl text-gray-400 mb-2"></i>
+                    <div class="bg-brand-maroon text-white p-4 h-24 sm:h-28 flex flex-col justify-center items-center shadow-lg">
+                        <i class="fas fa-history text-xl sm:text-2xl text-brand-gold mb-2"></i>
                         <h3 class="font-bold text-[9px] sm:text-[10px] tracking-widest uppercase text-center">Legacy</h3>
                     </div>
                 </div>
@@ -488,7 +495,7 @@
     </section>
 
     <!-- FULLY RESTORED PERFECTED FOOTER (V52/V57) -->
-    <footer id="contact" class="bg-brand-dark text-white pt-24 pb-12">
+    <footer id="contact" class="bg-brand-dark text-white pt-24 pb-28 sm:pb-12">
         <div class="container mx-auto px-6">
             <div class="reveal flex flex-col items-center gap-10">
                 <div class="w-full max-w-3xl text-center md:text-left md:flex md:justify-between md:items-start md:gap-16">
@@ -503,14 +510,14 @@
                         </div>
                     </div>
                     <div class="flex gap-4 justify-center md:justify-start mt-2">
-                        <a href="https://www.facebook.com/khybertraderskhi/" aria-label="Khyber Traders on Facebook" class="w-12 h-12 bg-gray-800 flex items-center justify-center hover:bg-brand-maroon transition duration-300 text-white"><i class="fab fa-facebook-f"></i></a>
-                        <a href="https://www.instagram.com/animalhealthpk/" aria-label="Khyber Traders on Instagram" class="w-12 h-12 bg-gray-800 flex items-center justify-center hover:bg-brand-maroon transition duration-300 text-white"><i class="fab fa-instagram"></i></a>
-                        <a href="https://wa.me/923352999006" aria-label="Chat on WhatsApp" class="w-12 h-12 bg-gray-800 flex items-center justify-center hover:bg-brand-maroon transition duration-300 text-white"><i class="fab fa-whatsapp"></i></a>
+                        <a href="https://www.facebook.com/khybertraderskhi/" aria-label="Khyber Traders on Facebook" class="w-12 h-12 bg-white/10 flex items-center justify-center hover:bg-brand-maroon transition duration-300 text-white"><i class="fab fa-facebook-f"></i></a>
+                        <a href="https://www.instagram.com/animalhealthpk/" aria-label="Khyber Traders on Instagram" class="w-12 h-12 bg-white/10 flex items-center justify-center hover:bg-brand-maroon transition duration-300 text-white"><i class="fab fa-instagram"></i></a>
+                        <a href="https://wa.me/923352999006" aria-label="Chat on WhatsApp" class="w-12 h-12 bg-white/10 flex items-center justify-center hover:bg-brand-maroon transition duration-300 text-white"><i class="fab fa-whatsapp"></i></a>
                         <a href="https://maps.app.goo.gl/Bno7agdf2HcHZjKS9" target="_blank" aria-label="Get directions to Khyber Traders" class="w-12 h-12 bg-brand-maroon flex items-center justify-center hover:bg-white transition text-white hover:text-brand-dark"><i class="fas fa-location-arrow"></i></a>
                     </div>
                 </div>
             </div>
-            <div class="border-t border-gray-800 mt-16 pt-8 flex flex-col sm:flex-row justify-between items-center gap-3 text-[10px] uppercase tracking-widest text-gray-400 font-mono">
+            <div class="border-t border-white/10 mt-16 pt-8 flex flex-col sm:flex-row justify-between items-center gap-3 text-[10px] uppercase tracking-widest text-gray-400 font-mono">
                 <p>&copy; <span id="copyright-year">2024</span> Khyber Traders. All rights reserved.</p>
                 <div class="flex items-center gap-4">
                     <a href="/policy.html" class="hover:text-brand-goldBright transition">Returns &amp; Delivery Policy</a>
@@ -1387,15 +1394,16 @@
                     if (typeof gtag !== 'undefined') gtag('event', 'video_play', { video_id: v.id, video_title: v.title });
                 }, { once: true });
                 card.appendChild(frame);
+                // Brand rule: never mix Urdu and English on one line. English
+                // disease names in a title, e.g. "(Black Quarter)", move to their
+                // own line; every card reserves that line so captions align.
+                const headline = v.headline || v.title;
+                const english = (headline.match(/\(([A-Za-z][A-Za-z0-9 .\-]*)\)/g) || []).map(t => t.slice(1, -1));
+                const urdu = headline.replace(/\s*\([A-Za-z][A-Za-z0-9 .\-]*\)/g, '').replace(/\s+([:؟?،])/g, '$1').trim();
+                const en = el('p', 'kt-vid-en', english.join(' · ')); en.lang = 'en';
+                card.appendChild(en);
                 if (v.series) { const ep = el('p', 'kt-vid-ep', v.series); ep.lang = 'ur'; ep.dir = 'rtl'; card.appendChild(ep); }
-                // English terms inside Urdu titles, e.g. "(Black Quarter)", are
-                // isolated so they keep their order and never split across lines.
-                const h = el('h3', 'kt-vid-title'); h.lang = 'ur'; h.dir = 'rtl'; h.title = v.title;
-                (v.headline || v.title).split(/(\(?[A-Za-z][A-Za-z0-9 .\-]*\)?)/).forEach(part => {
-                    if (!part) return;
-                    if (/[A-Za-z]/.test(part)) { const lt = el('span', 'kt-ltr', part); lt.lang = 'en'; h.appendChild(lt); }
-                    else h.appendChild(document.createTextNode(part));
-                });
+                const h = el('h3', 'kt-vid-title', urdu || headline); h.lang = 'ur'; h.dir = 'rtl'; h.title = v.title;
                 card.appendChild(h);
                 row.appendChild(card);
             });
@@ -1430,6 +1438,27 @@
                 io.observe(section);
             } else { loadFont(); }
         }
+
+        // Content above the Useful Information area can finish loading while
+        // the smooth scroll is still running, leaving the jump short of its
+        // target. Re-align once the scroll ends so the heading sits just
+        // under the sticky nav.
+        document.addEventListener('click', e => {
+            const a = e.target.closest('a[href="#useful-info"]');
+            const target = document.getElementById('useful-info');
+            if (!a || !target) return;
+            e.preventDefault();
+            history.replaceState(null, '', '#useful-info');
+            target.scrollIntoView({ behavior: 'smooth' });
+            const settle = () => {
+                const nav = document.querySelector('nav');
+                const want = (nav ? nav.getBoundingClientRect().bottom : 0) + 8;
+                const off = target.getBoundingClientRect().top - want;
+                if (Math.abs(off) > 4) window.scrollBy({ top: off, behavior: 'instant' });
+            };
+            if ('onscrollend' in window) window.addEventListener('scrollend', settle, { once: true });
+            else setTimeout(settle, 1500);
+        });
 
         fetchProducts();
         fetchSettings();
