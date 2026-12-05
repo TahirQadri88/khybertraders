@@ -56,6 +56,15 @@ def fmt_price(text):
         return 'Rs. ' + group(whole.group(1))
     return re.sub(r'(?:Rs\.?|PKR)\s*(\d{1,3}(?:,\d{3})+|\d+)(?:\s*/-)?', lambda m: 'Rs. ' + group(m.group(1)), s, flags=re.I)
 
+_EMOJI = re.compile('[\U0001F000-\U0001FAFF\u2600-\u27BF\u2B00-\u2BFF\uFE0F\u200D\u20E3]')
+
+def strip_emoji(text):
+    # Brand rule: no emoji in product text. Display only: names keep their
+    # emoji as typed for slugs and cart keys. Keeps ©, ® and ™. Mirrors
+    # stripEmoji() in assets/cart.js.
+    lines = _EMOJI.sub('', str(text or '')).split('\n')
+    return '\n'.join(re.sub(r'[ \t]{2,}', ' ', l).strip() for l in lines).strip()
+
 def wa_desc_html(text):
     # Product descriptions are typed for WhatsApp, where *text* means bold.
     # Escape first, then turn *text* into <strong> and drop stray asterisks,

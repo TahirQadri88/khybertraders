@@ -17,7 +17,7 @@ import xml.etree.ElementTree as ET
 from html.parser import HTMLParser
 from pathlib import Path
 
-from pagegen_helpers import get_clean_slug
+from pagegen_helpers import get_clean_slug, strip_emoji
 
 SITEMAP_NS = {"sm": "http://www.sitemaps.org/schemas/sitemap/0.9"}
 
@@ -112,10 +112,14 @@ def validate(repo_root: Path) -> list:
         # (e.g. a literal `"` becomes `&quot;`) and JSON-escaped inside the
         # embedded window.__PRODUCT__ object (e.g. `"` becomes `\"`), so
         # check for any of those forms rather than the raw string.
+        # Visible text drops emoji (brand rule), so the emoji-free form counts too.
+        shown = strip_emoji(p["name"])
         name_variants = {
             p["name"],
             html.escape(p["name"]),
             json.dumps(p["name"])[1:-1],
+            shown,
+            html.escape(shown),
         }
         if not any(variant in html_text for variant in name_variants):
             problems.append(f"s/{p['slug']}.html does not contain the product's own name in any form")

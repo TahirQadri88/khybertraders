@@ -1,6 +1,6 @@
 import os, re, json, urllib.parse, tempfile, html as H
 from datetime import datetime, timezone
-from pagegen_helpers import get_clean_slug, parse_price_num, cat_title, truncate_meta, cld_optimize, icon_for, charts_html, CHARTS, wa_desc_html, fmt_price
+from pagegen_helpers import get_clean_slug, parse_price_num, cat_title, truncate_meta, cld_optimize, icon_for, charts_html, CHARTS, wa_desc_html, fmt_price, strip_emoji
 
 BASE_URL = "https://animalhealth.pk"
 TODAY = datetime.now(timezone.utc).strftime('%Y-%m-%d')
@@ -286,7 +286,10 @@ by_category = {}
 
 for p in rows:
     name  = p['name']
-    desc  = p['desc']
+    # Display copies without emoji (brand rule). `name` itself stays as typed:
+    # the slug, products.json and the embedded cart object key off it.
+    disp  = strip_emoji(name)
+    desc  = strip_emoji(p['desc'])
     imgs  = p['images']
     slug  = get_clean_slug(name)
     cat_slug = get_clean_slug(p['category'])
@@ -295,14 +298,14 @@ for p in rows:
     img   = imgs[0] if imgs else f"{BASE_URL}/images/website%20banner.jpg"
     page_url = f"{BASE_URL}/s/{slug}.html"
     cat_link = f"{BASE_URL}/c/{cat_slug}.html"
-    name_e = H.escape(name)
+    name_e = H.escape(disp)
     cat_e = H.escape(cat_title(p['category']))
     desc_line = desc.split(chr(10))[0].replace('*', '').strip() if desc else ''
     if desc_line.startswith('(') and desc_line.endswith(')'):
         desc_line = desc_line[1:-1].strip()
-    if desc_line.lower() == name.lower():
+    if desc_line.lower() == disp.lower():
         desc_line = ''
-    short_desc = H.escape(truncate_meta(f"{name} — {desc_line}. Wholesale from Khyber Traders, Karachi." if desc_line else f"{name} — wholesale veterinary supply from Khyber Traders, Karachi."))
+    short_desc = H.escape(truncate_meta(f"{disp} — {desc_line}. Wholesale from Khyber Traders, Karachi." if desc_line else f"{disp} — wholesale veterinary supply from Khyber Traders, Karachi."))
     pack_sizes = p.get('packSizes') or []
     price_num = parse_price_num(p['priceDisplay'])
     availability = "https://schema.org/InStock" if p['inStock'] else "https://schema.org/OutOfStock"
@@ -311,7 +314,7 @@ for p in rows:
     ld = {
         "@context": "https://schema.org",
         "@type": "Product",
-        "name": name,
+        "name": disp,
         "image": imgs if imgs else [img],
         "description": (desc.replace('*', '') if desc else short_desc)[:500],
         "sku": slug,
@@ -379,7 +382,7 @@ for p in rows:
         "itemListElement": [
             {"@type": "ListItem", "position": 1, "name": "Home", "item": f"{BASE_URL}/"},
             {"@type": "ListItem", "position": 2, "name": cat_title(p['category']), "item": cat_link},
-            {"@type": "ListItem", "position": 3, "name": name, "item": page_url},
+            {"@type": "ListItem", "position": 3, "name": disp, "item": page_url},
         ]
     }
     breadcrumb_ld_json = json.dumps(breadcrumb_ld, ensure_ascii=False).replace('</', '<\\/')
@@ -696,7 +699,7 @@ def make_category_page(cat, slug, products):
             # validator ("Either 'offers', 'review', or 'aggregateRating'
             # should be specified") on every single item, on every category
             # page.
-            {"@type": "WebPage", "name": p['name'], "url": f"{BASE_URL}/s/{p['slug']}.html"}
+            {"@type": "WebPage", "name": strip_emoji(p['name']), "url": f"{BASE_URL}/s/{p['slug']}.html"}
             for p in products
         ]
     }
@@ -725,10 +728,10 @@ def make_category_page(cat, slug, products):
             price_tag = f'<div class="cprice">{H.escape(p["priceDisplay"])}</div>'
         else:
             price_tag = ''
-        card_alt = f'{H.escape(p["name"])} — {cat_e} | Khyber Traders'
+        card_alt = f'{H.escape(strip_emoji(p["name"]))} — {cat_e} | Khyber Traders'
         cards.append(f'''<a class="card" href="{BASE_URL}/s/{p['slug']}.html">
     <img src="{cld_optimize(pimg, 450)}" alt="{card_alt}" loading="lazy">
-    <h3>{H.escape(p['name'])}</h3>
+    <h3>{H.escape(strip_emoji(p['name']))}</h3>
     {price_tag}
     </a>''')
 
@@ -805,7 +808,7 @@ sm_sections = []
 for cat in live_categories:
     cat_e = H.escape(cat_title(cat))
     cslug = get_clean_slug(cat)
-    items = ''.join(f'<li><a href="{BASE_URL}/s/{p["slug"]}.html">{H.escape(p["name"])}</a></li>' for p in by_category.get(cat, []))
+    items = ''.join(f'<li><a href="{BASE_URL}/s/{p["slug"]}.html">{H.escape(strip_emoji(p["name"]))}</a></li>' for p in by_category.get(cat, []))
     sm_sections.append(f'<h2 class="smcat"><a href="{BASE_URL}/c/{cslug}.html">{cat_e}</a></h2><ul class="smlist">{items}</ul>')
 sm_body = ''.join(sm_sections)
 sitemap_html = f"""<!DOCTYPE html>
