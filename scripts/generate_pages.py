@@ -1,6 +1,6 @@
 import os, re, json, urllib.parse, tempfile, html as H
 from datetime import datetime, timezone
-from pagegen_helpers import get_clean_slug, parse_price_num, cat_title, truncate_meta, cld_optimize, icon_for, wa_desc_html
+from pagegen_helpers import get_clean_slug, parse_price_num, cat_title, truncate_meta, cld_optimize, icon_for, charts_html, CHARTS, wa_desc_html
 
 BASE_URL = "https://animalhealth.pk"
 TODAY = datetime.now(timezone.utc).strftime('%Y-%m-%d')
@@ -90,6 +90,10 @@ h1 { font-family: 'Archivo', sans-serif; font-size: 28px; color: #131313; margin
 .stock-out { display: inline-block; background: #fee2e2; color: #991b1b; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; padding: 4px 10px; margin-bottom: 16px; }
 .product-img { width: 100%; max-width: 380px; display: block; background: #fff; border: 1px solid #e5e7eb; margin-bottom: 10px; }
 #share-canvas { display: none; }
+.charts { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; margin-bottom: 24px; }
+.chart figcaption { font-family: 'Archivo', sans-serif; font-weight: 700; font-size: 15px; margin-bottom: 8px; }
+.chart img { width: 100%; height: auto; display: block; border: 1px solid #e5e7eb; margin-bottom: 10px; }
+.chart .btn { width: 100%; justify-content: center; }
 .thumbs { display: flex; gap: 8px; margin-bottom: 20px; flex-wrap: wrap; }
 .thumbs img { width: 64px; height: 64px; object-fit: cover; background: #fff; border: 2px solid #e5e7eb; cursor: pointer; transition: border-color 0.15s; }
 .thumbs img:hover { border-color: #FFF200; }
@@ -286,6 +290,8 @@ for p in rows:
     imgs  = p['images']
     slug  = get_clean_slug(name)
     cat_slug = get_clean_slug(p['category'])
+    if slug in CHARTS:  # new bilingual charts replace the old single image
+        imgs = [f"{BASE_URL}/images/charts/{CHARTS[slug][0]}-{lang}.jpg" for lang in ("english", "urdu")]
     img   = imgs[0] if imgs else f"{BASE_URL}/images/website%20banner.jpg"
     page_url = f"{BASE_URL}/s/{slug}.html"
     cat_link = f"{BASE_URL}/c/{cat_slug}.html"
@@ -409,8 +415,9 @@ for p in rows:
     page_url_js_attr = H.escape(json.dumps(page_url))
 
     if is_resource:
+        download_btn = '' if slug in CHARTS else f'<a class="btn btn-primary" href="{img}" download target="_blank"><i class="fas fa-download"></i> Download Chart</a>'
         cta_html = (
-            f'<a class="btn btn-primary" href="{img}" download target="_blank"><i class="fas fa-download"></i> Download Chart</a>'
+            download_btn +
             f'<button type="button" class="btn btn-outline" onclick="shareProductNative(event,{name_js_attr})"><i class="fas fa-share-alt"></i> Share</button>'
         )
     elif p['inStock']:
@@ -494,8 +501,7 @@ for p in rows:
     <a href="{cat_link}" class="btn btn-outline"><i class="fas fa-arrow-left"></i> {cat_e}</a>
     </div>
     <div class="crumb"><a href="{BASE_URL}/">Home</a> &rsaquo; <a href="{cat_link}">{cat_e}</a> &rsaquo; {name_e}</div>
-    <img class="product-img" id="main-img" src="{cld_optimize(img, 700)}" alt="{alt_e}" loading="lazy">
-    {thumbs_html}
+    {charts_html(slug, BASE_URL) or f'<img class="product-img" id="main-img" src="{cld_optimize(img, 700)}" alt="{alt_e}" loading="lazy">' + thumbs_html}
     <h1>{name_e}</h1>
     {price_html}
     {stock_html}

@@ -94,3 +94,35 @@ def icon_for(cat):
         if kw in c: return ic
     return "box-open"
 
+
+# Bilingual chart files for the free "Useful Information" pages, keyed by
+# page slug. Files live in images/charts/{key}-{english|urdu}.{webp,jpg,pdf}.
+CHARTS = {
+    "useful-information---protocol-of-artificial-insemination-ai": (
+        "ov-synch-chart",
+        "OV Synch protocol chart for artificial insemination without heat detection: "
+        "Day 0 beta-carotene with vitamin E and GnRH, Day 7 PG (prostaglandin), Day 9 GnRH, "
+        "Day 10 A.I. within 12 to 20 hours, with brands and doses for cow, buffalo, sheep and goat"),
+    "useful-information---cattle-vaccination-chart-and-dosage-schedule": (
+        "vaccine-chart",
+        "Vaccination chart for cattle and goats: FMD, HS, clostridial, LSD and PPR vaccines "
+        "with doses, schedule, brands and how to store vaccines"),
+}
+
+def charts_html(slug, base_url):
+    """English + Urdu chart images with PDF downloads, or '' for other pages."""
+    if slug not in CHARTS:
+        return ""
+    key, alt = CHARTS[slug]
+    out = ['<div class="charts">']
+    for lang, label in (("english", "English"), ("urdu", "Urdu &middot; اردو")):
+        f = f"{base_url}/images/charts/{key}-{lang}"
+        out.append(
+            f'<figure class="chart"><figcaption>{label}</figcaption>'
+            f'<a href="{f}.jpg" target="_blank"><picture><source srcset="{f}.webp" type="image/webp">'
+            f'<img src="{f}.jpg" width="1080" height="1350" loading="lazy" '
+            f'alt="{html.escape(alt)} ({lang.title()} version) | Khyber Traders, AnimalHealth.PK"></picture></a>'
+            f'<a class="btn btn-primary" href="{f}.pdf" download><i class="fas fa-file-pdf"></i> Download {lang.title()} PDF</a>'
+            '</figure>')
+    out.append('</div>')
+    return "".join(out)

@@ -36,6 +36,10 @@ h1 { font-family: 'Archivo', sans-serif; font-size: 28px; color: #131313; margin
 .stock-out { display: inline-block; background: #fee2e2; color: #991b1b; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; padding: 4px 10px; margin-bottom: 16px; }
 .product-img { width: 100%; max-width: 380px; display: block; background: #fff; border: 1px solid #e5e7eb; margin-bottom: 10px; }
 #share-canvas { display: none; }
+.charts { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; margin-bottom: 24px; }
+.chart figcaption { font-family: 'Archivo', sans-serif; font-weight: 700; font-size: 15px; margin-bottom: 8px; }
+.chart img { width: 100%; height: auto; display: block; border: 1px solid #e5e7eb; margin-bottom: 10px; }
+.chart .btn { width: 100%; justify-content: center; }
 .thumbs { display: flex; gap: 8px; margin-bottom: 20px; flex-wrap: wrap; }
 .thumbs img { width: 64px; height: 64px; object-fit: cover; background: #fff; border: 2px solid #e5e7eb; cursor: pointer; transition: border-color 0.15s; }
 .thumbs img:hover { border-color: #FFF200; }
@@ -111,7 +115,6 @@ tailwind.config = {
     </div>
     <div class="crumb"><a href="https://animalhealth.pk/">Home</a> &rsaquo; <a href="https://animalhealth.pk/c/anti-lice-shampoo-for-cattle.html">Anti-Lice Shampoo for Cattle</a> &rsaquo; Anti-Lice Shampoo 350ml appx</div>
     <img class="product-img" id="main-img" src="https://animalhealth.pk/images/antilice1.jpeg" alt="Anti-Lice Shampoo 350ml appx — Anti-Lice Shampoo for Cattle | Khyber Traders" loading="lazy">
-    
     <h1>Anti-Lice Shampoo 350ml appx</h1>
     <div class="price">Rs. 500</div>
     <span class="stock-in">In Stock</span>

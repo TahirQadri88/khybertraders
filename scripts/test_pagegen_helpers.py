@@ -148,3 +148,17 @@ class TestWaDescHtml:
     def test_empty(self):
         assert wa_desc_html("") == ""
         assert wa_desc_html(None) == ""
+
+
+def test_charts_html_bilingual_with_pdfs():
+    from pagegen_helpers import charts_html, CHARTS
+    import os
+    root = os.path.join(os.path.dirname(__file__), "..")
+    for slug, (key, _alt) in CHARTS.items():
+        out = charts_html(slug, "https://animalhealth.pk")
+        for lang in ("english", "urdu"):
+            for ext in ("webp", "jpg", "pdf"):
+                assert f"/images/charts/{key}-{lang}.{ext}" in out
+                assert os.path.exists(os.path.join(root, "images", "charts", f"{key}-{lang}.{ext}"))
+        assert out.count('alt="') == 2
+    assert charts_html("some-product", "https://animalhealth.pk") == ""
