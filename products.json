@@ -4,14 +4,14 @@
     "name": "Farm Fresh Lite 400ml (Small)",
     "slug": "farm-fresh-lite-400ml-small",
     "inStock": true,
-    "priceDisplay": "Rs 500"
+    "priceDisplay": "Rs. 500"
   },
   {
     "category": "anti-lice shampoo for cattle",
     "name": "Field Fresh 5 Litre Shampoo",
     "slug": "field-fresh-5-litre-shampoo",
     "inStock": true,
-    "priceDisplay": "Rs. 3500"
+    "priceDisplay": "Rs. 3,500"
   },
   {
     "category": "anti-lice shampoo for cattle",
@@ -39,21 +39,21 @@
     "name": "Proven Drench 1000ml Mylab",
     "slug": "proven-drench-1000ml-mylab",
     "inStock": false,
-    "priceDisplay": "Rs. 4000"
+    "priceDisplay": "Rs. 4,000"
   },
   {
     "category": "dewromer drenches",
     "name": "Albensel 10% Selmore",
     "slug": "albensel-10-selmore",
     "inStock": true,
-    "priceDisplay": "Rs. 2000"
+    "priceDisplay": "Rs. 2,000"
   },
   {
     "category": "dewromer drenches",
     "name": "Punch 1000ml",
     "slug": "punch-1000ml",
     "inStock": true,
-    "priceDisplay": "Rs. 2000"
+    "priceDisplay": "Rs. 2,000"
   },
   {
     "category": "dewromer drenches",
@@ -67,42 +67,42 @@
     "name": "Avinide Drench China UM Ent.",
     "slug": "avinide-drench-china-um-ent",
     "inStock": false,
-    "priceDisplay": "Rs 5250"
+    "priceDisplay": "Rs. 5,250"
   },
   {
     "category": "dewromer drenches",
     "name": "Expel Drench 1000ml Mylab",
     "slug": "expel-drench-1000ml-mylab",
     "inStock": true,
-    "priceDisplay": "Rs. 2300"
+    "priceDisplay": "Rs. 2,300"
   },
   {
     "category": "dewromer drenches",
     "name": "Tramazol Drench 1000ml Univet Ireland",
     "slug": "tramazol-drench-1000ml-univet-ireland",
     "inStock": true,
-    "priceDisplay": "Rs. 5000"
+    "priceDisplay": "Rs. 5,000"
   },
   {
     "category": "dewromer drenches",
     "name": "Oxanid Drench 1000ml",
     "slug": "oxanid-drench-1000ml",
     "inStock": true,
-    "priceDisplay": "Rs. 2500"
+    "priceDisplay": "Rs. 2,500"
   },
   {
     "category": "dewromer drenches",
     "name": "Nilzan Plus 1000ml",
     "slug": "nilzan-plus-1000ml",
     "inStock": true,
-    "priceDisplay": "Rs. 3200"
+    "priceDisplay": "Rs. 3,200"
   },
   {
     "category": "dewromer drenches",
     "name": "Cloxa Gold Litre Drench",
     "slug": "cloxa-gold-litre-drench",
     "inStock": true,
-    "priceDisplay": "2000"
+    "priceDisplay": "Rs. 2,000"
   },
   {
     "category": "drench guns and drencher syringes",
@@ -123,35 +123,35 @@
     "name": "Power V Mix 5kg",
     "slug": "power-v-mix-5kg",
     "inStock": true,
-    "priceDisplay": "Rs. 3500"
+    "priceDisplay": "Rs. 3,500"
   },
   {
     "category": "feed premix & minerals mixture",
     "name": "HEAVY GOLD 5 in 1 Powder 20kg",
     "slug": "heavy-gold-5-in-1-powder-20kg",
     "inStock": true,
-    "priceDisplay": "Rs. 14500"
+    "priceDisplay": "Rs. 14,500"
   },
   {
     "category": "feed premix & minerals mixture",
     "name": "Mega V Mix 25kg Turkey",
     "slug": "mega-v-mix-25kg-turkey",
     "inStock": true,
-    "priceDisplay": "Rs. 13500"
+    "priceDisplay": "Rs. 13,500"
   },
   {
     "category": "feed premix & minerals mixture",
     "name": "FATTY VIT 6 IN 1 Powder 20kg",
     "slug": "fatty-vit-6-in-1-powder-20kg",
     "inStock": false,
-    "priceDisplay": "Rs. 13000"
+    "priceDisplay": "Rs. 13,000"
   },
   {
     "category": "feed premix & minerals mixture",
     "name": "Lactosol (4 in 1) 20 kg",
     "slug": "lactosol-4-in-1-20-kg",
     "inStock": true,
-    "priceDisplay": "Rs 12,500"
+    "priceDisplay": "Rs. 12,500"
   },
   {
     "category": "feeders and nipples",
@@ -165,21 +165,21 @@
     "name": "Nipples for Calves Universal (Fits in most bottles)",
     "slug": "nipples-for-calves-universal-fits-in-most-bottles",
     "inStock": true,
-    "priceDisplay": "Rs 85"
+    "priceDisplay": "Rs. 85"
   },
   {
     "category": "feeders and nipples",
     "name": "Calf Feeding Nipples — For Feeders",
     "slug": "calf-feeding-nipples--for-feeders",
     "inStock": true,
-    "priceDisplay": "Rs 130"
+    "priceDisplay": "Rs. 130"
   },
   {
     "category": "feeders and nipples",
     "name": "BABY GOAT NIPPLES with CAP",
     "slug": "baby-goat-nipples-with-cap",
     "inStock": true,
-    "priceDisplay": "Rs 85"
+    "priceDisplay": "Rs. 85"
   },
   {
     "category": "gripe water",
@@ -200,28 +200,28 @@
     "name": "IVOMEC (Merial/Boehringer, Brazil) 50 ML",
     "slug": "ivomec-merialboehringer-brazil-50-ml",
     "inStock": false,
-    "priceDisplay": "Rs. 8000"
+    "priceDisplay": "Rs. 8,000"
   },
   {
     "category": "ivomec & other skin inj.",
     "name": "ECOMECTIN UK 500ML",
     "slug": "ecomectin-uk-500ml",
     "inStock": true,
-    "priceDisplay": "Rs. 12000"
+    "priceDisplay": "Rs. 12,000"
   },
   {
     "category": "ivomec & other skin inj.",
     "name": "UNIMEC PLUS (Hilton Pharma, PK) 100ML",
     "slug": "unimec-plus-hilton-pharma-pk-100ml",
     "inStock": true,
-    "priceDisplay": "Rs. 1500"
+    "priceDisplay": "Rs. 1,500"
   },
   {
     "category": "ivomec & other skin inj.",
     "name": "IVOMEC (Merial/Boehringer, Brazil) 500 ML",
     "slug": "ivomec-merialboehringer-brazil-500-ml",
     "inStock": false,
-    "priceDisplay": "Rs.40000"
+    "priceDisplay": "Rs. 40,000"
   },
   {
     "category": "liver tonic / growth promoter / digestive support",
@@ -249,7 +249,7 @@
     "name": "Royal CAINA ®️ Original Steel Needles 17G and 16G and 18G 3/4\" (I.M)",
     "slug": "royal-caina--original-steel-needles-17g-and-16g-and-18g-34-im",
     "inStock": true,
-    "priceDisplay": "3900"
+    "priceDisplay": "Rs. 3,900"
   },
   {
     "category": "steel needles and reusable injectors for vet use",
@@ -263,21 +263,21 @@
     "name": "NOVASIL PLUS (BASF) USA 25kg",
     "slug": "novasil-plus-basf-usa-25kg",
     "inStock": true,
-    "priceDisplay": "Rs. 18500"
+    "priceDisplay": "Rs. 18,500"
   },
   {
     "category": "toxin binders",
     "name": "MEGA TOX PLUS (Yeast Based Toxin Binder) TURKEY 25KG",
     "slug": "mega-tox-plus-yeast-based-toxin-binder-turkey-25kg",
     "inStock": true,
-    "priceDisplay": "Rs. 13500"
+    "priceDisplay": "Rs. 13,500"
   },
   {
     "category": "toxin binders",
     "name": "MEGA TOX (Toxin Binder) TURKEY 25KG",
     "slug": "mega-tox-toxin-binder-turkey-25kg",
     "inStock": true,
-    "priceDisplay": "Rs. 8000"
+    "priceDisplay": "Rs. 8,000"
   },
   {
     "category": "vaccine chart and dosage schedule",
@@ -291,35 +291,35 @@
     "name": "CUBOLAC 100ml (SPAIN)",
     "slug": "cubolac-100ml-spain",
     "inStock": false,
-    "priceDisplay": "Rs. 8000"
+    "priceDisplay": "Rs. 8,000"
   },
   {
     "category": "vaccines",
     "name": "PPR Vaccine Russian 50 dose vial",
     "slug": "ppr-vaccine-russian-50-dose-vial",
     "inStock": false,
-    "priceDisplay": "Rs 2500"
+    "priceDisplay": "Rs. 2,500"
   },
   {
     "category": "vaccines",
     "name": "FMD (Foot & Mouth Disease) Vaccine Russian Oil Base",
     "slug": "fmd-foot-and-mouth-disease-vaccine-russian-oil-base",
     "inStock": false,
-    "priceDisplay": "Rs. 10500"
+    "priceDisplay": "Rs. 10,500"
   },
   {
     "category": "vaccines",
     "name": "LSD (lumpy skin disease) Vaccine 10 dose Turkey",
     "slug": "lsd-lumpy-skin-disease-vaccine-10-dose-turkey",
     "inStock": true,
-    "priceDisplay": "Rs. 3800"
+    "priceDisplay": "Rs. 3,800"
   },
   {
     "category": "vaccines",
     "name": "LSD (lumpy skin disease) Vaccine 50 dose Russia",
     "slug": "lsd-lumpy-skin-disease-vaccine-50-dose-russia",
     "inStock": false,
-    "priceDisplay": "Rs. 10000"
+    "priceDisplay": "Rs. 10,000"
   },
   {
     "category": "vaccines",
@@ -333,34 +333,34 @@
     "name": "PPR Vaccine Turkey (100 dose)",
     "slug": "ppr-vaccine-turkey-100-dose",
     "inStock": false,
-    "priceDisplay": "Rs 3500"
+    "priceDisplay": "Rs. 3,500"
   },
   {
     "category": "vaccines",
     "name": "ANTOX 9 100ml (Russia)",
     "slug": "antox-9-100ml-russia",
     "inStock": true,
-    "priceDisplay": "7500"
+    "priceDisplay": "Rs. 7,500"
   },
   {
     "category": "vaccines",
     "name": "FMD (Foot & Mouth Disease) Vaccine Russian Aqua / Jel Base",
     "slug": "fmd-foot-and-mouth-disease-vaccine-russian-aqua--jel-base",
     "inStock": false,
-    "priceDisplay": "Rs 9500"
+    "priceDisplay": "Rs. 9,500"
   },
   {
     "category": "vaccines",
     "name": "Aftodoll 50ml (FMD Vaccine) Turkey 🇹🇷",
     "slug": "aftodoll-50ml-fmd-vaccine-turkey-",
     "inStock": true,
-    "priceDisplay": "Rs 7500"
+    "priceDisplay": "Rs. 7,500"
   },
   {
     "category": "vaccines",
     "name": "Dilphes (HS Vaccine) 100ml Spain 🇪🇸",
     "slug": "dilphes-hs-vaccine-100ml-spain-",
     "inStock": true,
-    "priceDisplay": "Rs 7500"
+    "priceDisplay": "Rs. 7,500"
   }
 ]
