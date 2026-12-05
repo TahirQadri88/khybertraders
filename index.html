@@ -664,6 +664,12 @@
     <script>
         let allProducts  = [];
 
+        // New English + Urdu charts replace the old pictures (same map as CHARTS in scripts/pagegen_helpers.py).
+        const CHART_IMAGES = Object.fromEntries([
+            ['useful-information---protocol-of-artificial-insemination-ai', 'ov-synch-chart'],
+            ['useful-information---cattle-vaccination-chart-and-dosage-schedule', 'vaccine-chart'],
+        ].map(([slug, key]) => [slug, ['english', 'urdu'].map(l => `https://animalhealth.pk/images/charts/${key}-${l}.jpg`)]));
+
         async function fetchProducts() {
             const urlParams = new URLSearchParams(window.location.search);
             if (urlParams.get('item') || urlParams.get('cat')) document.getElementById('link-loader').style.display = 'flex';
@@ -676,7 +682,7 @@
                         category:     d.category || '',
                         name:         d.name || '',
                         desc:         d.desc || '',
-                        images:       d.images || [],
+                        images:       CHART_IMAGES[getCleanSlug(d.name || '')] || d.images || [],
                         packSizes:    d.packSizes || [],
                         priceDisplay: d.priceDisplay || '',
                         inStock:      d.inStock !== false,

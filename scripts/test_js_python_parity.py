@@ -171,3 +171,11 @@ class TestDescParityAcrossCartJsAndPython:
             assert js_result == wa_desc_html(d), (
                 f"waDescHtml({d!r}) diverges: cart.js={js_result!r} python={wa_desc_html(d)!r}"
             )
+
+
+def test_index_chart_images_match_python_charts():
+    import os, re
+    from pagegen_helpers import CHARTS
+    src = open(os.path.join(os.path.dirname(__file__), "..", "index.html"), encoding="utf-8").read()
+    pairs = dict(re.findall(r"\['(useful-information[^']+)', '([a-z-]+)'\]", src))
+    assert pairs == {slug: key for slug, (key, _alt) in CHARTS.items()}
