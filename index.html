@@ -99,7 +99,7 @@
     <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore-compat.js"></script>
 
     <!-- 5. STYLING & FONTS -->
-    <link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,700;0,800;1,700&family=Manrope:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..100,800&family=Instrument+Serif:ital@1&family=Manrope:wght@400;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
     <script src="https://cdn.tailwindcss.com"></script>
@@ -219,9 +219,19 @@
         .reveal.revealed { opacity: 1; transform: translateY(0); }
         /* Farm Ki Baat video section. Urdu uses Nastaliq (brand rule); its
            stylesheet is only requested when the section nears the viewport. */
+        /* Brand type system (khyber-traders-reels-studio config/brand.json +
+           MASTER_SKILL taste card): Archivo ExtraBold condensed for display,
+           Manrope 400/700 for text, Instrument Serif Italic for one accent word. */
+        h1, h2 { font-stretch: 78%; }
+        h1, h2, h3 { text-wrap: balance; }
+        .kt-accent { font-family: 'Instrument Serif', serif; font-style: italic; font-weight: 400; font-size: 1.12em; letter-spacing: 0; }
         #useful-info, #products { scroll-margin-top: 88px; }
+        /* When the order bar is showing, lift the floating buttons above it so
+           they never cover "Review order" (the bar sits ~70px tall at the foot). */
+        body:has(#kt-order-bar.show) #whatsapp-float { bottom: 96px; }
+        body:has(#kt-order-bar.show) #back-to-top { bottom: 168px; }
         .kt-ur { font-family: 'Noto Nastaliq Urdu', 'Manrope', sans-serif; }
-        .kt-vid-en { font: 700 11px/16px 'Manrope', sans-serif; letter-spacing: .06em; text-transform: uppercase; color: #131313; min-height: 16px; margin-top: 8px; text-align: right; }
+        .kt-vid-en { font: 700 12px/16px 'Manrope', sans-serif; letter-spacing: .06em; text-transform: uppercase; color: #131313; min-height: 16px; margin-top: 8px; text-align: right; }
         .kt-vid-row { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(150px, 44%); gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 8px; }
         /* Wider screens show one tidy row; the rest are a tap away on YouTube. */
         @media (min-width: 768px) { .kt-vid-row { grid-auto-flow: row; grid-template-columns: repeat(4, minmax(0, 1fr)); overflow: visible; gap: 16px; } .kt-vid:nth-child(n+5) { display: none; } }
@@ -247,21 +257,21 @@
         }
     </style>
 </head>
-<body class="bg-gray-50 text-gray-800 antialiased selection:bg-brand-maroon selection:text-white">
+<body class="bg-brand-light text-brand-maroon antialiased selection:bg-brand-maroon selection:text-white">
 
     <div id="link-loader">
         <i class="fas fa-circle-notch fa-spin text-brand-maroon text-5xl mb-4"></i>
-        <p class="text-brand-dark font-serif font-bold text-xl">Searching Inventory...</p>
+        <p class="text-brand-dark font-serif font-extrabold text-xl">Searching Inventory...</p>
     </div>
 
     <!-- Restored Top Bar -->
-    <div class="bg-brand-dark text-gray-300 text-[11px] uppercase tracking-widest py-3 border-b border-gray-900 font-mono">
+    <div class="bg-brand-dark text-gray-300 text-xs uppercase tracking-widest py-3 border-b border-gray-900 font-mono">
         <div class="container mx-auto px-6 flex flex-row justify-between items-center gap-2">
             <div class="flex gap-6">
-                <span><i class="fas fa-phone-alt text-brand-goldBright mr-2"></i> +92 335 2999006</span>
+                <span><i class="fas fa-phone-alt text-brand-goldBright mr-2"></i> +92 335 2999006<span class="hidden sm:inline"> &middot; +92 310 2999262</span></span>
                 <span class="hidden md:inline"><i class="fas fa-map-marker-alt text-brand-goldBright mr-2"></i> Medicine Market, Karachi</span>
             </div>
-            <div class="flex gap-6 font-semibold">
+            <div class="flex gap-6 font-bold">
                 <a href="https://animalhealth.pk" class="text-brand-goldBright hover:text-white transition duration-300">animalhealth.pk</a>
             </div>
         </div>
@@ -273,8 +283,8 @@
             <div class="flex items-center gap-4">
                 <img src="images/KT_Logo_Icon_Black.png" alt="Khyber Traders" class="w-12 h-12 object-contain">
                 <div class="flex flex-col">
-                    <span class="text-xl font-serif font-bold text-brand-dark leading-none tracking-tight">Khyber Traders</span>
-                    <span class="text-[10px] uppercase tracking-[0.25em] text-brand-maroon font-bold mt-1 font-mono [text-wrap:balance]">Wholesale Veterinary Pharmacy</span>
+                    <span class="text-xl font-serif font-extrabold text-brand-dark leading-none tracking-tight">Khyber Traders</span>
+                    <span class="text-xs uppercase tracking-[0.12em] text-brand-maroon font-bold mt-1 font-mono [text-wrap:balance]">Wholesale Veterinary Pharmacy</span>
                 </div>
             </div>
             <div class="hidden md:flex gap-10 text-xs font-bold uppercase tracking-widest text-gray-700 font-mono">
@@ -287,7 +297,7 @@
                 <button id="cart-btn" onclick="openCart()"
                     class="relative text-brand-maroon p-1" aria-label="View order list">
                     <i class="fas fa-shopping-cart text-xl"></i>
-                    <span id="cart-badge" class="hidden absolute -top-1 -right-1 bg-brand-maroon text-white text-[9px] font-bold rounded-full w-4 h-4 flex items-center justify-center leading-none"></span>
+                    <span id="cart-badge" class="hidden absolute -top-1 -right-1 bg-brand-maroon text-white text-xs font-bold rounded-full w-4 h-4 flex items-center justify-center leading-none"></span>
                 </button>
                 <button id="nav-toggle" class="md:hidden text-brand-maroon text-2xl p-1" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobile-menu">
                     <i class="fas fa-bars"></i>
@@ -313,13 +323,13 @@
         <div class="relative z-10 container mx-auto px-6 text-center lg:text-left">
             <div class="max-w-xl mx-auto lg:mx-0 fade-in">
                 <div class="inline-block bg-brand-gold px-5 py-1.5 sm:px-6 sm:py-2 mb-4 sm:mb-6">
-                    <span class="text-brand-dark text-[10px] sm:text-xs font-bold uppercase tracking-[0.2em]">A Legacy of Three Generations</span>
+                    <span class="text-brand-dark text-xs sm:text-xs font-bold uppercase tracking-[0.12em]">A Legacy of Three Generations</span>
                 </div>
-                <h1 class="text-3xl sm:text-4xl md:text-5xl xl:text-6xl font-serif font-bold text-white mb-3 sm:mb-5 leading-tight">
+                <h1 class="text-3xl sm:text-4xl md:text-5xl xl:text-6xl font-serif font-extrabold text-white mb-3 sm:mb-5 leading-tight">
                     The Gold Standard&nbsp;in <br>
-                    <span class="italic text-brand-gold">Veterinary Health</span>
+                    <span class="text-brand-gold">Veterinary <em class="kt-accent">Health</em></span>
                 </h1>
-                <p class="text-white text-sm sm:text-lg font-light leading-relaxed mb-5 sm:mb-8 max-w-2xl mx-auto lg:mx-0 [text-wrap:balance]">
+                <p class="text-white text-sm sm:text-lg font-normal leading-relaxed mb-5 sm:mb-8 max-w-2xl mx-auto lg:mx-0 [text-wrap:balance]">
                     Specialized wholesale solutions for the Dairy and Cattle Industry, Karachi.
                 </p>
                 <div class="flex flex-row gap-3 sm:gap-4 justify-center lg:justify-start">
@@ -335,15 +345,15 @@
         <div class="container mx-auto px-4 sm:px-6 py-4 grid grid-cols-1 sm:grid-cols-3 gap-3 max-w-5xl">
             <div class="flex items-center gap-3 px-3 py-2.5 bg-gray-50 border border-gray-100">
                 <span class="w-9 h-9 flex items-center justify-center flex-shrink-0 bg-brand-dark text-brand-gold"><i class="fas fa-shield-alt"></i></span>
-                <div><p class="text-[10px] font-bold uppercase tracking-widest text-brand-dark">Authentic products</p><p class="text-[11px] text-gray-600">Sourced for dairy and cattle care.</p></div>
+                <div><p class="text-xs font-bold uppercase tracking-widest text-brand-dark">Authentic products</p><p class="text-xs text-gray-600">Sourced for dairy and cattle care.</p></div>
             </div>
             <div class="flex items-center gap-3 px-3 py-2.5 bg-gray-50 border border-gray-100">
                 <span class="w-9 h-9 flex items-center justify-center flex-shrink-0 bg-brand-dark text-brand-gold"><i class="fas fa-boxes"></i></span>
-                <div><p class="text-[10px] font-bold uppercase tracking-widest text-brand-dark">Wholesale supply</p><p class="text-[11px] text-gray-600">Pack sizes and quantities to suit your farm.</p></div>
+                <div><p class="text-xs font-bold uppercase tracking-widest text-brand-dark">Wholesale supply</p><p class="text-xs text-gray-600">Pack sizes and quantities to suit your farm.</p></div>
             </div>
             <div class="flex items-center gap-3 px-3 py-2.5 bg-gray-50 border border-gray-100">
                 <span class="w-9 h-9 flex items-center justify-center flex-shrink-0 bg-brand-dark text-brand-gold"><i class="fas fa-snowflake"></i></span>
-                <div><p class="text-[10px] font-bold uppercase tracking-widest text-brand-dark">Delivery guidance</p><p class="text-[11px] text-gray-600">Cold-chain items stay within Karachi.</p></div>
+                <div><p class="text-xs font-bold uppercase tracking-widest text-brand-dark">Delivery guidance</p><p class="text-xs text-gray-600">Cold-chain items stay within Karachi.</p></div>
             </div>
         </div>
     </section>
@@ -352,8 +362,8 @@
     <section id="products" class="py-6 sm:py-10 bg-brand-light border-y border-gray-200">
         <div class="container mx-auto px-4 sm:px-6 text-center">
             <div class="mb-4 max-w-[1280px] mx-auto md:px-6 text-left">
-                <span class="text-brand-maroon font-bold uppercase tracking-widest text-[10px] font-mono">Catalog</span>
-                <h2 class="text-xl sm:text-2xl font-serif font-bold text-brand-dark mt-0.5 leading-tight">Product Categories</h2>
+                <span class="text-brand-maroon font-bold uppercase tracking-widest text-xs font-mono">Catalog</span>
+                <h2 class="text-xl sm:text-2xl font-serif font-extrabold text-brand-dark mt-0.5 leading-tight">Product Categories</h2>
             </div>
             <div class="mb-4 max-w-[1280px] mx-auto md:px-6">
                 <div class="relative max-w-2xl">
@@ -377,7 +387,7 @@
             <details class="mt-6 mb-4 max-w-2xl mx-auto bg-white border border-brand-gold/40 text-left shadow-sm">
                 <summary class="px-4 py-3 text-xs font-bold text-brand-maroon uppercase tracking-widest flex items-center gap-2 cursor-pointer select-none list-none">
                     <i class="fas fa-info-circle"></i> How to Place an Order
-                    <i class="fas fa-chevron-down ml-auto text-[10px] text-gray-400"></i>
+                    <i class="fas fa-chevron-down ml-auto text-xs text-gray-400"></i>
                 </summary>
                 <div class="px-4 pb-3 pt-1 border-t border-brand-gold/20">
                     <ol class="text-sm text-gray-800 space-y-2">
@@ -391,7 +401,7 @@
 
             <!-- Order & Delivery Terms -->
             <div class="mb-4 max-w-2xl mx-auto border-l-4 border-brand-maroon bg-white px-4 py-3 text-left shadow-sm">
-                <p class="font-bold text-brand-dark text-[11px] uppercase tracking-widest mb-2">Order &amp; Delivery Terms</p>
+                <p class="font-bold text-brand-dark text-xs uppercase tracking-widest mb-2">Order &amp; Delivery Terms</p>
                 <ul class="text-xs text-gray-800 space-y-1 leading-relaxed">
                     <li id="policy-min-order-line" class="hidden">• Minimum order value for delivery: <strong class="text-brand-maroon" id="policy-min-order"></strong></li>
                     <li>• Delivery charges depend on your area and vehicle — confirmed at time of order</li>
@@ -402,7 +412,7 @@
 
             <!-- Returns & Exchange Policy -->
             <div id="returns-policy" class="mb-4 max-w-2xl mx-auto border-l-4 border-brand-maroon bg-white px-4 py-3 text-left shadow-sm">
-                <p class="font-bold text-brand-dark text-[11px] uppercase tracking-widest mb-2">Returns &amp; Exchange Policy</p>
+                <p class="font-bold text-brand-dark text-xs uppercase tracking-widest mb-2">Returns &amp; Exchange Policy</p>
                 <ul class="text-xs text-gray-800 space-y-1 leading-relaxed">
                     <li>• Unopened items may be returned within 7 days of delivery — delivery charges apply</li>
                     <li>• Opened items are not eligible for return or exchange</li>
@@ -418,7 +428,7 @@
                         </ol>
                     </li>
                 </ul>
-                <a href="/policy.html" class="inline-block mt-2 text-[11px] font-bold uppercase tracking-widest text-brand-maroon hover:text-brand-gold transition">View full policy &rarr;</a>
+                <a href="/policy.html" class="inline-block mt-2 text-xs font-bold uppercase tracking-widest text-brand-maroon hover:text-brand-gold transition">View full policy &rarr;</a>
             </div>
         </div>
     </section>
@@ -433,8 +443,8 @@
         <div class="container mx-auto px-4 sm:px-6">
             <div class="mb-4 max-w-[1280px] mx-auto md:px-6 flex flex-col sm:flex-row sm:items-end sm:justify-between gap-2">
                 <div>
-                    <span class="text-brand-maroon font-bold uppercase tracking-widest text-[10px] font-mono">Useful Information</span>
-                    <h2 id="videos-heading" class="text-xl sm:text-2xl font-serif font-bold text-brand-dark mt-0.5 leading-tight">Farm Ki Baat &mdash; Video Explainers</h2>
+                    <span class="text-brand-maroon font-bold uppercase tracking-widest text-xs font-mono">Useful Information</span>
+                    <h2 id="videos-heading" class="text-xl sm:text-2xl font-serif font-extrabold text-brand-dark mt-0.5 leading-tight">Farm Ki Baat &mdash; Video Explainers</h2>
                     <p class="kt-ur mt-1" style="font-size:17px;line-height:2.1;color:#302E29" lang="ur" dir="rtl">جانوروں کی بیماریوں اور دیکھ بھال پر مختصر ویڈیوز</p>
                 </div>
                 <a href="https://www.youtube.com/@animalhealthpk" target="_blank" rel="noopener" class="text-xs font-bold uppercase tracking-widest text-brand-dark underline underline-offset-4 hover:text-brand-maroon whitespace-nowrap">All videos on YouTube &rarr;</a>
@@ -449,8 +459,8 @@
         <div class="container mx-auto px-4 sm:px-6 text-center">
             <div class="mb-4 flex items-center justify-between max-w-2xl mx-auto text-left">
                 <div>
-                    <span class="text-brand-maroon font-bold uppercase tracking-widest text-[10px] font-mono">Free Downloads</span>
-                    <h2 class="text-xl sm:text-2xl font-serif font-bold text-brand-dark mt-0.5 leading-tight">Free Resources &amp; Charts</h2>
+                    <span class="text-brand-maroon font-bold uppercase tracking-widest text-xs font-mono">Free Downloads</span>
+                    <h2 class="text-xl sm:text-2xl font-serif font-extrabold text-brand-dark mt-0.5 leading-tight">Free Resources &amp; Charts</h2>
                 </div>
             </div>
             <div id="resources-container" class="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5 max-w-3xl mx-auto text-left"></div>
@@ -467,7 +477,7 @@
                         <div class="h-1 w-10 bg-brand-maroon"></div>
                         <span class="text-brand-maroon font-bold uppercase tracking-widest text-xs font-mono">About Us</span>
                     </div>
-                    <h2 class="text-2xl font-serif font-bold text-brand-dark mb-3 leading-tight">Authentic Medicines for the Modern Dairy Industry</h2>
+                    <h2 class="text-2xl font-serif font-extrabold text-brand-dark mb-3 leading-tight">Authentic Medicines for the Modern Dairy Industry</h2>
                     <p class="text-gray-800 text-sm leading-relaxed">
                         A dedicated Wholesale Veterinary Pharmacy at Katchi Gali, Karachi — serving the dairy and cattle industry with authentic medicines and vaccines for more than 3 decades.
                     </p>
@@ -475,19 +485,19 @@
                 <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4 flex-1 w-full">
                     <div class="bg-brand-dark text-white p-4 h-24 sm:h-28 flex flex-col justify-center items-center shadow-lg">
                         <i class="fas fa-map-marked-alt text-xl sm:text-2xl text-brand-goldBright mb-2"></i>
-                        <h3 class="font-bold text-[9px] sm:text-[10px] tracking-widest uppercase text-center">Katchi Gali</h3>
+                        <h3 class="font-bold text-xs sm:text-xs tracking-widest uppercase text-center">Katchi Gali</h3>
                     </div>
                     <div class="bg-brand-maroon p-4 h-24 sm:h-28 flex flex-col justify-center items-center text-white shadow-lg">
                         <i class="fas fa-shield-alt text-xl sm:text-2xl text-white mb-2"></i>
-                        <h3 class="font-bold text-[9px] sm:text-[10px] tracking-widest uppercase text-center">Authentic</h3>
+                        <h3 class="font-bold text-xs sm:text-xs tracking-widest uppercase text-center">Authentic</h3>
                     </div>
                     <div class="bg-brand-gold p-4 h-24 sm:h-28 flex flex-col justify-center items-center">
                         <i class="fas fa-boxes text-xl sm:text-2xl text-brand-dark mb-2"></i>
-                        <h3 class="font-bold text-[9px] sm:text-[10px] tracking-widest text-brand-dark uppercase text-center">Wholesale</h3>
+                        <h3 class="font-bold text-xs sm:text-xs tracking-widest text-brand-dark uppercase text-center">Wholesale</h3>
                     </div>
                     <div class="bg-brand-maroon text-white p-4 h-24 sm:h-28 flex flex-col justify-center items-center shadow-lg">
                         <i class="fas fa-history text-xl sm:text-2xl text-brand-gold mb-2"></i>
-                        <h3 class="font-bold text-[9px] sm:text-[10px] tracking-widest uppercase text-center">Legacy</h3>
+                        <h3 class="font-bold text-xs sm:text-xs tracking-widest uppercase text-center">Legacy</h3>
                     </div>
                 </div>
             </div>
@@ -503,9 +513,9 @@
                         <div class="inline-block bg-white p-4 mb-8 shadow-lg">
                             <img src="images/KT_Logo_Full_Black.png" alt="Khyber Traders — Wholesale Veterinary Pharmacy" class="w-full max-w-[220px]">
                         </div>
-                        <div class="space-y-6 text-gray-300 text-sm font-light">
+                        <div class="space-y-6 text-gray-300 text-sm font-normal">
                             <p class="flex gap-4 items-start justify-center md:justify-start"><i class="fas fa-map-pin text-brand-goldBright mt-1"></i> <span>Shop A2, Noori Center, Katchi Gali No 2,<br>Near Denso Hall, Karachi.</span></p>
-                            <p class="flex gap-4 items-center justify-center md:justify-start"><i class="fas fa-phone text-brand-goldBright"></i> <span>+92 335 2999006</span></p>
+                            <p class="flex gap-4 items-center justify-center md:justify-start"><i class="fas fa-phone text-brand-goldBright"></i> <span><a href="tel:+923352999006">+92 335 2999006</a><br><a href="tel:+923102999262">+92 310 2999262</a></span></p>
                             <p class="flex gap-4 items-center justify-center md:justify-start"><i class="fas fa-clock text-brand-goldBright"></i> <span>12:30 PM – 8:00 PM (Mon-Sat)</span></p>
                         </div>
                     </div>
@@ -517,7 +527,7 @@
                     </div>
                 </div>
             </div>
-            <div class="border-t border-white/10 mt-16 pt-8 flex flex-col sm:flex-row justify-between items-center gap-3 text-[10px] uppercase tracking-widest text-gray-400 font-mono">
+            <div class="border-t border-white/10 mt-16 pt-8 flex flex-col sm:flex-row justify-between items-center gap-3 text-xs text-gray-400 text-center">
                 <p>&copy; <span id="copyright-year">2024</span> Khyber Traders. All rights reserved.</p>
                 <div class="flex items-center gap-4">
                     <a href="/policy.html" class="hover:text-brand-goldBright transition">Returns &amp; Delivery Policy</a>
@@ -534,7 +544,7 @@
             <div class="w-full max-w-6xl p-4 sm:p-8 my-6 sm:my-12 text-left transition-all transform bg-white shadow-2xl relative border-t-4 border-brand-maroon">
                 <!-- Sticky Header: Title and Close Button together to prevent overlap and cutoff -->
                 <div class="sticky top-0 z-50 bg-white/95 backdrop-blur-sm pb-4 sm:pb-6 border-b mb-6 sm:mb-10 flex justify-between items-start pt-2">
-                    <h3 id="modal-title" class="text-2xl sm:text-4xl font-serif font-bold text-brand-dark capitalize mt-2">Category</h3>
+                    <h3 id="modal-title" class="text-2xl sm:text-4xl font-serif font-extrabold text-brand-dark capitalize mt-2">Category</h3>
                     <button onclick="closeCategoryModal()" aria-label="Close" class="text-gray-400 hover:text-brand-maroon text-3xl transition ml-4 mt-2 p-2">
                         <i class="fas fa-times"></i>
                     </button>
@@ -573,9 +583,9 @@
     </div>
 
     <!-- Floating WhatsApp Button -->
-    <a href="https://wa.me/923352999006" target="_blank" rel="noopener"
+    <a id="whatsapp-float" href="https://wa.me/923352999006" target="_blank" rel="noopener"
        aria-label="Chat on WhatsApp"
-       class="fixed bottom-6 right-6 z-[200] w-14 h-14 bg-green-500 hover:bg-green-600 text-white rounded-full flex items-center justify-center shadow-xl transition-transform duration-300 hover:scale-110">
+       class="fixed bottom-6 right-6 z-[200] w-14 h-14 bg-green-700 hover:bg-green-800 text-white rounded-full flex items-center justify-center shadow-xl transition-transform duration-300 hover:scale-110">
         <i class="fab fa-whatsapp text-3xl"></i>
     </a>
 
@@ -621,7 +631,7 @@
                     Review Order &amp; Checkout <i class="fas fa-arrow-right text-xs"></i>
                 </button>
                 <button onclick="clearCart()"
-                    class="w-full text-[10px] text-gray-500 hover:text-red-500 transition py-1 uppercase tracking-widest">
+                    class="w-full text-xs text-gray-500 hover:text-red-500 transition py-1 uppercase tracking-widest">
                     Clear all items
                 </button>
             </div>
@@ -640,11 +650,11 @@
         <div class="flex-1 overflow-y-auto">
             <div class="max-w-lg mx-auto px-4 py-5 space-y-4">
                 <div class="bg-white border border-gray-200 shadow-sm">
-                    <p class="px-4 pt-3 pb-2 text-[10px] font-bold uppercase tracking-widest text-gray-700 border-b border-gray-100"><i class="fas fa-receipt mr-1 text-brand-maroon"></i> Order Preview</p>
+                    <p class="px-4 pt-3 pb-2 text-xs font-bold uppercase tracking-widest text-gray-700 border-b border-gray-100"><i class="fas fa-receipt mr-1 text-brand-maroon"></i> Order Preview</p>
                     <div id="checkout-items"></div>
                 </div>
                 <div class="border-l-4 border-brand-maroon bg-white px-4 py-3 shadow-sm">
-                    <p class="font-bold text-brand-dark text-[11px] uppercase tracking-widest mb-2">Order &amp; Delivery Terms</p>
+                    <p class="font-bold text-brand-dark text-xs uppercase tracking-widest mb-2">Order &amp; Delivery Terms</p>
                     <ul class="text-xs text-gray-800 space-y-1 leading-relaxed">
                         <li id="checkout-min-order-line" class="hidden">• Minimum order value for delivery: <strong class="text-brand-maroon" id="checkout-min-order"></strong></li>
                         <li>• Delivery charges depend on your area and vehicle — confirmed at time of order</li>
@@ -654,7 +664,7 @@
                     </ul>
                 </div>
                 <div class="border-l-4 border-brand-maroon bg-white px-4 py-3 shadow-sm">
-                    <p class="font-bold text-brand-dark text-[11px] uppercase tracking-widest mb-2">Returns &amp; Exchange Policy</p>
+                    <p class="font-bold text-brand-dark text-xs uppercase tracking-widest mb-2">Returns &amp; Exchange Policy</p>
                     <ul class="text-xs text-gray-800 space-y-1 leading-relaxed">
                         <li>• Unopened items may be returned within 7 days of delivery — delivery charges apply</li>
                         <li>• Opened items are not eligible for return or exchange</li>
@@ -670,10 +680,10 @@
                             </ol>
                         </li>
                     </ul>
-                    <a href="/policy.html" target="_blank" rel="noopener" class="inline-block mt-2 text-[11px] font-bold uppercase tracking-widest text-brand-maroon hover:text-brand-gold transition">View full policy &rarr;</a>
+                    <a href="/policy.html" target="_blank" rel="noopener" class="inline-block mt-2 text-xs font-bold uppercase tracking-widest text-brand-maroon hover:text-brand-gold transition">View full policy &rarr;</a>
                 </div>
                 <div class="bg-white border border-gray-200 shadow-sm px-4 py-4">
-                    <p class="text-[10px] text-gray-700 uppercase tracking-widest mb-3 font-bold">Delivery Details <span class="font-normal normal-case text-brand-maroon">(required)</span></p>
+                    <p class="text-xs text-gray-700 uppercase tracking-widest mb-3 font-bold">Delivery Details <span class="font-normal normal-case text-brand-maroon">(required)</span></p>
                     <input id="cart-customer-name" type="text" placeholder="Your name *" required
                         class="w-full border border-gray-200 px-3 py-2.5 text-sm mb-2 focus:outline-none focus:border-brand-maroon transition bg-white">
                     <input id="cart-customer-phone" type="tel" placeholder="Contact number *" required
@@ -687,12 +697,12 @@
         </div>
         <div class="flex-shrink-0 bg-white border-t px-4 py-4 shadow-[0_-4px_12px_rgba(0,0,0,0.06)]">
             <div class="max-w-lg mx-auto space-y-2">
-                <div id="cart-min-order-note" class="hidden text-[10px] text-amber-800 bg-amber-50 border border-amber-200 px-3 py-2 text-center leading-relaxed"></div>
+                <div id="cart-min-order-note" class="hidden text-xs text-amber-800 bg-amber-50 border border-amber-200 px-3 py-2 text-center leading-relaxed"></div>
                 <button onclick="checkoutViaWhatsApp()"
-                    class="w-full bg-green-500 hover:bg-green-600 text-white font-bold py-3.5 text-sm uppercase tracking-widest flex items-center justify-center gap-2 transition shadow-md">
+                    class="w-full bg-green-700 hover:bg-green-800 text-white font-bold py-3.5 text-sm uppercase tracking-widest flex items-center justify-center gap-2 transition shadow-md">
                     <i class="fab fa-whatsapp text-lg"></i> Send Order on WhatsApp
                 </button>
-                <p class="text-[10px] text-gray-600 text-center leading-relaxed">
+                <p class="text-xs text-gray-600 text-center leading-relaxed">
                     <i class="fas fa-truck mr-1"></i>Delivery time depends on your area and will be confirmed by our representative on WhatsApp.
                 </p>
             </div>
@@ -751,7 +761,7 @@
                             </button>
                             <a href="https://wa.me/923352999006?text=${encodeURIComponent('Hi, I could not load the product list on animalhealth.pk — could you help me place an order?')}"
                                target="_blank" rel="noopener"
-                               class="inline-block mt-3 bg-green-500 hover:bg-green-600 text-white font-bold py-3 px-8 transition">
+                               class="inline-block mt-3 bg-green-700 hover:bg-green-800 text-white font-bold py-3 px-8 transition">
                                 <i class="fab fa-whatsapp mr-2"></i> Order via WhatsApp Instead
                             </a>
                         </div>`;
@@ -841,17 +851,17 @@
                         <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-full flex items-center justify-center mb-3 bg-brand-dark transition-transform duration-300 group-hover:scale-110">
                             <i class="fas ${getCategoryIcon(cat)} text-2xl sm:text-3xl text-brand-gold"></i>
                         </div>
-                        <h3 class="font-bold text-base sm:text-lg leading-tight capitalize text-brand-dark font-serif mb-1">${cat}</h3>
+                        <h3 class="font-extrabold text-base sm:text-lg leading-tight capitalize text-brand-dark font-serif mb-1">${cat}</h3>
                         <p class="text-xs sm:text-sm font-bold text-brand-dark">${count} product${count !== 1 ? 's' : ''}</p>
                     </div>
                     <div class="flex border-t border-black/15 flex-shrink-0">
                         <button onclick="openCategoryModal('${safeCat}')"
-                                class="flex-1 flex items-center justify-center gap-1.5 py-2.5 text-[10px] sm:text-xs font-bold uppercase tracking-wide text-brand-dark hover:bg-black/10 transition border-r border-black/15"
+                                class="flex-1 flex items-center justify-center gap-1.5 py-2.5 text-xs sm:text-xs font-bold uppercase tracking-wide text-brand-dark hover:bg-black/10 transition border-r border-black/15"
                                 title="View products">
                             <i class="fas fa-eye"></i> View
                         </button>
                         <button onclick="shareCategory(event, '${safeCat}')"
-                                class="flex-1 flex items-center justify-center gap-1.5 py-2.5 text-[10px] sm:text-xs font-bold uppercase tracking-wide text-brand-dark hover:bg-black/10 transition"
+                                class="flex-1 flex items-center justify-center gap-1.5 py-2.5 text-xs sm:text-xs font-bold uppercase tracking-wide text-brand-dark hover:bg-black/10 transition"
                                 title="Share category">
                             <i class="fas fa-share-alt"></i> Share
                         </button>
@@ -877,14 +887,14 @@
                               : `<i class="fas fa-file-download text-gray-300 text-3xl"></i>`}
                     </div>
                     <div class="p-4 flex flex-col flex-grow">
-                        <span class="inline-block bg-brand-gold text-brand-dark text-[9px] font-bold uppercase tracking-widest px-2 py-0.5 mb-1.5 self-start">Free Download</span>
-                        <h3 class="font-bold text-brand-dark text-base sm:text-lg font-serif leading-snug mb-1">${p.name.replace('Useful Information - ', '')}</h3>
+                        <span class="inline-block bg-brand-gold text-brand-dark text-xs font-bold uppercase tracking-widest px-2 py-0.5 mb-1.5 self-start">Free Download</span>
+                        <h3 class="font-extrabold text-brand-dark text-base sm:text-lg font-serif leading-snug mb-1">${p.name.replace('Useful Information - ', '')}</h3>
                         <p class="text-xs text-gray-600 mb-3 line-clamp-2 leading-relaxed">${plainDesc || 'Free downloadable reference chart.'}</p>
                         <div class="grid grid-cols-2 gap-2 mt-auto">
                             ${img
-                                ? `<a href="${img}" download target="_blank" class="bg-brand-dark hover:bg-black text-white py-2.5 text-[10px] sm:text-xs font-bold uppercase flex items-center justify-center gap-1.5 transition"><i class="fas fa-download"></i> Download</a>`
-                                : `<button disabled class="bg-gray-200 text-gray-400 py-2.5 text-[10px] sm:text-xs font-bold uppercase cursor-not-allowed">Unavailable</button>`}
-                            <button onclick="shareProductNative(event,'${p.name.replace(/'/g,"\\'")}')" class="border border-brand-dark/20 text-brand-dark hover:border-brand-gold py-2.5 text-[10px] sm:text-xs font-bold uppercase flex items-center justify-center gap-1.5 transition"><i class="fas fa-share-alt"></i> Share</button>
+                                ? `<a href="${img}" download target="_blank" class="bg-brand-dark hover:bg-black text-white py-2.5 text-xs sm:text-xs font-bold uppercase flex items-center justify-center gap-1.5 transition"><i class="fas fa-download"></i> Download</a>`
+                                : `<button disabled class="bg-gray-200 text-gray-400 py-2.5 text-xs sm:text-xs font-bold uppercase cursor-not-allowed">Unavailable</button>`}
+                            <button onclick="shareProductNative(event,'${p.name.replace(/'/g,"\\'")}')" class="border border-brand-dark/20 text-brand-dark hover:border-brand-gold py-2.5 text-xs sm:text-xs font-bold uppercase flex items-center justify-center gap-1.5 transition"><i class="fas fa-share-alt"></i> Share</button>
                         </div>
                     </div>
                 </div>`;
@@ -913,25 +923,25 @@
                 <div class="bg-white border border-gray-100 hover:border-brand-gold hover:shadow-xl transition-all duration-300 flex flex-col overflow-hidden">
                     <div class="aspect-square overflow-hidden relative bg-gray-50 border-b">
                         ${slides}
-                        ${p.images.length > 1 ? `<span id="img-count-${index}" class="absolute bottom-2 right-2 z-[15] bg-black/50 text-white text-[8px] px-1.5 py-0.5 rounded pointer-events-none">1 / ${p.images.length}</span>` : ''}
-                        ${!p.inStock ? `<div class="absolute inset-0 bg-black/50 flex items-center justify-center pointer-events-none z-10"><span class="bg-red-600 text-white text-[9px] sm:text-[10px] font-bold uppercase tracking-widest px-3 py-1">Out of Stock</span></div>` : ''}
+                        ${p.images.length > 1 ? `<span id="img-count-${index}" class="absolute bottom-2 right-2 z-[15] bg-black/50 text-white text-xs px-1.5 py-0.5 rounded pointer-events-none">1 / ${p.images.length}</span>` : ''}
+                        ${!p.inStock ? `<div class="absolute inset-0 bg-black/50 flex items-center justify-center pointer-events-none z-10"><span class="bg-red-600 text-white text-xs sm:text-xs font-bold uppercase tracking-widest px-3 py-1">Out of Stock</span></div>` : ''}
                     </div>
                     <div class="p-3 sm:p-4 flex flex-col flex-grow">
-                        <a href="${redirectLink}" target="_blank" class="font-bold text-brand-dark mb-1 text-sm sm:text-base font-serif leading-snug hover:text-brand-maroon transition block">${p.name}</a>
-                        <span class="inline-block bg-brand-maroon/10 text-brand-maroon text-[9px] sm:text-[10px] font-bold uppercase tracking-widest px-2 py-0.5 mb-1.5 self-start font-mono">${p.category}</span>
+                        <a href="${redirectLink}" target="_blank" class="font-extrabold text-brand-dark mb-1 text-sm sm:text-base font-serif leading-snug hover:text-brand-maroon transition block">${p.name}</a>
+                        <span class="inline-block bg-brand-maroon/10 text-brand-maroon text-xs sm:text-xs font-bold uppercase tracking-widest px-2 py-0.5 mb-1.5 self-start font-mono">${p.category}</span>
                         ${p.packSizes && p.packSizes.length
-                            ? `<div class="flex flex-wrap gap-1 mb-1.5">${p.packSizes.map(ps => `<span class="text-[10px] bg-brand-maroon/10 text-brand-maroon font-bold px-2 py-0.5">${ps.size} — ${ps.price}</span>`).join('')}</div>`
+                            ? `<div class="flex flex-wrap gap-1 mb-1.5">${p.packSizes.map(ps => `<span class="text-xs bg-brand-maroon/10 text-brand-maroon font-bold px-2 py-0.5">${ps.size} — ${ps.price}</span>`).join('')}</div>`
                             : p.priceDisplay ? `<div class="text-xs font-bold text-brand-maroon mb-1.5">${p.priceDisplay}</div>` : ''}
                         <p class="text-xs text-gray-700 mb-3 line-clamp-2 leading-relaxed">${plainDesc}</p>
                         <div class="grid grid-cols-2 border border-gray-100 mb-2 mt-auto">
-                            <button onclick="openProductByName('${p.name.replace(/'/g,"\\'")}');" class="py-2.5 text-[10px] sm:text-xs font-bold uppercase text-brand-maroon hover:bg-brand-maroon/5 flex items-center justify-center gap-1 transition border-r border-gray-100"><i class="fas fa-expand-alt text-[9px]"></i> View</button>
-                            <button onclick="shareProductNative(event,'${p.name.replace(/'/g,"\\'")}')" class="py-2.5 text-[10px] sm:text-xs font-bold uppercase text-gray-500 hover:bg-gray-50 flex items-center justify-center gap-1 transition"><i class="fas fa-share-alt text-[9px]"></i> Share</button>
+                            <button onclick="openProductByName('${p.name.replace(/'/g,"\\'")}');" class="py-2.5 text-xs sm:text-xs font-bold uppercase text-brand-maroon hover:bg-brand-maroon/5 flex items-center justify-center gap-1 transition border-r border-gray-100"><i class="fas fa-expand-alt text-xs"></i> View</button>
+                            <button onclick="shareProductNative(event,'${p.name.replace(/'/g,"\\'")}')" class="py-2.5 text-xs sm:text-xs font-bold uppercase text-gray-500 hover:bg-gray-50 flex items-center justify-center gap-1 transition"><i class="fas fa-share-alt text-xs"></i> Share</button>
                         </div>
                         ${p.isResource
-                            ? `<a href="${imageLink}" download target="_blank" class="bg-brand-maroon hover:bg-brand-dark text-white py-2.5 text-[10px] sm:text-xs font-bold uppercase flex items-center justify-center gap-1.5 transition shadow w-full"><i class="fas fa-download"></i> Download</a>`
+                            ? `<a href="${imageLink}" download target="_blank" class="bg-brand-maroon hover:bg-brand-dark text-white py-2.5 text-xs sm:text-xs font-bold uppercase flex items-center justify-center gap-1.5 transition shadow w-full"><i class="fas fa-download"></i> Download</a>`
                             : p.inStock
-                                ? `<button onclick="window.addToCart('${p.name.replace(/'/g,"\\'")}')" class="bg-brand-maroon hover:bg-brand-dark text-white py-2.5 text-[10px] sm:text-xs font-bold uppercase flex items-center justify-center gap-1.5 transition shadow w-full"><i class="fas fa-plus text-sm"></i> Add to Order</button>`
-                                : `<button disabled class="bg-gray-200 text-gray-400 py-2.5 text-[10px] sm:text-xs font-bold uppercase w-full cursor-not-allowed">Out of Stock</button>`}
+                                ? `<button onclick="window.addToCart('${p.name.replace(/'/g,"\\'")}')" class="bg-brand-maroon hover:bg-brand-dark text-white py-2.5 text-xs sm:text-xs font-bold uppercase flex items-center justify-center gap-1.5 transition shadow w-full"><i class="fas fa-plus text-sm"></i> Add to Order</button>`
+                                : `<button disabled class="bg-gray-200 text-gray-400 py-2.5 text-xs sm:text-xs font-bold uppercase w-full cursor-not-allowed">Out of Stock</button>`}
                     </div>
                 </div>`;
             }).join('');
@@ -1043,7 +1053,7 @@
 
             const packSizeHtml = product.packSizes && product.packSizes.length
                 ? `<div class="mb-4">
-                    <p class="text-[10px] font-bold uppercase tracking-widest text-gray-600 mb-2">Select Pack Size</p>
+                    <p class="text-xs font-bold uppercase tracking-widest text-gray-600 mb-2">Select Pack Size</p>
                     <div class="flex flex-wrap gap-2">
                         ${product.packSizes.map((ps, i) => `<button class="pdp-ps-btn px-3 py-2 border-2 text-xs font-bold transition ${i===0 ? 'border-brand-maroon bg-brand-maroon/5 text-brand-maroon' : 'border-gray-200 text-gray-600 hover:border-brand-gold'}" onclick="window.selectPdpPackSize(${i})"><div>${ps.size}</div><div class="text-brand-maroon">${ps.price}</div></button>`).join('')}
                     </div>
@@ -1066,7 +1076,7 @@
                     <i class="fas fa-plus text-lg"></i> Add to Order
                 </button>
                 <button onclick="window.checkoutProduct('${product.name.replace(/'/g,"\\'")}', _pdpPackSize);"
-                    class="w-full bg-green-500 hover:bg-green-600 text-white py-3 font-bold uppercase text-sm flex items-center justify-center gap-2 transition shadow">
+                    class="w-full bg-green-700 hover:bg-green-800 text-white py-3 font-bold uppercase text-sm flex items-center justify-center gap-2 transition shadow">
                     <i class="fab fa-whatsapp text-lg"></i> Checkout Now
                 </button>
                 <div class="grid grid-cols-2 gap-3">
@@ -1096,8 +1106,8 @@
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-12 items-start">
                     <div>${galleryHtml}</div>
                     <div class="flex flex-col">
-                        <span class="inline-block bg-brand-maroon/10 text-brand-maroon text-[8px] font-bold uppercase tracking-widest px-2 py-0.5 mb-3 self-start font-mono">${product.category}</span>
-                        <h1 class="text-2xl sm:text-3xl font-serif font-bold text-brand-dark mb-4 leading-tight">${product.name}</h1>
+                        <span class="inline-block bg-brand-maroon/10 text-brand-maroon text-xs font-bold uppercase tracking-widest px-2 py-0.5 mb-3 self-start font-mono">${product.category}</span>
+                        <h1 class="text-2xl sm:text-3xl font-serif font-extrabold text-brand-dark mb-4 leading-tight">${product.name}</h1>
                         <div class="h-0.5 w-12 bg-brand-gold mb-3"></div>
                         ${packSizeHtml}
                         ${ctaStackHtml}
@@ -1200,8 +1210,8 @@
                             ${thumb ? `<img src="${thumb}" class="w-14 h-14 sm:w-16 sm:h-16 object-cover flex-shrink-0 bg-gray-50 border" loading="lazy">` : `<div class="w-14 h-14 bg-gray-100 flex items-center justify-center flex-shrink-0 border"><i class="fas fa-box-open text-gray-300"></i></div>`}
                             <div class="flex-1 min-w-0">
                                 <div class="flex items-start gap-2 flex-wrap mb-1">
-                                    <span class="font-bold text-brand-dark text-sm font-serif leading-tight">${highlight(p.name, query)}</span>
-                                    <span class="bg-brand-maroon/10 text-brand-maroon text-[8px] font-bold uppercase tracking-widest px-1.5 py-0.5 flex-shrink-0 font-mono">${highlight(p.category, query)}</span>
+                                    <span class="font-extrabold text-brand-dark text-sm font-serif leading-tight">${highlight(p.name, query)}</span>
+                                    <span class="bg-brand-maroon/10 text-brand-maroon text-xs font-bold uppercase tracking-widest px-1.5 py-0.5 flex-shrink-0 font-mono">${highlight(p.category, query)}</span>
                                 </div>
                                 <p class="text-xs text-gray-700 leading-relaxed line-clamp-2">${highlight(snippet(waDescPlain(p.desc), q), query)}</p>
                             </div>

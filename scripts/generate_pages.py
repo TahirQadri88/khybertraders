@@ -80,14 +80,14 @@ a { color: inherit; text-decoration: none; }
 .header { background: #000000; padding: 18px 20px; display: flex; align-items: center; gap: 12px; }
 .header img { width: 36px; height: 36px; object-fit: contain; }
 .header .brand { font-family: 'Archivo', sans-serif; font-weight: 700; color: #fff; font-size: 18px; }
-.header .tag { color: #FFF200; font-size: 9px; text-transform: uppercase; letter-spacing: 2px; display: block; }
+.header .tag { color: #FFF200; font-size: 12px; text-transform: uppercase; letter-spacing: 1px; display: block; }
 .wrap { max-width: 760px; margin: 0 auto; padding: 24px 20px 60px; }
 .crumb { font-size: 12px; color: #6b7280; margin-bottom: 18px; }
 .crumb a:hover { color: #131313; text-decoration: underline; }
-h1 { font-family: 'Archivo', sans-serif; font-size: 28px; color: #131313; margin-bottom: 10px; line-height: 1.25; }
+h1 { font-family: 'Archivo', sans-serif; font-stretch: 78%; text-wrap: balance; font-size: 28px; color: #131313; margin-bottom: 10px; line-height: 1.25; }
 .price { font-size: 20px; font-weight: 700; color: #131313; margin-bottom: 14px; }
-.stock-in { display: inline-block; background: #dcfce7; color: #166534; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; padding: 4px 10px; margin-bottom: 16px; }
-.stock-out { display: inline-block; background: #fee2e2; color: #991b1b; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; padding: 4px 10px; margin-bottom: 16px; }
+.stock-in { display: inline-block; background: #dcfce7; color: #166534; font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; padding: 4px 10px; margin-bottom: 16px; }
+.stock-out { display: inline-block; background: #fee2e2; color: #991b1b; font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; padding: 4px 10px; margin-bottom: 16px; }
 .product-img { width: 100%; max-width: 380px; display: block; background: #fff; border: 1px solid #e5e7eb; margin-bottom: 10px; }
 #share-canvas { display: none; }
 .charts { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; margin-bottom: 24px; }
@@ -104,20 +104,20 @@ h1 { font-family: 'Archivo', sans-serif; font-size: 28px; color: #131313; margin
 .btn { display: inline-flex; align-items: center; gap: 8px; padding: 13px 22px; font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; }
 .btn-primary { background: #131313; color: #fff; }
 .btn-primary:hover { background: #000000; }
-.btn-wa { background: #25D366; color: #fff; }
-.btn-wa:hover { background: #128C4A; }
+.btn-wa { background: #15803D; color: #fff; }
+.btn-wa:hover { background: #166534; }
 .btn-outline { background: #fff; color: #131313; border: 1px solid #e5e7eb; }
 .btn-outline:hover { border-color: #131313; }
 .btn-loading { opacity: 0.6; pointer-events: none; }
 .pagenav { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
-.pagenav .btn { padding: 8px 14px; font-size: 11px; letter-spacing: 0.5px; }
+.pagenav .btn { padding: 8px 14px; font-size: 12px; letter-spacing: 0.5px; }
 .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 16px; margin: 24px 0 32px; }
 .card { background: #fff; border: 1px solid #e5e7eb; padding: 14px; display: block; }
 .card:hover { border-color: #FFF200; }
 .card img { width: 100%; aspect-ratio: 1; object-fit: cover; margin-bottom: 10px; background: #f4f4f5; }
 .card h3 { font-family: 'Archivo', sans-serif; font-weight: 700; font-size: 14px; color: #1a1a1a; margin-bottom: 4px; line-height: 1.3; }
 .card .cprice { font-size: 12px; font-weight: 700; color: #131313; }
-.footer { text-align: center; padding: 30px 20px; color: #9ca3af; font-size: 11px; }
+.footer { text-align: center; padding: 30px 20px 96px; color: #9ca3af; font-size: 12px; }
 .footer a { color: #131313; }
 ul.smlist { list-style: none; margin: 8px 0 26px; }
 ul.smlist li { padding: 6px 0; border-bottom: 1px solid #e5e7eb; font-size: 14px; }
@@ -127,7 +127,7 @@ h2.smcat a { font-family:'Archivo',sans-serif; font-size: 20px; color: #131313; 
 
 def page_head_common():
     return ('<link rel="preconnect" href="https://fonts.googleapis.com">'
-            '<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800&family=Manrope:wght@400;500;700&display=swap" rel="stylesheet">'
+            '<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..100,800&family=Manrope:wght@400;700&display=swap" rel="stylesheet">'
             f'<style>{PAGE_CSS}</style>'
             '<script async src="https://www.googletagmanager.com/gtag/js?id=G-GZN53B9YMP"></script>'
             '<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}'
@@ -143,7 +143,7 @@ def header_html():
 
 def footer_html():
     return f'''<div class="footer">
-<p>Khyber Traders &middot; Katchi Gali, Karachi &middot; <a href="tel:+923352999006">0335-2999006</a></p>
+<p>Khyber Traders &middot; Katchi Gali, Karachi &middot; <a href="tel:+923352999006">0335 2999006</a> &middot; <a href="tel:+923102999262">0310-2999262</a></p>
 <p style="margin-top:6px"><a href="{BASE_URL}/">Home</a> &middot; <a href="{BASE_URL}/sitemap.html">Full Catalog</a> &middot; <a href="{BASE_URL}/policy.html">Returns &amp; Delivery Policy</a></p>
 </div>'''
 
@@ -186,7 +186,7 @@ def header_html_with_cart():
 </a>
 <button id="cart-btn" onclick="openCart()" aria-label="View order list" style="position:relative;background:none;border:none;color:#FFF200;font-size:20px;cursor:pointer;padding:6px">
 <i class="fas fa-shopping-cart"></i>
-<span id="cart-badge" class="hidden" style="position:absolute;top:-2px;right:-2px;background:#FFF200;color:#131313;font-size:9px;font-weight:700;border-radius:9999px;width:16px;height:16px;display:flex;align-items:center;justify-content:center;line-height:1"></span>
+<span id="cart-badge" class="hidden" style="position:absolute;top:-2px;right:-2px;background:#FFF200;color:#131313;font-size:10px;font-weight:700;border-radius:9999px;width:16px;height:16px;display:flex;align-items:center;justify-content:center;line-height:1"></span>
 </button>
 </div>'''
 
