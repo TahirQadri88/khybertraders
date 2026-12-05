@@ -157,6 +157,23 @@ def validate(repo_root: Path) -> list:
     elif "</html>" not in sitemap_html_path.read_text(encoding="utf-8"):
         problems.append("sitemap.html looks truncated (no closing </html>)")
 
+    videos_path = repo_root / "videos.json"
+    if videos_path.exists():
+        try:
+            videos = json.loads(videos_path.read_text(encoding="utf-8"))
+        except json.JSONDecodeError as e:
+            problems.append(f"videos.json is not valid JSON: {e}")
+        else:
+            if not isinstance(videos, list):
+                problems.append("videos.json is not a list")
+            else:
+                for i, v in enumerate(videos):
+                    vid = v.get("id", "") if isinstance(v, dict) else ""
+                    if not (isinstance(vid, str) and len(vid) == 11 and vid.replace("-", "").replace("_", "").isalnum()):
+                        problems.append(f"videos.json[{i}] has an invalid YouTube id {vid!r}")
+                    elif not (v.get("title") or "").strip():
+                        problems.append(f"videos.json[{i}] ({vid}) has no title")
+
     return problems
 
 

@@ -171,3 +171,24 @@ class TestSitemapCounting:
         (tmp_path / "sitemap.xml").write_text("<urlset><not-closed>", encoding="utf-8")
         problems = validate(tmp_path)
         assert any("not valid XML" in p for p in problems)
+
+
+class TestVideosJson:
+    def test_valid_videos_json_passes(self, tmp_path):
+        _write_minimal_valid_tree(tmp_path)
+        (tmp_path / "videos.json").write_text(json.dumps([{"id": "RbDSSYwL2cY", "title": "x"}]), encoding="utf-8")
+        assert validate(tmp_path) == []
+
+    def test_missing_videos_json_is_fine(self, tmp_path):
+        _write_minimal_valid_tree(tmp_path)
+        assert validate(tmp_path) == []
+
+    def test_bad_video_id_caught(self, tmp_path):
+        _write_minimal_valid_tree(tmp_path)
+        (tmp_path / "videos.json").write_text(json.dumps([{"id": "<script>", "title": "x"}]), encoding="utf-8")
+        assert any("invalid YouTube id" in p for p in validate(tmp_path))
+
+    def test_invalid_json_caught(self, tmp_path):
+        _write_minimal_valid_tree(tmp_path)
+        (tmp_path / "videos.json").write_text("[{", encoding="utf-8")
+        assert any("videos.json is not valid JSON" in p for p in validate(tmp_path))

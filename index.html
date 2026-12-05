@@ -217,6 +217,21 @@
            get stuck invisible if the observer fails for any reason. */
         .reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.6s ease, transform 0.6s ease; }
         .reveal.revealed { opacity: 1; transform: translateY(0); }
+        /* Farm Ki Baat video section. Urdu uses Nastaliq (brand rule); its
+           stylesheet is only requested when the section nears the viewport. */
+        .kt-ur { font-family: 'Noto Nastaliq Urdu', 'Manrope', sans-serif; }
+        .kt-ltr { direction: ltr; unicode-bidi: isolate; white-space: nowrap; font: 700 0.86em 'Manrope', sans-serif; }
+        .kt-vid-row { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(150px, 44%); gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 8px; }
+        /* Wider screens show one tidy row; the rest are a tap away on YouTube. */
+        @media (min-width: 768px) { .kt-vid-row { grid-auto-flow: row; grid-template-columns: repeat(4, minmax(0, 1fr)); overflow: visible; gap: 16px; } .kt-vid:nth-child(n+5) { display: none; } }
+        @media (min-width: 1024px) { .kt-vid-row { grid-template-columns: repeat(6, minmax(0, 1fr)); } .kt-vid:nth-child(n+5) { display: block; } .kt-vid:nth-child(n+7) { display: none; } }
+        .kt-vid { scroll-snap-align: start; min-width: 0; }
+        .kt-vid-frame { position: relative; display: block; width: 100%; aspect-ratio: 9 / 16; background: #131313; border: 0; padding: 0; border-radius: 8px; overflow: hidden; cursor: pointer; }
+        .kt-vid-frame img, .kt-vid-frame iframe { width: 100%; height: 100%; object-fit: cover; border: 0; display: block; }
+        .kt-vid-play { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: 52px; height: 52px; border-radius: 50%; background: #FFF200; color: #000; display: flex; align-items: center; justify-content: center; font-size: 18px; box-shadow: 0 2px 10px rgba(0,0,0,.35); }
+        .kt-vid-frame:hover .kt-vid-play { background: #fff; }
+        .kt-vid-ep { font: 500 12px/1.9 'Noto Nastaliq Urdu', 'Manrope', sans-serif; color: #4b5563; text-align: right; margin-top: 6px; }
+        .kt-vid-title { font: 600 14px/1.9 'Noto Nastaliq Urdu', 'Manrope', sans-serif; color: #131313; text-align: right; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; padding-bottom: 4px; }
 
         /* Respect the OS-level "reduce motion" preference: collapse every
            transition/animation to effectively instant rather than removing
@@ -402,6 +417,23 @@
                 </ul>
                 <a href="/policy.html" class="inline-block mt-2 text-[11px] font-bold uppercase tracking-widest text-brand-maroon hover:text-brand-gold transition">View full policy &rarr;</a>
             </div>
+        </div>
+    </section>
+
+    <!-- Farm Ki Baat: YouTube explainer reels. Listed from videos.json, which
+         the hourly sync refreshes from the channel's public feed, so new
+         uploads appear here without editing the site. -->
+    <section id="videos-section" class="py-6 sm:py-10 bg-white border-b border-gray-200 hidden" aria-labelledby="videos-heading">
+        <div class="container mx-auto px-4 sm:px-6">
+            <div class="mb-4 max-w-[1280px] mx-auto md:px-6 flex flex-col sm:flex-row sm:items-end sm:justify-between gap-2">
+                <div>
+                    <span class="text-brand-maroon font-bold uppercase tracking-widest text-[10px] font-mono">Useful Information</span>
+                    <h2 id="videos-heading" class="text-xl sm:text-2xl font-serif font-bold text-brand-dark mt-0.5 leading-tight">Farm Ki Baat &mdash; Video Explainers</h2>
+                    <p class="kt-ur text-gray-600 text-sm mt-1 leading-loose" lang="ur" dir="rtl">جانوروں کی بیماریوں اور دیکھ بھال پر مختصر ویڈیوز</p>
+                </div>
+                <a href="https://www.youtube.com/@animalhealthpk" target="_blank" rel="noopener" class="text-xs font-bold uppercase tracking-widest text-brand-dark underline underline-offset-4 hover:text-brand-maroon whitespace-nowrap">All videos on YouTube &rarr;</a>
+            </div>
+            <div id="videos-container" class="kt-vid-row max-w-[1280px] mx-auto md:px-6"></div>
         </div>
     </section>
 
@@ -1314,8 +1346,94 @@
             }, 4000);
         })();
 
+        // Farm Ki Baat videos: built with textContent (titles come from
+        // YouTube), and the player only loads when a card is tapped.
+        async function loadVideos() {
+            const section = document.getElementById('videos-section');
+            const row = document.getElementById('videos-container');
+            if (!section || !row) return;
+            let videos = [];
+            try {
+                const res = await fetch('videos.json', { cache: 'no-cache' });
+                if (!res.ok) return;
+                videos = (await res.json()).filter(v => v && /^[A-Za-z0-9_-]{11}$/.test(v.id) && v.title);
+            } catch (e) { return; }
+            if (!videos.length) return;
+
+            const el = (tag, cls, text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text) n.textContent = text; return n; };
+            videos.forEach(v => {
+                const card = el('article', 'kt-vid');
+                const frame = el('button', 'kt-vid-frame');
+                frame.type = 'button';
+                frame.setAttribute('aria-label', 'Play video: ' + (v.headline || v.title));
+                const img = el('img');
+                img.src = 'https://i.ytimg.com/vi/' + v.id + '/hq720.jpg';
+                img.alt = '';
+                img.loading = 'lazy';
+                img.decoding = 'async';
+                const play = el('span', 'kt-vid-play');
+                play.setAttribute('aria-hidden', 'true');
+                play.innerHTML = '<i class="fas fa-play"></i>';
+                frame.append(img, play);
+                frame.addEventListener('click', () => {
+                    const iframe = document.createElement('iframe');
+                    iframe.src = 'https://www.youtube-nocookie.com/embed/' + v.id + '?autoplay=1&playsinline=1&rel=0';
+                    iframe.title = v.headline || v.title;
+                    iframe.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+                    iframe.allowFullscreen = true;
+                    const box = el('div', 'kt-vid-frame');
+                    box.appendChild(iframe);
+                    frame.replaceWith(box);
+                    if (typeof gtag !== 'undefined') gtag('event', 'video_play', { video_id: v.id, video_title: v.title });
+                }, { once: true });
+                card.appendChild(frame);
+                if (v.series) { const ep = el('p', 'kt-vid-ep', v.series); ep.lang = 'ur'; ep.dir = 'rtl'; card.appendChild(ep); }
+                // English terms inside Urdu titles, e.g. "(Black Quarter)", are
+                // isolated so they keep their order and never split across lines.
+                const h = el('h3', 'kt-vid-title'); h.lang = 'ur'; h.dir = 'rtl'; h.title = v.title;
+                (v.headline || v.title).split(/(\(?[A-Za-z][A-Za-z0-9 .\-]*\)?)/).forEach(part => {
+                    if (!part) return;
+                    if (/[A-Za-z]/.test(part)) { const lt = el('span', 'kt-ltr', part); lt.lang = 'en'; h.appendChild(lt); }
+                    else h.appendChild(document.createTextNode(part));
+                });
+                card.appendChild(h);
+                row.appendChild(card);
+            });
+            section.classList.remove('hidden');
+
+            // Video rich results in Google search.
+            const ld = document.createElement('script');
+            ld.type = 'application/ld+json';
+            ld.textContent = JSON.stringify({
+                '@context': 'https://schema.org', '@type': 'ItemList',
+                itemListElement: videos.map((v, i) => ({
+                    '@type': 'ListItem', position: i + 1,
+                    item: { '@type': 'VideoObject', name: v.title, description: v.title,
+                            thumbnailUrl: 'https://i.ytimg.com/vi/' + v.id + '/hq720.jpg',
+                            uploadDate: v.published, embedUrl: 'https://www.youtube.com/embed/' + v.id,
+                            url: 'https://www.youtube.com/shorts/' + v.id, inLanguage: 'ur' }
+                }))
+            });
+            document.head.appendChild(ld);
+
+            // Nastaliq is large, so only fetch it once the section is close.
+            const loadFont = () => {
+                if (document.getElementById('nastaliq-font')) return;
+                const link = document.createElement('link');
+                link.id = 'nastaliq-font';
+                link.rel = 'stylesheet';
+                link.href = 'https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@500;600&display=swap';
+                document.head.appendChild(link);
+            };
+            if ('IntersectionObserver' in window) {
+                const io = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { loadFont(); io.disconnect(); } }, { rootMargin: '600px' });
+                io.observe(section);
+            } else { loadFont(); }
+        }
+
         fetchProducts();
         fetchSettings();
+        loadVideos();
     </script>
 </body>
 </html>
