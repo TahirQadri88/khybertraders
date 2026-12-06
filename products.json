@@ -3,7 +3,7 @@
     "category": "anti-lice shampoo for cattle",
     "name": "Farm Fresh Lite 400ml (Small)",
     "slug": "farm-fresh-lite-400ml-small",
-    "inStock": true,
+    "inStock": false,
     "priceDisplay": "Rs. 500"
   },
   {
@@ -353,7 +353,7 @@
     "category": "vaccines",
     "name": "Aftodoll 50ml (FMD Vaccine) Turkey 🇹🇷",
     "slug": "aftodoll-50ml-fmd-vaccine-turkey-",
-    "inStock": true,
+    "inStock": false,
     "priceDisplay": "Rs. 7,500"
   },
   {
