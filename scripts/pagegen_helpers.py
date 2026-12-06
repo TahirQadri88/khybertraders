@@ -127,7 +127,7 @@ def icon_for(cat):
 # PACK_PHOTOS in index.html (checked by test_js_python_parity.py).
 PACK_PHOTOS = {
     'dilphes-hs-vaccine-100ml-spain-': 'packs/dilphes-hs-vaccine-100ml-spain-.jpg',
-    'heavy-gold-5-in-1-powder-20kg': 'packs/heavy-gold-5-in-1-powder-20kg.jpg',
+    'heavy-gold-5-in-1-powder-20kg': 'packs/heavy-gold-5-in-1-powder-20kg-studio.jpg',
     'ivermectin-sg-100ml': 'packs/ivermectin-sg-100ml.jpg',
     'ivomec-merialboehringer-brazil-500-ml': 'packs/ivomec-merialboehringer-brazil-500-ml.jpg',
     'power-v-mix-5kg': 'packs/power-v-mix-5kg.jpg',
