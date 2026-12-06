@@ -7,3 +7,7 @@ __pycache__/
 firebase-debug.log
 *-debug.log
 .firebase/
+
+# Built at deploy time by deploy.yml from tailwind.config.js (see that file
+# for the local build command); never edited by hand.
+assets/site.css

@@ -98,56 +98,26 @@
     <link rel="preconnect" href="https://cdnjs.cloudflare.com">
     <link rel="preconnect" href="https://www.gstatic.com">
 
-    <!-- 4. FIREBASE SDK (Firestore — products database) -->
-    <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-app-compat.js"></script>
-    <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore-compat.js"></script>
+    <!-- 4. FIREBASE SDK (Firestore — products database): preloaded here so it
+         downloads in parallel, but run at the end of <body> (just before
+         cart.js, which initialises it) so it never blocks the first screen. -->
+    <link rel="preload" as="script" href="https://www.gstatic.com/firebasejs/10.12.0/firebase-app-compat.js">
+    <link rel="preload" as="script" href="https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore-compat.js">
+    <link rel="preload" as="image" href="images/hero_bg-800.webp" imagesrcset="images/hero_bg-800.webp 800w, images/hero_bg-1200.webp 1200w, images/hero_bg-1800.webp 1800w" imagesizes="100vw" fetchpriority="high">
 
     <!-- 5. STYLING & FONTS -->
     <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..100,800&family=Instrument+Serif:ital@1&family=Manrope:wght@400;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Icons load without blocking the first paint (they fade in a moment later). -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" media="print" onload="this.media='all'">
+    <noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"></noscript>
 
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    fontFamily: {
-                        sans: ['"Manrope"', 'sans-serif'],
-                        serif: ['"Archivo"', 'sans-serif'],
-                        /* Two-typeface system: Archivo (display, via font-serif)
-                           + Manrope (body, via font-sans). `mono` is aliased to
-                           Manrope rather than removed — font-mono drives the
-                           uppercase tracked-out eyebrow labels used sitewide
-                           (top bar, nav, section labels, category tags), and
-                           removing the key would silently fall back to the
-                           browser's default monospace stack, reintroducing a
-                           3rd real typeface. Aliasing keeps every existing
-                           font-mono class visually intact while the page only
-                           ever loads 2 font families. */
-                        mono: ['"Manrope"', 'sans-serif'],
-                    },
-                    colors: {
-                        brand: {
-                            maroon: '#131313',
-                            gold: '#FFF200',
-                            goldBright: '#FFF200',
-                            dark: '#000000',
-                            light: '#F6F6F6',
-                        }
-                    },
-                    boxShadow: {
-                        'sleek': 'none',
-                        'glow': 'none',
-                    }
-                }
-            }
-        }
-    </script>
+    <!-- Utility CSS compiled at deploy time from tailwind.config.js (deploy.yml). -->
+    <link rel="stylesheet" href="assets/site.css">
     <style>
         /* Design tokens — canonical source of truth for brand color/type
            values used by the hand-written CSS below. Tailwind utility
            classes (text-brand-maroon, bg-brand-gold, font-serif, etc.) keep
-           reading from tailwind.config above; these vars exist so this
+           reading from tailwind.config.js (built into assets/site.css); these vars exist so this
            <style> block doesn't repeat raw hex/font strings. There's no
            build pipeline to share this with .github/workflows/sync_products.yml's
            PAGE_CSS, which mirrors these same hex values manually — keep both
@@ -341,7 +311,9 @@
 
     <!-- Hero Section (compact, products-focused CTA) -->
     <header class="relative h-[420px] sm:h-[480px] lg:h-[520px] flex items-center overflow-hidden bg-brand-dark">
-        <img src="images/hero_bg.jpg" alt="Cattle at a dairy farm served by Khyber Traders, Karachi"
+        <img src="images/hero_bg.jpg" srcset="images/hero_bg-800.webp 800w, images/hero_bg-1200.webp 1200w, images/hero_bg-1800.webp 1800w" sizes="100vw"
+             fetchpriority="high" decoding="async" width="1800" height="1200"
+             alt="Cattle at a dairy farm served by Khyber Traders, Karachi"
              class="absolute inset-0 w-full h-full object-cover object-[50%_40%]">
         <div class="absolute inset-0 bg-black/65"></div>
         <div class="relative z-10 container mx-auto px-6 text-center lg:text-left">
@@ -392,7 +364,7 @@
             <div class="mb-4 max-w-[1280px] mx-auto md:px-6">
                 <div class="relative max-w-2xl">
                     <i class="fas fa-search absolute left-4 top-1/2 -translate-y-1/2 text-gray-400 pointer-events-none"></i>
-                    <input id="product-search" type="text" placeholder="Search products, e.g. Antox, Vaccine, Liver Tonic..."
+                    <input id="product-search" type="text" placeholder="Search: Antox, vaccine, keeray ki dawai…"
                         class="w-full pl-11 pr-10 py-3 border border-gray-200 bg-white focus:outline-none focus:border-brand-maroon text-sm shadow-sm transition"
                         oninput="debounceSearch(this.value)">
                     <button id="search-clear" onclick="clearSearch()" aria-label="Clear search" class="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-brand-maroon hidden text-sm">
@@ -487,6 +459,23 @@
 
     <!-- Free Resources Section (informational downloads -- charts, protocols --
          not sellable products, so no cart/order UI here, only Download + Share) -->
+    <!-- Free tool from the toolkit (TOOLKIT_MAP gap 3): the owner's livestock weight calculator. -->
+    <section id="weight-tool" class="py-6 sm:py-8 bg-white border-b border-gray-200">
+        <div class="container mx-auto px-4 sm:px-6">
+            <a href="https://tahirqadri88.github.io/pakistan-livestock-weight-app/" target="_blank" rel="noopener"
+               class="group max-w-3xl mx-auto flex items-center gap-4 border border-gray-300 hover:border-brand-dark rounded-lg p-4 sm:p-5 transition">
+                <span class="flex-shrink-0 w-12 h-12 sm:w-14 sm:h-14 bg-brand-dark text-brand-gold rounded-lg flex items-center justify-center text-xl sm:text-2xl" aria-hidden="true"><i class="fas fa-weight-scale"></i></span>
+                <span class="flex-1 min-w-0">
+                    <span class="block text-xs font-bold uppercase tracking-widest text-brand-maroon font-mono">Free tool</span>
+                    <span class="block font-serif font-extrabold text-brand-dark text-lg sm:text-xl leading-tight" style="font-stretch:78%">Livestock Weight Calculator</span>
+                    <span class="block text-sm text-gray-600 mt-0.5">Find an animal's weight from tape measurements.</span>
+                    <span class="block kt-ur mt-1" style="font-size:16px;line-height:2;color:#302E29" lang="ur" dir="rtl">ناپ سے جانور کا وزن معلوم کریں</span>
+                </span>
+                <span class="hidden sm:flex flex-shrink-0 w-10 h-10 rounded-full bg-brand-gold text-brand-dark items-center justify-center group-hover:bg-brand-dark group-hover:text-brand-gold transition" aria-hidden="true"><i class="fas fa-arrow-right"></i></span>
+            </a>
+        </div>
+    </section>
+
     <section id="resources-section" class="py-6 sm:py-10 bg-white border-b border-gray-200 hidden">
         <div class="container mx-auto px-4 sm:px-6 text-center">
             <div class="mb-4 flex items-center justify-between max-w-2xl mx-auto text-left">
@@ -745,6 +734,8 @@
         </div>
     </div>
 
+    <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore-compat.js"></script>
     <script src="assets/cart.js"></script>
     <script>
         let allProducts  = [];
