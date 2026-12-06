@@ -111,7 +111,8 @@ function getCleanSlug(name) {
 // "anti-lice" only capitalized the leading "A" and stayed "Anti-lice".
 function catTitle(cat) {
     return (cat || '').replace(/[a-z]+/gi, w => w.charAt(0).toUpperCase() + w.slice(1).toLowerCase())
-        .replace(/\bAnd\b/g, 'and').replace(/\bFor\b/g, 'for').replace(/\bOf\b/g, 'of');
+        .replace(/\bAnd\b/g, 'and').replace(/\bFor\b/g, 'for').replace(/\bOf\b/g, 'of')
+        .replace(/\bDewromer\b/g, 'Dewormer'); // the category is misspelt in Firestore; its URL slug keeps the old spelling
 }
 
 // Product descriptions are typed for WhatsApp, where *text* means bold, so
@@ -254,7 +255,7 @@ function renderCart() {
             ${item.image ? `<img src="${cldOptimize(item.image,150)}" class="w-12 h-12 object-cover flex-shrink-0 border border-gray-200">` : '<div class="w-12 h-12 bg-gray-200 flex-shrink-0 flex items-center justify-center"><i class="fas fa-box-open text-gray-300 text-sm"></i></div>'}
             <div class="flex-1 min-w-0">
                 <div class="font-bold text-brand-dark text-xs leading-tight line-clamp-2">${stripEmoji(item.name)}</div>
-                ${item.packSize ? '<div class="text-xs text-gray-600 font-bold mt-0.5">' + item.packSize.size + '</div>' : '<div class="text-xs text-gray-600 capitalize mt-0.5">' + item.category + '</div>'}
+                ${item.packSize ? '<div class="text-xs text-gray-600 font-bold mt-0.5">' + item.packSize.size + '</div>' : '<div class="text-xs text-gray-600 mt-0.5">' + catTitle(item.category) + '</div>'}
                 ${item.priceDisplay ? '<div class="text-xs font-bold text-brand-maroon">' + item.priceDisplay + (item.qty > 1 ? ' ×' + item.qty : '') + '</div>' : ''}
                 ${(item.minQty || 1) > 1 ? '<div class="text-xs text-gray-700 mt-0.5">Minimum ' + item.minQty + ' units</div>' : ''}
             </div>

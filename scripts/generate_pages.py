@@ -123,6 +123,13 @@ ul.smlist { list-style: none; margin: 8px 0 26px; }
 ul.smlist li { padding: 6px 0; border-bottom: 1px solid #e5e7eb; font-size: 14px; }
 ul.smlist li a:hover { color: #131313; }
 h2.smcat a { font-family:'Archivo',sans-serif; font-size: 20px; color: #131313; }
+.related { border-top: 1px solid #e5e7eb; padding-top: 22px; margin-bottom: 30px; }
+.related h2 { font-family: 'Archivo', sans-serif; font-stretch: 78%; font-weight: 800; font-size: 24px; color: #131313; margin-bottom: 12px; }
+.rel-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+@media (min-width: 640px) { .rel-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.rel-grid .card { padding: 10px; }
+.rel-grid .card img { object-fit: contain; background: #fff; }
+.rel-all { display: inline-block; margin-top: 14px; font-weight: 700; font-size: 14px; color: #131313; text-decoration: underline; text-underline-offset: 4px; }
 """
 
 def page_head_common():
@@ -151,22 +158,17 @@ def footer_html():
 # ── are untouched): the cart/checkout widget shared with index.html   ──
 # ── needs Firebase + Tailwind + Font Awesome, loaded only here.        ──
 def product_page_extra_head():
-    return '''<script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-app-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore-compat.js"></script>
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-<script src="https://cdn.tailwindcss.com"></script>
-<script>
-tailwind.config = {
-    theme: { extend: {
-        /* mono aliased to Manrope, not removed — see index.html's
-           tailwind.config for why (keeps font-mono classes on the
-           shared cart widget visually intact with only 2 real
-           typefaces loaded). */
-        fontFamily: { sans: ['"Manrope"', 'sans-serif'], serif: ['"Archivo"', 'sans-serif'], mono: ['"Manrope"', 'sans-serif'] },
-        colors: { brand: { maroon: '#131313', gold: '#FFF200', goldBright: '#FFF200', dark: '#000000', light: '#F6F6F6' } }
-    } }
-};
-</script>
+    # Speed (product pages are where shared WhatsApp links land): nothing
+    # here blocks the first paint. Firebase is preloaded and run at the end
+    # of <body> (in the page template, just before cart.js); icons load async; the
+    # cart widget's utility classes come from the site stylesheet compiled at
+    # deploy (deploy.yml, tailwind.config.js scans this file), not the ~400 KB
+    # Tailwind Play CDN compiler.
+    return '''<link rel="preload" as="script" href="https://www.gstatic.com/firebasejs/10.12.0/firebase-app-compat.js">
+<link rel="preload" as="script" href="https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore-compat.js">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"></noscript>
+<link rel="stylesheet" href="https://animalhealth.pk/assets/site.css">
 <style>
 #cart-drawer { transition: transform 0.3s ease; transform: translateX(100%); }
 #cart-drawer.open { transform: translateX(0); }
@@ -283,6 +285,36 @@ for f in os.listdir('s'):
 
 products_data = []
 by_category = {}
+
+# "More in this category" on each product page: visitors arriving from a
+# shared WhatsApp link see related products instead of a dead end.
+# In-stock first, free downloads excluded, at most 4.
+rows_by_cat = {}
+for r in rows:
+    if not r.get('isResource'):
+        rows_by_cat.setdefault(r['category'], []).append(r)
+
+def related_html(p):
+    others = [r for r in rows_by_cat.get(p['category'], []) if r['name'] != p['name']]
+    others = [r for r in others if r.get('inStock', True) is not False] + [r for r in others if r.get('inStock', True) is False]
+    if not others:
+        return ''
+    cards = []
+    for r in others[:4]:
+        packs = r.get('packSizes') or []
+        if packs:
+            price = f'{packs[0].get("size","")} {packs[0].get("price","")}{" +" if len(packs) > 1 else ""}'
+        else:
+            price = r.get('priceDisplay') or ''
+        shown = H.escape(strip_emoji(r['name']))
+        rimg = (r.get('images') or [f"{BASE_URL}/images/website%20banner.jpg"])[0]
+        cards.append(f'<a class="card" href="{BASE_URL}/s/{get_clean_slug(r["name"])}.html">'
+                     f'<img src="{cld_optimize(rimg, 300)}" alt="{shown}" loading="lazy">'
+                     f'<h3>{shown}</h3>' + (f'<div class="cprice">{H.escape(price)}</div>' if price else '') + '</a>')
+    cat_name = H.escape(cat_title(p['category']))
+    total = len(rows_by_cat.get(p['category'], []))
+    return (f'<section class="related"><h2>More in {cat_name}</h2><div class="rel-grid">{"".join(cards)}</div>'
+            f'<a class="rel-all" href="{BASE_URL}/c/{get_clean_slug(p["category"])}.html">See all {total} in {cat_name} &rarr;</a></section>')
 
 for p in rows:
     name  = p['name']
@@ -512,10 +544,13 @@ for p in rows:
     <div class="cta">
     {cta_html}
     </div>
+    {'' if p.get('isResource') else related_html(p)}
     </div>
     {footer_html()}
     {cart_widget_html()}
     <canvas id="share-canvas"></canvas>
+    <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore-compat.js"></script>
     <script src="{BASE_URL}/assets/cart.js"></script>
     {page_script}
     </body>

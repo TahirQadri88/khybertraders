@@ -220,3 +220,8 @@ class TestStripEmojiParityAcrossCartJsAndPython:
         assert strip_emoji(EMOJI_FIXTURES[1]) == "Royal CAINA \u00ae Original Steel Needles"
         assert strip_emoji(EMOJI_FIXTURES[2]) == "Protect your livestock\nDeworming Minerals"
         assert strip_emoji(EMOJI_FIXTURES[5]) == EMOJI_FIXTURES[5]
+
+
+def test_dewromer_shown_as_dewormer():
+    assert cat_title("dewromer drenches") == "Dewormer Drenches"
+    assert get_clean_slug("dewromer drenches") == "dewromer-drenches"  # URL unchanged

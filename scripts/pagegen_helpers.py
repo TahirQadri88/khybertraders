@@ -20,7 +20,9 @@ def parse_price_num(s):
     return m.group(0) if m else None
 
 def cat_title(cat):
-    return cat.title().replace('And', 'and').replace('For', 'for').replace(' Of ', ' of ')
+    # Display only: the category is misspelt "dewromer" in Firestore; its URL
+    # slug keeps that spelling so links don't break. Mirrors catTitle() in cart.js.
+    return cat.title().replace('And', 'and').replace('For', 'for').replace(' Of ', ' of ').replace('Dewromer', 'Dewormer')
 
 def truncate_meta(text, limit=157):
     # Truncate on the raw string before HTML-escaping (escaping can
