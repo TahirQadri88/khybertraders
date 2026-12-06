@@ -14,3 +14,8 @@ subset to the Arabic/Urdu ranges plus basic punctuation and converted to WOFF2
   as artwork, e.g. images/farm-ki-baat-aslam.svg (outlines, not the font).
 - Jameel Noori Nastaleeq: 13.8 MB (5.8 MB even when subset), too heavy for
   the web; Mehr gives the same look.
+
+## Archivo-Variable.ttf
+Archivo (SIL Open Font License 1.1, OFL-archivo.txt). Used by the page generator to
+draw the category preview images (images/og/) in the brand display face, ExtraBold
+at 78% width, replacing Playfair Display.

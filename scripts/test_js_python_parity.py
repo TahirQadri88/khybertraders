@@ -236,3 +236,14 @@ def test_index_pack_photos_match_python():
     assert dict(re.findall(r"\['([^']+)', '(packs/[^']+)'\]", block)) == PACK_PHOTOS
     for f in PACK_PHOTOS.values():
         assert os.path.exists(os.path.join(root, "images", f)), f
+
+
+class TestPricePreviewParityAcrossAdminAndPython:
+    """The admin panel previews how a typed price will appear on the site;
+    its fmtPrice copy must match fmt_price exactly."""
+    def test_admin_html_matches_python(self):
+        admin_html = (REPO_ROOT / "admin.html").read_text(encoding="utf-8")
+        js_fn = _extract_js_function(admin_html, "fmtPrice")
+        js_results = _run_js(js_fn, [("fmtPrice", p) for p in PRICE_FIXTURES])
+        for p, js_result in zip(PRICE_FIXTURES, js_results):
+            assert js_result == fmt_price(p), f"admin fmtPrice({p!r}): {js_result!r} python={fmt_price(p)!r}"

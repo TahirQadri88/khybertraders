@@ -215,7 +215,7 @@
         /* Urdu face: Mehr Nastaliq Web (assets/fonts/README.md, CC BY-SA 4.0), the familiar
            Jameel-style Nastaliq at ~43 KB. It draws small, so Urdu sizes are ~1.3x the
            Latin size beside it. @font-face is added by loadVideos() when the Urdu area is near. */
-        .kt-vid-en { font: 700 12px/16px 'Manrope', sans-serif; letter-spacing: .06em; text-transform: uppercase; color: #131313; min-height: 16px; margin-top: 8px; text-align: right; }
+        .kt-vid-en { font: 700 13px/16px 'Manrope', sans-serif; color: #131313; min-height: 16px; margin-top: 8px; text-align: right; }
         /* One sliding row at every width (2 cards and a peek on phones, 4 on tablets,
            6 on desktops). Arrows, edge fades and a progress bar show that it scrolls. */
         .kt-vid-wrap { position: relative; }
@@ -231,7 +231,7 @@
         .kt-vid-arrow:hover { transform: scale(1.06); }
         .kt-vid-arrow.prev { left: 4px; } .kt-vid-arrow.next { right: 4px; }
         .kt-vid-wrap.more-left .kt-vid-arrow.prev, .kt-vid-wrap.more-right .kt-vid-arrow.next { opacity: 1; pointer-events: auto; }
-        .kt-vid-track { position: relative; height: 4px; margin-top: 12px; background: #E5E7EB; border-radius: 2px; overflow: hidden; }
+        .kt-vid-track { position: relative; height: 4px; margin-top: 12px; background: #E7E3D8; border-radius: 2px; overflow: hidden; }
         .kt-vid-track[hidden] { display: none; }
         .kt-vid-track span { position: absolute; top: 0; left: 0; height: 100%; background: #131313; border-radius: 2px; transition: left .15s; }
         .kt-vid-count { font: 400 14px 'Manrope', sans-serif; color: #4B5563; }
@@ -334,8 +334,8 @@
                     Specialized wholesale solutions for the Dairy and Cattle Industry, Karachi.
                 </p>
                 <div class="flex flex-row gap-3 sm:gap-4 justify-center lg:justify-start">
-                    <a href="#products" class="bg-brand-gold text-brand-dark font-bold text-sm sm:text-base py-3 sm:py-4 px-4 sm:px-10 whitespace-nowrap hover:bg-white transition duration-300">Browse Products</a>
-                    <a href="#useful-info" class="border border-white text-white font-bold text-sm sm:text-base py-3 sm:py-4 px-4 sm:px-10 whitespace-nowrap hover:bg-white hover:text-brand-dark transition duration-300">Guides &amp; Videos</a>
+                    <a href="#products" class="bg-brand-gold text-brand-dark font-bold text-base py-3 sm:py-4 px-5 sm:px-10 rounded-md whitespace-nowrap hover:bg-white transition duration-300">Browse Products</a>
+                    <a href="#useful-info" class="border border-white text-white font-bold text-base py-3 sm:py-4 px-5 sm:px-10 rounded-md whitespace-nowrap hover:bg-white hover:text-brand-dark transition duration-300">Guides &amp; Videos</a>
                 </div>
             </div>
         </div>
@@ -344,17 +344,17 @@
     <!-- Fast reassurance for first-time wholesale buyers before they enter the catalog. -->
     <section aria-label="Why order from Khyber Traders" class="bg-white border-b border-gray-200">
         <div class="container mx-auto px-4 sm:px-6 py-4 grid grid-cols-1 sm:grid-cols-3 gap-3 max-w-5xl">
-            <div class="flex items-center gap-3 px-3 py-2.5 bg-gray-50 border border-gray-100">
-                <span class="w-9 h-9 flex items-center justify-center flex-shrink-0 bg-brand-dark text-brand-gold"><i class="fas fa-shield-alt"></i></span>
-                <div><p class="text-xs font-bold uppercase tracking-widest text-brand-dark">Authentic products</p><p class="text-sm text-gray-600">Sourced for dairy and cattle care.</p></div>
+            <div class="flex items-center gap-3 px-3 py-3 bg-[#F6F3EA] border border-[#E7E3D8] rounded-lg">
+                <span class="w-10 h-10 rounded-md flex items-center justify-center flex-shrink-0 bg-brand-dark text-brand-gold"><i class="fas fa-shield-alt"></i></span>
+                <div><p class="kt-h text-lg">Authentic products</p><p class="text-sm text-gray-600">Sourced for dairy and cattle care.</p></div>
             </div>
-            <div class="flex items-center gap-3 px-3 py-2.5 bg-gray-50 border border-gray-100">
-                <span class="w-9 h-9 flex items-center justify-center flex-shrink-0 bg-brand-dark text-brand-gold"><i class="fas fa-boxes"></i></span>
-                <div><p class="text-xs font-bold uppercase tracking-widest text-brand-dark">Wholesale supply</p><p class="text-sm text-gray-600">Pack sizes and quantities to suit your farm.</p></div>
+            <div class="flex items-center gap-3 px-3 py-3 bg-[#F6F3EA] border border-[#E7E3D8] rounded-lg">
+                <span class="w-10 h-10 rounded-md flex items-center justify-center flex-shrink-0 bg-brand-dark text-brand-gold"><i class="fas fa-boxes"></i></span>
+                <div><p class="kt-h text-lg">Wholesale supply</p><p class="text-sm text-gray-600">Pack sizes and quantities to suit your farm.</p></div>
             </div>
-            <div class="flex items-center gap-3 px-3 py-2.5 bg-gray-50 border border-gray-100">
-                <span class="w-9 h-9 flex items-center justify-center flex-shrink-0 bg-brand-dark text-brand-gold"><i class="fas fa-snowflake"></i></span>
-                <div><p class="text-xs font-bold uppercase tracking-widest text-brand-dark">Delivery guidance</p><p class="text-sm text-gray-600">Cold-chain items stay within Karachi.</p></div>
+            <div class="flex items-center gap-3 px-3 py-3 bg-[#F6F3EA] border border-[#E7E3D8] rounded-lg">
+                <span class="w-10 h-10 rounded-md flex items-center justify-center flex-shrink-0 bg-brand-dark text-brand-gold"><i class="fas fa-snowflake"></i></span>
+                <div><p class="kt-h text-lg">Delivery guidance</p><p class="text-sm text-gray-600">Cold-chain items stay within Karachi.</p></div>
             </div>
         </div>
     </section>
@@ -370,7 +370,7 @@
                 <div class="relative max-w-2xl">
                     <i class="fas fa-search absolute left-4 top-1/2 -translate-y-1/2 text-gray-400 pointer-events-none"></i>
                     <input id="product-search" type="text" placeholder="Search: Antox, vaccine, keeray ki dawai…"
-                        class="w-full pl-11 pr-10 py-3 border border-gray-200 bg-white focus:outline-none focus:border-brand-maroon text-sm shadow-sm transition"
+                        class="w-full pl-11 pr-10 py-3 border border-[#9CA3AF] rounded-md bg-white focus:outline-none focus:border-brand-dark focus:ring-2 focus:ring-[#FFF200] text-base transition"
                         oninput="debounceSearch(this.value)">
                     <button id="search-clear" onclick="clearSearch()" aria-label="Clear search" class="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-brand-maroon hidden text-sm">
                         <i class="fas fa-times"></i>
@@ -385,9 +385,9 @@
             <!-- How to Order note -- kept below the catalogue so search and
                  browsing aren't delayed by instructions most returning
                  visitors don't need to re-read. -->
-            <details class="mt-6 mb-4 max-w-2xl mx-auto bg-white border border-brand-gold/40 text-left shadow-sm">
-                <summary class="px-4 py-3 text-xs font-bold text-brand-maroon uppercase tracking-widest flex items-center gap-2 cursor-pointer select-none list-none">
-                    <i class="fas fa-info-circle"></i> How to Place an Order
+            <details class="mt-6 mb-4 max-w-2xl mx-auto bg-white border border-[#E7E3D8] rounded-lg text-left">
+                <summary class="px-4 py-3 text-base font-bold text-brand-dark flex items-center gap-2 cursor-pointer select-none list-none min-h-[48px]">
+                    <i class="fas fa-circle-info"></i> How to place an order
                     <i class="fas fa-chevron-down ml-auto text-xs text-gray-400"></i>
                 </summary>
                 <div class="px-4 pb-3 pt-1 border-t border-brand-gold/20">
@@ -402,7 +402,7 @@
 
             <!-- Order & Delivery Terms -->
             <div class="mb-4 max-w-2xl mx-auto border-l-4 border-brand-maroon bg-white px-4 py-3 text-left shadow-sm">
-                <p class="font-bold text-brand-dark text-xs uppercase tracking-widest mb-2">Order &amp; Delivery Terms</p>
+                <p class="kt-h text-lg mb-2">Order &amp; delivery terms</p>
                 <ul class="text-sm text-brand-maroon space-y-1 leading-relaxed">
                     <li id="policy-min-order-line" class="hidden">• Minimum order value for delivery: <strong class="text-brand-maroon" id="policy-min-order"></strong></li>
                     <li>• Delivery charges depend on your area and vehicle — confirmed at time of order</li>
@@ -413,7 +413,7 @@
 
             <!-- Returns & Exchange Policy -->
             <div id="returns-policy" class="mb-4 max-w-2xl mx-auto border-l-4 border-brand-maroon bg-white px-4 py-3 text-left shadow-sm">
-                <p class="font-bold text-brand-dark text-xs uppercase tracking-widest mb-2">Returns &amp; Exchange Policy</p>
+                <p class="kt-h text-lg mb-2">Returns &amp; exchange</p>
                 <ul class="text-sm text-brand-maroon space-y-1 leading-relaxed">
                     <li>• Unopened items may be returned within 7 days of delivery — delivery charges apply</li>
                     <li>• Opened items are not eligible for return or exchange</li>
@@ -429,7 +429,7 @@
                         </ol>
                     </li>
                 </ul>
-                <a href="/policy.html" class="inline-block mt-2 text-xs font-bold uppercase tracking-widest text-brand-maroon hover:text-brand-gold transition">View full policy &rarr;</a>
+                <a href="/policy.html" class="inline-block mt-2 text-sm font-bold text-brand-dark underline underline-offset-4">Full policy &rarr;</a>
             </div>
         </div>
     </section>
@@ -449,7 +449,7 @@
                     <img src="images/farm-ki-baat-aslam.svg" alt="فارم کی بات" lang="ur" width="160" height="40" class="kt-fkb mt-3">
                     <p class="kt-ur mt-1" style="font-size:22px;line-height:1.9;color:#302E29" lang="ur" dir="rtl">جانوروں کی بیماریوں اور دیکھ بھال پر مختصر ویڈیوز</p>
                 </div>
-                <a href="https://www.youtube.com/@animalhealthpk" target="_blank" rel="noopener" class="text-xs font-bold uppercase tracking-widest text-brand-dark underline underline-offset-4 hover:text-brand-maroon whitespace-nowrap">All videos on YouTube &rarr;</a>
+                <a href="https://www.youtube.com/@animalhealthpk" target="_blank" rel="noopener" class="text-sm font-bold text-brand-dark underline underline-offset-4 whitespace-nowrap">All videos on YouTube &rarr;</a>
                 <span id="videos-count" class="kt-vid-count sm:hidden" hidden></span>
             </div>
             <div class="max-w-[1280px] mx-auto md:px-6">
@@ -466,19 +466,26 @@
     <!-- Free Resources Section (informational downloads -- charts, protocols --
          not sellable products, so no cart/order UI here, only Download + Share) -->
     <!-- Free tool from the toolkit (TOOLKIT_MAP gap 3): the owner's livestock weight calculator. -->
-    <section id="weight-tool" class="py-6 sm:py-8 bg-white border-b border-gray-200">
+    <section id="weight-tool" class="py-8 sm:py-12 bg-brand-dark text-white border-b border-gray-200" aria-labelledby="weight-tool-heading">
         <div class="container mx-auto px-4 sm:px-6">
-            <a href="https://tahirqadri88.github.io/pakistan-livestock-weight-app/" target="_blank" rel="noopener"
-               class="group max-w-3xl mx-auto flex items-center gap-4 border border-gray-300 hover:border-brand-dark rounded-lg p-4 sm:p-5 transition">
-                <span class="flex-shrink-0 w-12 h-12 sm:w-14 sm:h-14 bg-brand-dark text-brand-gold rounded-lg flex items-center justify-center text-xl sm:text-2xl" aria-hidden="true"><i class="fas fa-weight-scale"></i></span>
-                <span class="flex-1 min-w-0">
-                    <span class="block text-xs font-bold uppercase tracking-widest text-brand-maroon font-mono">Free tool</span>
-                    <span class="block font-serif font-extrabold text-brand-dark text-lg sm:text-xl leading-tight" style="font-stretch:78%">Livestock Weight Calculator</span>
-                    <span class="block text-sm text-gray-600 mt-0.5">Find an animal's weight from tape measurements.</span>
-                    <span class="block kt-ur mt-1" style="font-size:20px;line-height:1.9;color:#302E29" lang="ur" dir="rtl">ناپ سے جانور کا وزن معلوم کریں</span>
-                </span>
-                <span class="hidden sm:flex flex-shrink-0 w-10 h-10 rounded-full bg-brand-gold text-brand-dark items-center justify-center group-hover:bg-brand-dark group-hover:text-brand-gold transition" aria-hidden="true"><i class="fas fa-arrow-right"></i></span>
-            </a>
+            <div class="max-w-5xl mx-auto grid md:grid-cols-2 gap-6 md:gap-10 items-center">
+                <a href="https://wazan.animalhealth.pk/" target="_blank" rel="noopener" class="block max-w-sm mx-auto w-full" aria-label="Open the free Livestock Weight Calculator">
+                    <img src="images/zinda-wazan-poster.webp" width="1080" height="1350" loading="lazy" decoding="async" alt="Zinda Wazan: find an animal's live weight from tape measurements, free at wazan.animalhealth.pk" class="w-full h-auto rounded-xl border border-brand-gold">
+                </a>
+                <div>
+                    <span class="block text-xs font-bold uppercase tracking-widest text-brand-gold font-mono">Free tool by Khyber Traders</span>
+                    <h2 id="weight-tool-heading" class="font-serif font-extrabold text-3xl sm:text-4xl leading-tight mt-2" style="font-stretch:78%">Livestock Weight Calculator</h2>
+                    <p class="text-gray-300 mt-3">No weighing scale needed. Measure the animal with a tape, enter two numbers, and get the live weight, maunds and meat estimate in seconds.</p>
+                    <p class="kt-ur mt-3" style="font-size:22px;line-height:1.9;color:#F6F3EA" lang="ur" dir="rtl">کانٹے کے بغیر، صرف فیتے کی ناپ سے جانور کا زندہ وزن معلوم کریں</p>
+                    <ul class="mt-4 space-y-2 text-sm text-gray-200">
+                        <li class="flex gap-2"><i class="fas fa-check text-brand-gold mt-1" aria-hidden="true"></i><span>Cattle, buffalo, goat and sheep, with Pakistani breeds</span></li>
+                        <li class="flex gap-2"><i class="fas fa-check text-brand-gold mt-1" aria-hidden="true"></i><span>English and Urdu; works on any phone, even offline</span></li>
+                        <li class="flex gap-2"><i class="fas fa-check text-brand-gold mt-1" aria-hidden="true"></i><span>Share the report as a picture, PDF or Excel file</span></li>
+                    </ul>
+                    <a href="https://wazan.animalhealth.pk/" target="_blank" rel="noopener" class="inline-flex items-center gap-3 mt-6 bg-brand-gold text-brand-dark font-bold px-6 py-3 rounded-lg hover:bg-white transition">Open the free calculator <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
+                    <p class="text-xs text-gray-400 mt-3">For reference only. It is an estimate, not a scale weight.</p>
+                </div>
+            </div>
         </div>
     </section>
 
@@ -601,11 +608,10 @@
     <div id="product-detail-page" class="fixed inset-0 bg-white z-[150] overflow-y-auto overlay-anim is-closed">
         <div class="sticky top-0 z-10 bg-white/95 backdrop-blur-sm border-b border-gray-100 shadow-sm">
             <div class="container mx-auto px-4 py-3 flex items-center gap-3">
-                <button onclick="closeProductDetailPage()" class="flex items-center gap-2 text-brand-maroon font-bold text-xs uppercase tracking-widest hover:text-brand-dark transition flex-shrink-0">
-                    <i class="fas fa-arrow-left"></i> All Products
+                <button onclick="closeProductDetailPage()" class="flex items-center gap-2 text-brand-dark font-bold text-base hover:underline underline-offset-4 flex-shrink-0 min-h-[44px]">
+                    <i class="fas fa-arrow-left"></i> All products
                 </button>
-                <span class="text-gray-200">|</span>
-                <span id="pdp-nav-title" class="text-xs text-gray-700 truncate"></span>
+                <span id="pdp-nav-title" class="kt-meta truncate"></span>
             </div>
         </div>
         <div class="container mx-auto px-4 py-8 sm:py-12 max-w-4xl">
@@ -638,107 +644,10 @@
     <div id="cart-overlay" class="hidden fixed inset-0 bg-black/60 z-[250]" onclick="closeCart()"></div>
 
     <!-- Cart drawer -->
-    <div id="cart-drawer" class="fixed top-0 right-0 h-full w-full max-w-sm bg-white z-[260] shadow-2xl flex flex-col">
-        <div class="flex items-center justify-between px-5 py-4 bg-brand-dark text-white flex-shrink-0">
-            <div class="flex items-center gap-2">
-                <i class="fas fa-shopping-cart text-brand-goldBright"></i>
-                <span class="font-bold text-sm uppercase tracking-widest">Your Order List</span>
-            </div>
-            <button onclick="closeCart()" aria-label="Close order list" class="text-gray-400 hover:text-white text-2xl leading-none p-2">&times;</button>
-        </div>
-        <div id="cart-empty-state" class="flex-1 flex flex-col items-center justify-center text-gray-500 p-8">
-            <i class="fas fa-shopping-cart text-5xl mb-4 text-gray-200"></i>
-            <p class="font-bold text-gray-700 mb-1">Your order list is empty</p>
-            <p class="text-sm text-center">Browse products and tap <strong>Add to Order</strong> to build your order</p>
-        </div>
-        <div id="cart-filled" class="hidden flex-1 flex flex-col overflow-hidden">
-            <div class="relative flex-1 overflow-hidden">
-                <div id="cart-items-list" class="h-full overflow-y-scroll px-4 py-3 space-y-2"></div>
-                <div id="cart-scroll-fade" class="pointer-events-none absolute bottom-0 left-0 right-0 h-10 transition-opacity duration-200" style="background:linear-gradient(to top,#fff 20%,transparent)"></div>
-            </div>
-            <div class="px-4 pb-5 pt-3 flex-shrink-0 bg-white border-t space-y-2">
-                <button onclick="openCheckout()"
-                    class="w-full bg-brand-maroon hover:bg-brand-dark text-white font-bold py-3.5 text-sm uppercase tracking-widest flex items-center justify-center gap-2 transition shadow-md">
-                    Review Order &amp; Checkout <i class="fas fa-arrow-right text-xs"></i>
-                </button>
-                <button onclick="clearCart()"
-                    class="w-full text-xs text-gray-500 hover:text-red-500 transition py-1 uppercase tracking-widest">
-                    Clear all items
-                </button>
-            </div>
-        </div>
-    </div>
+    <div id="cart-drawer" class="fixed top-0 right-0 h-full w-full max-w-sm bg-white z-[260] shadow-2xl flex flex-col"></div><!-- built by ensureCartShell() in assets/cart.js -->
 
-    <!-- Checkout screen -->
-    <div id="checkout-screen" class="hidden fixed inset-0 bg-gray-100 z-[280] flex flex-col">
-        <div class="flex items-center gap-3 px-5 py-4 bg-brand-dark text-white flex-shrink-0">
-            <button onclick="closeCheckout()" class="text-gray-300 hover:text-white p-1" aria-label="Back to order list">
-                <i class="fas fa-arrow-left"></i>
-            </button>
-            <span class="font-bold text-sm uppercase tracking-widest">Checkout</span>
-            <button onclick="closeCheckout(); closeCart();" class="ml-auto text-gray-400 hover:text-white text-2xl leading-none p-2" aria-label="Close checkout">&times;</button>
-        </div>
-        <div class="flex-1 overflow-y-auto">
-            <div class="max-w-lg mx-auto px-4 py-5 space-y-4">
-                <div class="bg-white border border-gray-200 shadow-sm">
-                    <p class="px-4 pt-3 pb-2 text-xs font-bold uppercase tracking-widest text-gray-700 border-b border-gray-100"><i class="fas fa-receipt mr-1 text-brand-maroon"></i> Order Preview</p>
-                    <div id="checkout-items"></div>
-                </div>
-                <div class="border-l-4 border-brand-maroon bg-white px-4 py-3 shadow-sm">
-                    <p class="font-bold text-brand-dark text-xs uppercase tracking-widest mb-2">Order &amp; Delivery Terms</p>
-                    <ul class="text-sm text-brand-maroon space-y-1 leading-relaxed">
-                        <li id="checkout-min-order-line" class="hidden">• Minimum order value for delivery: <strong class="text-brand-maroon" id="checkout-min-order"></strong></li>
-                        <li>• Delivery charges depend on your area and vehicle — confirmed at time of order</li>
-                        <li>• Orders are dispatched after payment confirmation</li>
-                        <li>• Delivery time will be confirmed by our WhatsApp representative</li>
-                        <li>• Cold chain items (vaccines) are only delivered within Karachi, due to cold storage requirements</li>
-                    </ul>
-                </div>
-                <div class="border-l-4 border-brand-maroon bg-white px-4 py-3 shadow-sm">
-                    <p class="font-bold text-brand-dark text-xs uppercase tracking-widest mb-2">Returns &amp; Exchange Policy</p>
-                    <ul class="text-sm text-brand-maroon space-y-1 leading-relaxed">
-                        <li>• Unopened items may be returned within 7 days of delivery — delivery charges apply</li>
-                        <li>• Opened items are not eligible for return or exchange</li>
-                        <li>
-                            • Not eligible for return or exchange under any condition:
-                            <ol class="list-decimal list-inside mt-1 ml-1 space-y-0.5">
-                                <li>Vaccines</li>
-                                <li>Sprays</li>
-                                <li>Imported products</li>
-                                <li>Surgical items</li>
-                                <li>Items with less than 6 months to expiry</li>
-                                <li>Any item with damaged or soiled packaging</li>
-                            </ol>
-                        </li>
-                    </ul>
-                    <a href="/policy.html" target="_blank" rel="noopener" class="inline-block mt-2 text-xs font-bold uppercase tracking-widest text-brand-maroon hover:text-brand-gold transition">View full policy &rarr;</a>
-                </div>
-                <div class="bg-white border border-gray-200 shadow-sm px-4 py-4">
-                    <p class="text-xs text-gray-700 uppercase tracking-widest mb-3 font-bold">Delivery Details <span class="font-normal normal-case text-brand-maroon">(required)</span></p>
-                    <input id="cart-customer-name" type="text" placeholder="Your name *" required
-                        class="w-full border border-gray-200 px-3 py-2.5 text-sm mb-2 focus:outline-none focus:border-brand-maroon transition bg-white">
-                    <input id="cart-customer-phone" type="tel" placeholder="Contact number *" required
-                        class="w-full border border-gray-200 px-3 py-2.5 text-sm mb-2 focus:outline-none focus:border-brand-maroon transition bg-white">
-                    <input id="cart-customer-city" type="text" placeholder="City / Area *" required
-                        class="w-full border border-gray-200 px-3 py-2.5 text-sm mb-2 focus:outline-none focus:border-brand-maroon transition bg-white">
-                    <input id="cart-customer-address" type="text" placeholder="Delivery address *" required
-                        class="w-full border border-gray-200 px-3 py-2.5 text-sm focus:outline-none focus:border-brand-maroon transition bg-white">
-                </div>
-            </div>
-        </div>
-        <div class="flex-shrink-0 bg-white border-t px-4 py-4 shadow-[0_-4px_12px_rgba(0,0,0,0.06)]">
-            <div class="max-w-lg mx-auto space-y-2">
-                <div id="cart-min-order-note" class="hidden text-xs text-amber-800 bg-amber-50 border border-amber-200 px-3 py-2 text-center leading-relaxed"></div>
-                <button onclick="checkoutViaWhatsApp()"
-                    class="w-full bg-green-700 hover:bg-green-800 text-white font-bold py-3.5 text-sm uppercase tracking-widest flex items-center justify-center gap-2 transition shadow-md">
-                    <i class="fab fa-whatsapp text-lg"></i> Send Order on WhatsApp
-                </button>
-                <p class="text-xs text-gray-600 text-center leading-relaxed">
-                    <i class="fas fa-truck mr-1"></i>Delivery time depends on your area and will be confirmed by our representative on WhatsApp.
-                </p>
-            </div>
-        </div>
-    </div>
+    <!-- Checkout screen: built by openCheckout() in assets/cart.js (shared with the product pages). -->
+    <div id="checkout-screen" class="hidden fixed inset-0 bg-[#F6F3EA] z-[280] flex flex-col" role="dialog" aria-modal="true" aria-label="Checkout"></div>
 
     <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-app-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore-compat.js"></script>
@@ -927,21 +836,20 @@
                 const img = p.images[0] || '';
                 const plainDesc = waDescPlain(stripEmoji(p.desc)).replace(/\n+/g, ' ').trim();
                 return `
-                <div class="bg-white border border-brand-gold/40 hover:shadow-lg rounded-lg transition-all duration-300 flex flex-col overflow-hidden">
-                    <div class="h-1.5 w-full flex-shrink-0 bg-brand-dark"></div>
-                    <div class="bg-gray-100 aspect-[3/4] flex items-center justify-center">
+                <div class="bg-white border border-[#E7E3D8] hover:border-brand-dark rounded-lg transition flex flex-col overflow-hidden">
+                    <div class="bg-[#F6F3EA] aspect-[3/4] flex items-center justify-center">
                         ${img ? `<img src="${cldOptimize(img,400)}" alt="${p.name.replace(/"/g,'&quot;')}" class="w-full h-full object-contain cursor-zoom-in" onclick="openLightbox('${img}')" loading="lazy">`
                               : `<i class="fas fa-file-download text-gray-300 text-3xl"></i>`}
                     </div>
                     <div class="p-4 flex flex-col flex-grow">
-                        <span class="inline-block bg-brand-gold text-brand-dark text-xs font-bold uppercase tracking-widest px-2 py-0.5 mb-1.5 self-start">Free Download</span>
-                        <h3 class="font-extrabold text-brand-dark text-base sm:text-lg font-serif leading-snug mb-1">${stripEmoji(p.name).replace('Useful Information - ', '')}</h3>
+                        <span class="inline-block bg-brand-gold text-brand-dark text-sm font-bold px-2 py-0.5 rounded mb-2 self-start">Free download</span>
+                        <h3 class="kt-h text-xl mb-1">${stripEmoji(p.name).replace('Useful Information - ', '')}</h3>
                         <p class="text-sm text-gray-600 mb-3 line-clamp-2 leading-relaxed">${plainDesc || 'Free downloadable reference chart.'}</p>
                         <div class="grid grid-cols-2 gap-2 mt-auto">
                             ${img
-                                ? `<a href="${img}" download target="_blank" class="bg-brand-dark hover:bg-black text-white py-2.5 text-xs sm:text-xs font-bold uppercase flex items-center justify-center gap-1.5 transition"><i class="fas fa-download"></i> Download</a>`
-                                : `<button disabled class="bg-gray-200 text-gray-400 py-2.5 text-xs sm:text-xs font-bold uppercase cursor-not-allowed">Unavailable</button>`}
-                            <button onclick="shareProductNative(event,'${p.name.replace(/'/g,"\\'")}')" class="border border-brand-dark/20 text-brand-dark hover:border-brand-gold py-2.5 text-xs sm:text-xs font-bold uppercase flex items-center justify-center gap-1.5 transition"><i class="fas fa-share-alt"></i> Share</button>
+                                ? `<a href="${img}" download target="_blank" class="kt-btn kt-btn-dark kt-btn-sm"><i class="fas fa-download"></i> Download</a>`
+                                : `<button disabled class="kt-btn kt-btn-line kt-btn-sm opacity-50 cursor-not-allowed">Unavailable</button>`}
+                            <button onclick="shareProductNative(event,'${p.name.replace(/'/g,"\\'")}')" class="kt-btn kt-btn-line kt-btn-sm"><i class="fas fa-share-nodes"></i> Share</button>
                         </div>
                     </div>
                 </div>`;
@@ -1060,11 +968,10 @@
             } else if (cat) {
                 const targetCat = allProducts.find(p => getCleanSlug(p.category) === cat);
                 document.getElementById('link-loader').style.display = 'none';
-                if (targetCat) {
-                    setCanonical(`https://animalhealth.pk/c/${cat}.html`);
-                    openCategoryModal(targetCat.category);
-                }
-                else alert("Category not found");
+                if (targetCat) setCanonical(`https://animalhealth.pk/c/${cat}.html`);
+                // Open the catalogue on that category (falls back to the whole
+                // catalogue if the category no longer exists).
+                setTimeout(() => { if (!(window.ktShowCategory && window.ktShowCategory(cat))) { const el = document.getElementById('products'); if (el) el.scrollIntoView({ behavior: 'smooth' }); } }, 0);
             } else {
                 document.getElementById('link-loader').style.display = 'none';
             }
@@ -1073,7 +980,7 @@
         // Product detail page
         window.openProductDetailPage = function(product) {
             window._currentPdpProduct = product;
-            _pdpPackSize = (product.packSizes && product.packSizes.length) ? product.packSizes[0] : null;
+            _pdpPackSize = (product.packSizes && product.packSizes.length === 1) ? product.packSizes[0] : null; // several sizes: the customer picks one
             if (typeof gtag !== 'undefined') gtag('event', 'view_item', { item_name: product.name, item_category: product.category });
             const slug = getCleanSlug(product.name);
             const redirectLink = `https://animalhealth.pk/s/${slug}.html`;
@@ -1086,67 +993,67 @@
             const galleryHtml = product.images.length
                 ? `<div>
                     <img id="pdp-main-img" src="${cldOptimize(firstImg,1000)}" alt="${shownName.replace(/"/g,'&quot;')}"
-                        class="w-full aspect-square sm:aspect-[4/3] object-contain bg-gray-50 border cursor-zoom-in"
+                        class="w-full aspect-square sm:aspect-[4/3] object-contain bg-white border border-[#E7E3D8] rounded-lg cursor-zoom-in"
                         onclick="openLightbox('${firstImg}')">
                     ${product.images.length > 1
                         ? `<div class="flex gap-2 mt-3 flex-wrap">${product.images.map((img, i) =>
-                            `<img src="${cldOptimize(img,200)}" alt="${product.name.replace(/"/g,'&quot;')}" class="product-thumb w-16 h-16 sm:w-20 sm:h-20 object-cover bg-gray-50 ${i===0?'active':''}"
+                            `<img src="${cldOptimize(img,200)}" alt="${product.name.replace(/"/g,'&quot;')}" class="product-thumb w-16 h-16 sm:w-20 sm:h-20 object-contain bg-white rounded-md border border-[#E7E3D8] ${i===0?'active':''}"
                                 onclick="pdpSetImage('${img}',this)" loading="${i===0?'eager':'lazy'}">`
                           ).join('')}</div>`
                         : ''}
                    </div>`
-                : `<div class="w-full aspect-square bg-gray-100 flex items-center justify-center border"><i class="fas fa-box-open text-gray-300 text-5xl"></i></div>`;
+                : `<div class="w-full aspect-square bg-[#F6F3EA] rounded-lg flex items-center justify-center"><i class="fas fa-box-open text-[#4B5563] text-5xl"></i></div>`;
 
             const formattedDesc = waDescHtml(stripEmoji(product.desc)).replace(/\n/g, '<br>');
 
             const packSizeHtml = product.packSizes && product.packSizes.length
                 ? `<div class="mb-4">
-                    <p class="text-xs font-bold uppercase tracking-widest text-gray-600 mb-2">Select Pack Size</p>
+                    <p class="text-base font-bold text-brand-dark mb-2">Choose a size</p>
                     <div class="flex flex-wrap gap-2">
-                        ${product.packSizes.map((ps, i) => `<button class="pdp-ps-btn px-3 py-2 border-2 text-xs font-bold transition ${i===0 ? 'border-brand-maroon bg-brand-maroon/5 text-brand-maroon' : 'border-gray-200 text-gray-600 hover:border-brand-gold'}" onclick="window.selectPdpPackSize(${i})"><div>${ps.size}</div><div class="text-brand-maroon">${ps.price}</div></button>`).join('')}
+                        ${product.packSizes.map((ps, i) => `<button type="button" class="pdp-ps-btn kt-size ${product.packSizes.length === 1 ? 'selected' : ''}" aria-pressed="${product.packSizes.length === 1}" onclick="window.selectPdpPackSize(${i})">${ps.size}<span>${ps.price}</span></button>`).join('')}
                     </div>
                    </div>`
-                : product.priceDisplay ? `<div class="text-base font-bold text-brand-maroon mb-4">${product.priceDisplay}</div>` : '';
+                : product.priceDisplay ? `<div class="kt-h text-3xl mb-4">${product.priceDisplay}</div>` : '';
 
             const ctaStackHtml = `<div class="space-y-3 mb-8">
                 ${product.isResource
                     ? `<a href="${firstImg}" download target="_blank"
-                        class="w-full bg-brand-maroon hover:bg-brand-dark text-white py-3 font-bold uppercase text-sm flex items-center justify-center gap-2 transition shadow">
-                        <i class="fas fa-download"></i> Download Chart
+                        class="kt-btn kt-btn-dark kt-btn-block">
+                        <i class="fas fa-download"></i> Download chart
                     </a>
                     <button onclick="shareProductNative(event,'${product.name.replace(/'/g,"\\'")}')"
-                            class="w-full bg-brand-gold hover:bg-brand-maroon text-brand-dark hover:text-white py-3 font-bold uppercase text-sm flex items-center justify-center gap-2 transition">
-                        <i class="fas fa-share-alt"></i> Share
+                            class="kt-btn kt-btn-line kt-btn-block">
+                        <i class="fas fa-share-nodes"></i> Share
                     </button>`
-                    : `${(product.minQty || 1) > 1 ? `<p class="text-xs font-bold text-amber-800 bg-amber-50 border border-amber-200 px-3 py-2 text-center"><i class="fas fa-layer-group mr-1"></i>Minimum order: ${product.minQty} units</p>` : ''}
+                    : `${(product.minQty || 1) > 1 ? `<p class="kt-note">Minimum order: <strong>${product.minQty} units</strong></p>` : ''}
                 <button onclick="window.addToCart('${product.name.replace(/'/g,"\\'")}', _pdpPackSize);"
-                    class="w-full bg-brand-maroon hover:bg-brand-dark text-white py-3 font-bold uppercase text-sm flex items-center justify-center gap-2 transition shadow">
-                    <i class="fas fa-plus text-lg"></i> Add to Order
+                    class="kt-btn kt-btn-dark kt-btn-block">
+                    <i class="fas fa-plus"></i> Add to order
                 </button>
                 <button onclick="window.checkoutProduct('${product.name.replace(/'/g,"\\'")}', _pdpPackSize);"
-                    class="w-full bg-green-700 hover:bg-green-800 text-white py-3 font-bold uppercase text-sm flex items-center justify-center gap-2 transition shadow">
-                    <i class="fab fa-whatsapp text-lg"></i> Checkout Now
+                    class="kt-btn kt-btn-wa kt-btn-block">
+                    <i class="fab fa-whatsapp text-lg"></i> Order now on WhatsApp
                 </button>
                 <div class="grid grid-cols-2 gap-3">
                     <button onclick="window.inquireProduct('${product.name.replace(/'/g,"\\'")}','${product.category}','${redirectLink}')"
-                        class="w-full border border-gray-200 text-gray-700 py-2.5 text-xs font-bold uppercase tracking-widest hover:border-brand-maroon hover:text-brand-maroon transition flex items-center justify-center gap-1.5">
-                        <i class="fas fa-circle-question"></i> Ask a Question
+                        class="kt-btn kt-btn-line kt-btn-sm kt-btn-block">
+                        <i class="fas fa-circle-question"></i> Ask a question
                     </button>
                     <button onclick="shareProductNative(event,'${product.name.replace(/'/g,"\\'")}')"
-                            class="w-full bg-brand-gold hover:bg-brand-maroon text-brand-dark hover:text-white py-2.5 text-xs font-bold uppercase tracking-widest transition flex items-center justify-center gap-1.5">
-                        <i class="fas fa-share-alt"></i> Share
+                            class="kt-btn kt-btn-line kt-btn-sm kt-btn-block">
+                        <i class="fas fa-share-nodes"></i> Share
                     </button>
                 </div>`}
                 </div>`;
 
             const descHtml = formattedDesc
-                ? `<div class="text-sm text-gray-800 leading-relaxed formatted-text mb-8">${formattedDesc}</div>`
-                : `<p class="text-gray-600 text-sm mb-8 italic">No description available.</p>`;
+                ? `<div class="text-base text-brand-dark leading-relaxed formatted-text mb-8">${formattedDesc}</div>`
+                : `<p class="kt-meta mb-8">Ask us on WhatsApp for full product details.</p>`;
 
             const browseAllHtml = `<div>
                 <button onclick="closeProductDetailPage()"
-                        class="w-full border border-gray-200 text-gray-700 py-2.5 text-xs font-bold uppercase tracking-widest hover:border-brand-maroon hover:text-brand-maroon transition">
-                    <i class="fas fa-th-large mr-1"></i> Browse All Products
+                        class="kt-btn kt-btn-line kt-btn-sm kt-btn-block">
+                    <i class="fas fa-table-cells-large"></i> Browse all products
                 </button>
                 </div>`;
 
@@ -1154,9 +1061,8 @@
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-12 items-start">
                     <div>${galleryHtml}</div>
                     <div class="flex flex-col">
-                        <span class="inline-block bg-brand-maroon/10 text-brand-maroon text-xs font-bold uppercase tracking-widest px-2 py-0.5 mb-3 self-start font-mono">${catTitle(product.category)}</span>
-                        <h1 class="text-2xl sm:text-3xl font-serif font-extrabold text-brand-dark mb-4 leading-tight">${shownName}</h1>
-                        <div class="h-0.5 w-12 bg-brand-gold mb-3"></div>
+                        <span class="kt-meta mb-1">${catTitle(product.category)}</span>
+                        <h1 class="kt-h text-3xl sm:text-4xl mb-4">${shownName}</h1>
                         ${packSizeHtml}
                         ${ctaStackHtml}
                         ${descHtml}
@@ -1181,13 +1087,8 @@
             if (!window._currentPdpProduct) return;
             _pdpPackSize = window._currentPdpProduct.packSizes[idx];
             document.querySelectorAll('.pdp-ps-btn').forEach((btn, i) => {
-                if (i === idx) {
-                    btn.classList.add('border-brand-maroon', 'bg-brand-maroon/5', 'text-brand-maroon');
-                    btn.classList.remove('border-gray-200', 'text-gray-600');
-                } else {
-                    btn.classList.remove('border-brand-maroon', 'bg-brand-maroon/5', 'text-brand-maroon');
-                    btn.classList.add('border-gray-200', 'text-gray-600');
-                }
+                btn.classList.toggle('selected', i === idx);
+                btn.setAttribute('aria-pressed', String(i === idx));
             });
         };
 
@@ -1519,13 +1420,7 @@
 
             // The Urdu face (~43 KB) is only declared once the Urdu area is close,
             // so it never competes with the first screen.
-            const loadFont = () => {
-                if (document.getElementById('nastaliq-font')) return;
-                const style = document.createElement('style');
-                style.id = 'nastaliq-font';
-                style.textContent = "@font-face{font-family:'KT Nastaliq';src:url('assets/fonts/mehr-nastaliq-web-urdu.woff2') format('woff2');font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+FB50-FDFF,U+FE70-FEFF,U+200C-200F,U+2026;}";
-                document.head.appendChild(style);
-            };
+            const loadFont = () => window.ktLoadUrduFont && window.ktLoadUrduFont();
             if ('IntersectionObserver' in window) {
                 const io = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { loadFont(); io.disconnect(); } }, { rootMargin: '600px' });
                 io.observe(section);

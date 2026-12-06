@@ -6,14 +6,10 @@
     <title>Admin — Khyber Traders</title>
     <link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32.png">
     <link rel="icon" type="image/png" sizes="64x64" href="images/favicon-64.png">
-    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..100,800&family=Manrope:wght@400;500;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-        tailwind.config = {
-            theme: { extend: { colors: { brand: { maroon: '#131313', gold: '#FFF200', goldBright: '#FFF200', dark: '#000000' } } } }
-        }
-    </script>
+    <!-- Utility CSS compiled at deploy time (tailwind.config.js scans admin.html too). -->
+    <link rel="stylesheet" href="assets/site.css">
 
     <!-- Firebase SDK v9 compat (Auth + Firestore only — images use Cloudinary) -->
     <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-app-compat.js"></script>
@@ -21,26 +17,83 @@
     <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore-compat.js"></script>
 
     <style>
-        body { font-family: 'Manrope', sans-serif; }
+        /* ── New brand style for the admin panel (Dec 2026) ──────────────────
+           A layer over the existing markup: cream and stone neutrals, normal-case
+           labels, rounded controls, narrow Archivo headings, no text under 12px,
+           and 16px form fields so a phone does not zoom in while editing. */
+        body { font-family: 'Manrope', sans-serif; background: #F6F3EA !important; color: #131313; }
+        .bg-gray-100, .bg-gray-50 { background-color: #F6F3EA !important; }
+        .border-gray-100, .border-gray-200, .border-gray-300 { border-color: #E7E3D8 !important; }
+        .text-gray-400, .text-gray-500, .text-gray-600 { color: #4B5563 !important; }
+        .text-gray-700, .text-gray-800 { color: #131313 !important; }
+        header .text-gray-400, header .text-gray-300 { color: #BDB8A9 !important; }
+        .uppercase { text-transform: none !important; }
+        .tracking-widest, .tracking-wider, .tracking-wide { letter-spacing: 0 !important; }
+        .text-xs { font-size: 14px !important; line-height: 1.4 !important; }
+        .text-\[9px\], .text-\[10px\], .text-\[11px\] { font-size: 13px !important; }
+        button:not(.rounded-full), select, textarea, input:not([type=checkbox]):not([type=radio]), a.border, a[class*="bg-"] { border-radius: 6px; }
+        input:not([type=checkbox]):not([type=radio]), select, textarea { font-size: 16px !important; border-color: #9CA3AF !important; }
+        input:focus, select:focus, textarea:focus { outline: none; border-color: #131313 !important; box-shadow: 0 0 0 3px rgba(255,242,0,.7); }
+        button.font-bold, a.font-bold { font-size: 15px; }
+        #drawer-title, #settings-modal h3, #reorder-modal h3, #rename-cat-modal h3, #delete-modal h3, #login-screen .text-lg {
+            font-family: 'Archivo', 'Manrope', sans-serif !important; font-stretch: 78%; font-weight: 800 !important; font-size: 24px !important; line-height: 1.1; }
+        #product-table th { font-size: 14px; color: #4B5563; font-weight: 700; }
+        #product-table { border-radius: 8px; overflow: hidden; }
+        #settings-modal, #reorder-modal, #rename-cat-modal, #delete-modal > div, #login-screen > div { border-radius: 10px; }
+        .bg-red-500, .hover\:bg-red-600:hover { background-color: #B42318 !important; }
+        .text-red-400, .text-red-500, .text-red-600, .text-red-700 { color: #B42318 !important; }
+        .bg-green-500 { background-color: #15803D !important; }
+        .text-green-600, .text-green-700 { color: #15803D !important; }
+        .toast { border-radius: 6px !important; font-size: 15px !important; }
+        #stock-filter.kt-on { background: #131313 !important; color: #fff !important; border-color: #131313 !important; }
+        /* Phones: the product table (468px wide on a 390px screen, Edit and Delete
+           off the edge) becomes one card per product that fits the screen. */
+        @media (max-width: 767px) {
+            #product-table, #product-table tbody { display: block; width: 100%; }
+            #product-table thead { display: none; }
+            #product-table tr { display: grid; grid-template-columns: 56px 1fr auto; grid-template-areas: "img name stock" "img price price" "act act act"; gap: 8px 12px; padding: 14px 12px; border-bottom: 1px solid #E7E3D8; background: #fff; }
+            #product-table td { padding: 0 !important; display: block; }
+            #product-table td:nth-child(1) { grid-area: img; }
+            #product-table td:nth-child(2) { grid-area: name; }
+            #product-table td:nth-child(3) { display: none; }
+            #product-table td:nth-child(4) { grid-area: price; }
+            #product-table td:nth-child(5) { grid-area: stock; }
+            #product-table td:nth-child(6) { grid-area: act; display: flex; gap: 8px; text-align: left; }
+            #product-table td[colspan] { grid-column: 1 / -1; }
+            #product-table .adm-edit { flex: 1; min-height: 44px; font-size: 16px; margin: 0; }
+            #product-table .adm-del { width: 48px; min-height: 44px; }
+            #product-table td:nth-child(5) button { min-height: 36px; }
+            #product-table .max-w-\[200px\] { max-width: none; font-size: 16px !important; }
+            #cat-filter, #search-input { max-width: 100%; width: 100%; }
+            #cat-filter { min-width: 0; }
+        }
+        .text-\[8px\] { font-size: 12px !important; }
+        select.text-xs, input.text-xs, textarea.text-xs { font-size: 16px !important; }
+        select { background-color: #fff !important; }
+        /* stock toggles in the product list: white pills, status by colour and word */
+        .bg-green-100 { background-color: #fff !important; border: 1px solid #15803D !important; color: #15803D !important; }
+        .bg-red-100 { background-color: #fff !important; border: 1px solid #B42318 !important; color: #B42318 !important; }
+        .hover\:bg-green-100:hover { background-color: #F6F3EA !important; }
+        .hover\:bg-red-100:hover, .hover\:bg-red-50:hover { background-color: #F6F3EA !important; }
         .drag-over { border-color: #FFF200 !important; background: #fffef0; }
         .thumb-preview { position: relative; display: inline-block; }
-        .thumb-preview img { width: 80px; height: 80px; object-fit: cover; border: 2px solid #e5e7eb; }
+        .thumb-preview img { width: 80px; height: 80px; object-fit: cover; border: 2px solid #E7E3D8; border-radius: 6px; }
         .thumb-preview .remove-img {
             position: absolute; top: -6px; right: -6px; width: 20px; height: 20px;
-            background: #ef4444; color: white; border-radius: 50%; font-size: 11px;
+            background: #B42318; color: white; border-radius: 50%; font-size: 12px;
             display: flex; align-items: center; justify-content: center; cursor: pointer;
             line-height: 1;
         }
         .thumb-preview .main-badge {
             position: absolute; top: 2px; left: 2px; background: #FFF200; color: #131313;
-            font-size: 8px; font-weight: 800; padding: 1px 4px; letter-spacing: 0.5px;
+            font-size: 12px; font-weight: 800; padding: 1px 4px; letter-spacing: 0.5px;
         }
         .thumb-preview .img-move {
             display: flex; justify-content: space-between; margin-top: 2px; gap: 2px;
         }
         .thumb-preview .img-move button {
-            flex: 1; background: #f3f4f6; border: 1px solid #e5e7eb; color: #6b7280;
-            font-size: 9px; padding: 2px 0; cursor: pointer;
+            flex: 1; background: #F6F3EA; border: 1px solid #E7E3D8; color: #131313;
+            font-size: 12px; padding: 2px 0; cursor: pointer;
         }
         .thumb-preview .img-move button:hover:not(:disabled) { background: #FFF200; color: #131313; }
         .thumb-preview .img-move button:disabled { opacity: 0.3; cursor: default; }
@@ -64,7 +117,7 @@
             <img src="images/KT_Logo_Icon_Black.png" alt="KT" class="w-12 h-12 object-contain">
             <div>
                 <div class="font-bold text-brand-dark text-lg leading-none">Khyber Traders</div>
-                <div class="text-xs text-brand-maroon uppercase tracking-widest font-bold">Admin Panel</div>
+                <div class="text-xs text-brand-maroon uppercase tracking-widest font-bold">Admin panel</div>
             </div>
         </div>
         <div id="login-error" class="hidden bg-red-50 border border-red-200 text-red-700 text-sm px-4 py-3 mb-4 rounded"></div>
@@ -82,7 +135,7 @@
         </div>
         <button onclick="doLogin()" id="login-btn"
             class="w-full bg-brand-maroon text-white font-bold py-3 uppercase tracking-widest text-sm hover:bg-brand-gold hover:text-brand-dark transition">
-            Sign In
+            Sign in
         </button>
     </div>
 </div>
@@ -99,10 +152,10 @@
         <div class="flex items-center gap-3">
             <span id="admin-email" class="text-xs text-gray-400 hidden sm:block"></span>
             <a href="/" target="_blank" class="text-xs text-gray-400 hover:text-brand-goldBright transition">
-                <i class="fas fa-external-link-alt mr-1"></i>View Site
+                <i class="fas fa-external-link-alt mr-1"></i>View site
             </a>
             <button onclick="doLogout()" class="text-xs border border-gray-600 text-gray-300 hover:border-brand-goldBright hover:text-brand-goldBright px-3 py-1.5 transition">
-                Sign Out
+                Sign out
             </button>
         </div>
     </header>
@@ -111,7 +164,7 @@
     <div class="bg-white border-b border-gray-200 px-6 py-4 flex flex-wrap items-center gap-3">
         <button onclick="openDrawer(null)"
             class="bg-brand-maroon text-white font-bold px-5 py-2.5 text-xs uppercase tracking-widest hover:bg-brand-gold hover:text-brand-dark transition flex items-center gap-2">
-            <i class="fas fa-plus"></i> Add Product
+            <i class="fas fa-plus"></i> Add product
         </button>
         <div class="relative flex-1 max-w-xs">
             <i class="fas fa-search absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 text-xs"></i>
@@ -123,6 +176,10 @@
             class="border border-gray-200 px-3 py-2.5 text-xs focus:outline-none focus:border-brand-maroon transition bg-white">
             <option value="">All categories</option>
         </select>
+        <button type="button" id="stock-filter" onclick="toggleStockFilter()" aria-pressed="false"
+            class="text-xs border border-gray-300 text-gray-500 px-4 py-2.5 transition flex items-center gap-2" title="Show only products that are out of stock">
+            <i class="fas fa-box-open"></i> <span id="stock-filter-label">Out of stock</span>
+        </button>
         <span id="product-count" class="text-xs text-gray-400 ml-auto"></span>
         <button onclick="openReorder()"
             class="text-xs border border-gray-300 text-gray-500 hover:border-brand-maroon hover:text-brand-maroon px-4 py-2.5 transition flex items-center gap-2" title="Arrange product order within a category">
@@ -130,7 +187,7 @@
         </button>
         <button onclick="openRenameCategory()"
             class="text-xs border border-gray-300 text-gray-500 hover:border-brand-maroon hover:text-brand-maroon px-4 py-2.5 transition flex items-center gap-2" title="Rename a category across all its products">
-            <i class="fas fa-i-cursor"></i> Rename Category
+            <i class="fas fa-i-cursor"></i> Rename category
         </button>
         <button onclick="openSettings()"
             class="text-xs border border-gray-300 text-gray-500 hover:border-brand-maroon hover:text-brand-maroon px-4 py-2.5 transition flex items-center gap-2" title="Shop settings">
@@ -142,12 +199,12 @@
     <div id="settings-overlay" class="hidden fixed inset-0 bg-black/60 z-[400]" onclick="closeSettings()"></div>
     <div id="settings-modal" class="hidden fixed top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 bg-white shadow-xl z-[410] w-full max-w-md p-6 max-h-[90vh] overflow-y-auto">
         <div class="flex items-center justify-between mb-5">
-            <h3 class="font-bold text-sm uppercase tracking-widest text-brand-dark">Shop Settings</h3>
+            <h3 class="font-bold text-sm uppercase tracking-widest text-brand-dark">Shop settings</h3>
             <button onclick="closeSettings()" class="text-gray-400 hover:text-gray-700 text-xl leading-none">&times;</button>
         </div>
         <div class="space-y-5">
             <div>
-                <label class="label">Minimum Order Value for Delivery</label>
+                <label class="label">Minimum order value for delivery</label>
                 <div class="flex gap-2 items-center">
                     <span class="text-xs text-gray-500 flex-shrink-0">Rs.</span>
                     <input id="s-min-order" type="number" min="0" step="100" class="field flex-1"
@@ -156,7 +213,7 @@
                 <p class="text-[10px] text-gray-400 mt-1">Shown as a note in the customer order form. Set to 0 to hide.</p>
             </div>
             <div>
-                <label class="label">Category Order</label>
+                <label class="label">Category order</label>
                 <p class="text-[10px] text-gray-400 mb-2">Use arrows to set the order categories appear on the website.</p>
                 <div id="s-cat-order" class="space-y-1 max-h-56 overflow-y-auto"></div>
             </div>
@@ -164,17 +221,17 @@
         <div class="flex gap-3 mt-6">
             <button onclick="saveSettings()" class="flex-1 bg-brand-maroon text-white font-bold py-2.5 text-xs uppercase tracking-widest hover:bg-brand-gold hover:text-brand-dark transition flex items-center justify-center gap-2">
                 <i id="settings-spinner" class="fas fa-circle-notch spinner hidden"></i>
-                <span id="settings-label">Save Settings</span>
+                <span id="settings-label">Save settings</span>
             </button>
             <button onclick="closeSettings()" class="border border-gray-200 text-gray-500 px-4 py-2.5 text-xs hover:border-brand-maroon hover:text-brand-maroon transition">Cancel</button>
         </div>
     </div>
 
-    <!-- Reorder Products Modal -->
+    <!-- Reorder products Modal -->
     <div id="reorder-overlay" class="hidden fixed inset-0 bg-black/60 z-[400]" onclick="closeReorder()"></div>
     <div id="reorder-modal" class="hidden fixed top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 bg-white shadow-xl z-[410] w-full max-w-md p-6 max-h-[90vh] overflow-y-auto">
         <div class="flex items-center justify-between mb-5">
-            <h3 class="font-bold text-sm uppercase tracking-widest text-brand-dark">Reorder Products</h3>
+            <h3 class="font-bold text-sm uppercase tracking-widest text-brand-dark">Reorder products</h3>
             <button onclick="closeReorder()" class="text-gray-400 hover:text-gray-700 text-xl leading-none">&times;</button>
         </div>
         <div class="space-y-4">
@@ -192,29 +249,29 @@
         <div class="flex gap-3 mt-6">
             <button onclick="saveReorder()" class="flex-1 bg-brand-maroon text-white font-bold py-2.5 text-xs uppercase tracking-widest hover:bg-brand-gold hover:text-brand-dark transition flex items-center justify-center gap-2">
                 <i id="reorder-spinner" class="fas fa-circle-notch spinner hidden"></i>
-                <span id="reorder-label">Save Order</span>
+                <span id="reorder-label">Save order</span>
             </button>
             <button onclick="closeReorder()" class="border border-gray-200 text-gray-500 px-4 py-2.5 text-xs hover:border-brand-maroon hover:text-brand-maroon transition">Cancel</button>
         </div>
     </div>
 
-    <!-- Rename Category Modal -->
+    <!-- Rename category Modal -->
     <div id="rename-cat-overlay" class="hidden fixed inset-0 bg-black/60 z-[400]" onclick="closeRenameCategory()"></div>
     <div id="rename-cat-modal" class="hidden fixed top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 bg-white shadow-xl z-[410] w-full max-w-md p-6">
         <div class="flex items-center justify-between mb-5">
-            <h3 class="font-bold text-sm uppercase tracking-widest text-brand-dark">Rename Category</h3>
+            <h3 class="font-bold text-sm uppercase tracking-widest text-brand-dark">Rename category</h3>
             <button onclick="closeRenameCategory()" class="text-gray-400 hover:text-gray-700 text-xl leading-none">&times;</button>
         </div>
         <div class="space-y-4">
             <div>
-                <label class="label">Current Category</label>
+                <label class="label">Current category</label>
                 <select id="rc-old-select" class="field">
                     <option value="">Select a category…</option>
                 </select>
                 <p id="rc-count-hint" class="text-[10px] text-gray-400 mt-1"></p>
             </div>
             <div>
-                <label class="label">New Name</label>
+                <label class="label">New name</label>
                 <input id="rc-new-name" type="text" class="field" placeholder="e.g. Vaccines &amp; Boosters">
                 <p class="text-[10px] text-gray-400 mt-1">Updates the category on every product currently in the selected category.</p>
             </div>
@@ -250,7 +307,7 @@
         <div id="empty-state" class="hidden text-center py-20 text-gray-400">
             <i class="fas fa-box-open text-4xl mb-4 block text-gray-200"></i>
             <p class="font-bold text-gray-400 mb-2">No products yet</p>
-            <p class="text-xs mb-4">Click <strong>Add Product</strong> to add your first product.</p>
+            <p class="text-xs mb-4">Click <strong>Add product</strong> to add your first product.</p>
         </div>
     </div>
 </div>
@@ -259,7 +316,7 @@
 <div id="drawer-overlay" class="hidden fixed inset-0 bg-black/40 z-50" onclick="closeDrawer()"></div>
 <div id="drawer" class="fixed top-0 right-0 h-full w-full max-w-md bg-white shadow-2xl z-50 flex flex-col overflow-hidden">
     <div class="flex items-center justify-between px-6 py-4 border-b bg-brand-dark text-white flex-shrink-0">
-        <h2 id="drawer-title" class="font-bold text-sm uppercase tracking-widest">Add Product</h2>
+        <h2 id="drawer-title" class="font-bold text-sm uppercase tracking-widest">Add product</h2>
         <button onclick="closeDrawer()" class="text-gray-400 hover:text-white text-xl">&times;</button>
     </div>
 
@@ -269,13 +326,14 @@
         <div>
             <label class="label">Category</label>
             <input id="f-category" list="cat-list" type="text" placeholder="e.g. vaccines"
-                class="field" required oninput="suggestNextSortOrder()">
+                class="field" required oninput="suggestNextSortOrder(); checkCategory()">
             <datalist id="cat-list"></datalist>
+            <p id="cat-warning" class="hidden text-sm font-bold text-[#B42318] mt-1"></p>
             <p id="next-sort-hint" class="text-[10px] text-gray-400 mt-1 hidden"></p>
         </div>
 
         <div>
-            <label class="label">Product Name</label>
+            <label class="label">Product name</label>
             <input id="f-name" type="text" class="field" required
                 placeholder="e.g. IVOMEC 50ml (Brazil)"
                 oninput="updateSlugPreview()">
@@ -289,25 +347,26 @@
         </div>
 
         <div>
-            <label class="label">Pack Sizes &amp; Prices</label>
+            <label class="label">Pack sizes &amp; prices</label>
             <div id="pack-sizes-list" class="space-y-2 mb-2"></div>
             <button type="button" onclick="addPackSizeRow()"
                 class="text-[10px] border border-brand-maroon/40 text-brand-maroon px-3 py-1.5 hover:bg-brand-maroon hover:text-white transition font-bold uppercase tracking-widest">
-                + Add Pack Size
+                + Add pack size
             </button>
             <p class="text-[10px] text-gray-400 mt-1">e.g. "100ml" → "Rs. 500" — leave empty if using single price below.</p>
         </div>
 
         <div>
-            <label class="label">Single Price <span class="text-gray-400 font-normal">(if no pack sizes above)</span></label>
-            <input id="f-price" type="text" class="field"
-                placeholder='e.g. "Rs. 1,500" or "Contact for Price"'>
+            <label class="label">Single price <span class="text-gray-400 font-normal">(if no pack sizes above)</span></label>
+            <input id="f-price" type="text" class="field" oninput="checkSinglePrice()"
+                placeholder='e.g. "1500" or "Contact for price"'>
+            <p id="price-hint" class="text-sm text-gray-600 mt-1"></p>
         </div>
 
         <div class="flex items-center gap-3">
-            <label class="label mb-0">In Stock</label>
+            <label class="label mb-0">In stock</label>
             <div class="ml-auto flex items-center gap-2">
-                <span id="stock-label" class="text-xs font-bold text-green-600">In Stock</span>
+                <span id="stock-label" class="text-xs font-bold text-green-600">In stock</span>
                 <button type="button" id="stock-toggle"
                     onclick="toggleStock()"
                     class="relative inline-flex h-6 w-11 items-center rounded-full bg-green-500 transition-colors focus:outline-none">
@@ -318,9 +377,9 @@
         </div>
 
         <div class="flex items-center gap-3">
-            <label class="label mb-0">Free Resource <span class="text-gray-400 font-normal">(not for sale)</span></label>
+            <label class="label mb-0">Free resource <span class="text-gray-400 font-normal">(not for sale)</span></label>
             <div class="ml-auto flex items-center gap-2">
-                <span id="resource-label" class="text-xs font-bold text-gray-400">Regular Product</span>
+                <span id="resource-label" class="text-xs font-bold text-gray-400">Regular product</span>
                 <button type="button" id="resource-toggle"
                     onclick="toggleResource()"
                     class="relative inline-flex h-6 w-11 items-center rounded-full bg-gray-300 transition-colors focus:outline-none">
@@ -329,16 +388,16 @@
             </div>
             <input type="hidden" id="f-isresource" value="false">
         </div>
-        <p id="resource-hint" class="text-[10px] text-gray-400 -mt-2 hidden">Shown in the homepage's "Free Resources &amp; Charts" section with a Download button instead of Add to Order &mdash; use this for free charts/protocols, not sellable products.</p>
+        <p id="resource-hint" class="text-[10px] text-gray-400 -mt-2 hidden">Shown in the homepage's "Free resources &amp; Charts" section with a Download button instead of Add to order &mdash; use this for free charts/protocols, not sellable products.</p>
 
         <div class="flex gap-6">
             <div>
-                <label class="label">Sort Order <span class="text-gray-400 font-normal">(within category)</span></label>
+                <label class="label">Sort order <span class="text-gray-400 font-normal">(within category)</span></label>
                 <input id="f-sort" type="number" min="0" value="0" class="field w-24">
                 <p class="text-[10px] text-gray-400 mt-1">Lower number shows first. 0 = first, 1 = second, etc.</p>
             </div>
             <div>
-                <label class="label">Min Order Qty <span class="text-gray-400 font-normal">(units)</span></label>
+                <label class="label">Minimum order qty <span class="text-gray-400 font-normal">(units)</span></label>
                 <input id="f-min-qty" type="number" min="1" value="1" class="field w-24">
                 <p class="text-[10px] text-gray-400 mt-1">Customers can't order fewer units than this.</p>
             </div>
@@ -377,7 +436,7 @@
         <button onclick="saveProduct()"
             class="flex-1 bg-brand-maroon text-white font-bold py-3 text-xs uppercase tracking-widest hover:bg-brand-gold hover:text-brand-dark transition flex items-center justify-center gap-2">
             <i id="save-spinner" class="fas fa-circle-notch spinner hidden"></i>
-            <span id="save-label">Save Product</span>
+            <span id="save-label">Save product</span>
         </button>
         <button onclick="closeDrawer()"
             class="border border-gray-200 text-gray-500 px-5 py-3 text-xs font-bold uppercase hover:bg-gray-50 transition">
@@ -389,7 +448,7 @@
 <!-- ─── DELETE CONFIRM MODAL ───────────────────────── -->
 <div id="delete-modal" class="hidden fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-4">
     <div class="bg-white max-w-sm w-full p-6 shadow-xl">
-        <h3 class="font-bold text-brand-dark mb-2">Delete Product?</h3>
+        <h3 class="font-bold text-brand-dark mb-2">Delete product?</h3>
         <p id="delete-msg" class="text-sm text-gray-500 mb-5"></p>
         <div class="flex gap-3">
             <button id="confirm-delete-btn" onclick="confirmDelete()"
@@ -408,9 +467,9 @@
 <div id="toast" class="toast hidden"></div>
 
 <style>
-    .label { display: block; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: #6b7280; margin-bottom: 4px; }
-    .field { display: block; width: 100%; border: 1px solid #e5e7eb; padding: 8px 12px; font-size: 13px; outline: none; transition: border-color 0.2s; font-family: inherit; }
-    .field:focus { border-color: #FFF200; }
+    .label { display: block; font-size: 14px; font-weight: 700; color: #131313; margin-bottom: 6px; }
+    .field { display: block; width: 100%; border: 1px solid #9CA3AF; border-radius: 6px; padding: 10px 12px; font-size: 16px; outline: none; transition: border-color 0.2s; font-family: inherit; }
+    .field:focus { border-color: #131313; box-shadow: 0 0 0 3px rgba(255,242,0,.7); }
 </style>
 
 <script>
@@ -468,7 +527,7 @@ async function doLogin() {
     } catch (err) {
         errEl.textContent = err.message;
         errEl.classList.remove('hidden');
-        btn.textContent = 'Sign In';
+        btn.textContent = 'Sign in';
         btn.disabled = false;
     }
 }
@@ -489,7 +548,7 @@ async function batchWriteSortOrders(updates) {
     await Promise.all(batches);
 }
 
-// ── Reorder Products (per category) ─────────────────────────────────
+// ── Reorder products (per category) ─────────────────────────────────
 let reorderProducts = [];
 
 function openReorder() {
@@ -557,11 +616,11 @@ async function saveReorder() {
         showToast('Error: ' + err.message, 'red');
     } finally {
         spinner.classList.add('hidden');
-        label.textContent = 'Save Order';
+        label.textContent = 'Save order';
     }
 }
 
-// ── Rename Category ──────────────────────────────────────────────────
+// ── Rename category ──────────────────────────────────────────────────
 function openRenameCategory() {
     const cats = [...new Set(allProductsCache.map(p => p.category).filter(Boolean))].sort();
     const sel = document.getElementById('rc-old-select');
@@ -641,8 +700,8 @@ async function loadProducts() {
             return cat !== 0 ? cat : (a.sortOrder || 0) - (b.sortOrder || 0);
         });
 
-        renderTable(allProductsCache);
         populateCatFilter();
+        filterTable(document.getElementById('search-input').value || '');
         document.getElementById('loading-state').classList.add('hidden');
 
         if (allProductsCache.length === 0) {
@@ -669,8 +728,8 @@ function renderTable(products) {
             ? `<img src="${p.images[0]}" class="w-12 h-12 object-cover border border-gray-100">`
             : `<div class="w-12 h-12 bg-gray-100 flex items-center justify-center text-gray-300 text-xl"><i class="fas fa-image"></i></div>`;
         const stockBadge = p.inStock !== false
-            ? `<button onclick="toggleStockRow('${p.id}',true)" class="bg-green-100 text-green-700 text-[9px] font-bold uppercase px-2 py-0.5 hover:bg-red-100 hover:text-red-600 transition cursor-pointer" title="Click to mark Out of Stock">In Stock</button>`
-            : `<button onclick="toggleStockRow('${p.id}',false)" class="bg-red-100 text-red-600 text-[9px] font-bold uppercase px-2 py-0.5 hover:bg-green-100 hover:text-green-700 transition cursor-pointer" title="Click to mark In Stock">Out of Stock</button>`;
+            ? `<button onclick="toggleStockRow('${p.id}',true)" class="bg-green-100 text-green-700 text-[9px] font-bold uppercase px-2 py-0.5 hover:bg-red-100 hover:text-red-600 transition cursor-pointer" title="Click to mark Out of stock">In stock</button>`
+            : `<button onclick="toggleStockRow('${p.id}',false)" class="bg-red-100 text-red-600 text-[9px] font-bold uppercase px-2 py-0.5 hover:bg-green-100 hover:text-green-700 transition cursor-pointer" title="Click to mark In stock">Out of stock</button>`;
         return `<tr class="border-b border-gray-50 hover:bg-gray-50 transition" data-name="${esc(p.name)}" data-cat="${esc(p.category || '')}">
             <td class="p-3">${thumb}</td>
             <td class="p-3">
@@ -686,8 +745,8 @@ function renderTable(products) {
             </td>
             <td class="p-3">${stockBadge}</td>
             <td class="p-3 text-right">
-                <button onclick="openDrawer('${p.id}')" class="text-[10px] bg-brand-maroon text-white px-3 py-1.5 hover:bg-brand-gold hover:text-brand-dark transition mr-1 font-bold uppercase">Edit</button>
-                <button onclick="askDelete('${p.id}','${esc(p.name)}')" class="text-[10px] border border-red-200 text-red-400 px-3 py-1.5 hover:bg-red-50 transition font-bold uppercase">Del</button>
+                <button onclick="openDrawer('${p.id}')" class="adm-edit bg-brand-maroon text-white px-4 py-2 hover:bg-brand-gold hover:text-brand-dark transition mr-1 font-bold"><i class="fas fa-pen mr-1"></i>Edit</button>
+                <button onclick="askDelete('${p.id}','${esc(p.name)}')" aria-label="Delete ${esc(p.name)}" title="Delete" class="adm-del border border-red-200 text-red-400 px-3 py-2 hover:bg-red-50 transition"><i class="fas fa-trash-can"></i></button>
             </td>
         </tr>`;
     }).join('');
@@ -695,22 +754,37 @@ function renderTable(products) {
     document.getElementById('product-count').textContent = `${products.length} product${products.length !== 1 ? 's' : ''}`;
 }
 
+let outOfStockOnly = false;
+function toggleStockFilter() {
+    outOfStockOnly = !outOfStockOnly;
+    filterTable(document.getElementById('search-input').value || '');
+}
 function filterTable(query) {
     const q   = query.trim().toLowerCase();
     const cat = document.getElementById('cat-filter').value.toLowerCase();
     const filtered = allProductsCache.filter(p => {
         const matchQ   = !q || p.name.toLowerCase().includes(q) || (p.category || '').toLowerCase().includes(q);
         const matchCat = !cat || (p.category || '').toLowerCase() === cat;
-        return matchQ && matchCat;
+        const matchStock = !outOfStockOnly || p.inStock === false;
+        return matchQ && matchCat && matchStock;
     });
+    const outCount = allProductsCache.filter(p => p.inStock === false && !p.isResource).length;
+    const btn = document.getElementById('stock-filter');
+    document.getElementById('stock-filter-label').textContent = `Out of stock (${outCount})`;
+    btn.setAttribute('aria-pressed', String(outOfStockOnly));
+    btn.classList.toggle('kt-on', outOfStockOnly);
     renderTable(filtered);
+    if (!filtered.length) document.getElementById('table-body').innerHTML =
+        `<tr><td colspan="6" class="p-6 text-center text-sm text-gray-600">${outOfStockOnly ? 'Nothing is out of stock' : 'No products match'}${q || cat ? ' with this search or category' : ''}.</td></tr>`;
 }
 
 function populateCatFilter() {
     const cats = [...new Set(allProductsCache.map(p => p.category || '').filter(Boolean))].sort();
     const sel  = document.getElementById('cat-filter');
+    const prev = sel.value;
     sel.innerHTML = '<option value="">All categories</option>' +
         cats.map(c => `<option value="${esc(c)}">${esc(c)}</option>`).join('');
+    sel.value = cats.includes(prev) ? prev : '';
     // also populate datalist for the form
     const dl = document.getElementById('cat-list');
     dl.innerHTML = cats.map(c => `<option value="${esc(c)}">`).join('');
@@ -725,20 +799,42 @@ function removePackSizeRow(idx) {
     currentPackSizes.splice(idx, 1);
     renderPackSizes();
 }
+// Same rule as fmtPrice() in assets/cart.js / fmt_price() in pagegen_helpers.py
+// (checked by scripts/test_js_python_parity.py), so the preview matches the site.
+function fmtPrice(str) {
+    const s = String(str == null ? '' : str).trim();
+    const group = n => String(parseInt(n.replace(/,/g, ''), 10)).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+    const whole = s.match(/^(?:Rs\.?|PKR)?\s*(\d{1,3}(?:,\d{3})+|\d+)\s*(?:\/-)?$/i);
+    if (whole) return 'Rs. ' + group(whole[1]);
+    return s.replace(/(?:Rs\.?|PKR)\s*(\d{1,3}(?:,\d{3})+|\d+)(?:\s*\/-)?/gi, (_, n) => 'Rs. ' + group(n));
+}
+function priceProblem(v) { return !/\d/.test(String(v || '')); }
+function priceHint(v) {
+    if (!String(v || '').trim()) return '';
+    return priceProblem(v)
+        ? '<span class="text-[#B42318] font-bold">No number in this price</span>'
+        : 'Shown on the website as <strong>' + esc(fmtPrice(v)) + '</strong>';
+}
+function checkSinglePrice() {
+    const el = document.getElementById('price-hint'); if (!el) return;
+    const v = document.getElementById('f-price').value;
+    el.innerHTML = (/\d/.test(v) || !v.trim()) ? priceHint(v) : 'Shown on the website as <strong>' + esc(v.trim()) + '</strong>';
+}
 function renderPackSizes() {
     const el = document.getElementById('pack-sizes-list');
     if (!el) return;
     el.innerHTML = currentPackSizes.map((ps, i) => `
-        <div class="flex gap-1.5 items-center">
+        <div class="ps-row"><div class="flex gap-1.5 items-center">
             <input type="text" value="${esc(ps.size)}" placeholder="Size (e.g. 100ml)"
                 class="field flex-1 text-xs" style="padding:6px 8px"
                 oninput="currentPackSizes[${i}].size=this.value">
-            <input type="text" value="${esc(ps.price)}" placeholder="Price (e.g. Rs. 500)"
+            <input type="text" value="${esc(ps.price)}" placeholder="Price (e.g. 500)"
                 class="field flex-1 text-xs" style="padding:6px 8px"
-                oninput="currentPackSizes[${i}].price=this.value">
-            <button type="button" onclick="removePackSizeRow(${i})"
-                class="text-red-400 hover:text-red-600 text-lg leading-none w-5 flex-shrink-0">&times;</button>
-        </div>`
+                oninput="currentPackSizes[${i}].price=this.value; this.closest('.ps-row').querySelector('.ps-hint').innerHTML=priceHint(this.value)">
+            <button type="button" onclick="removePackSizeRow(${i})" aria-label="Remove this size"
+                class="text-red-400 hover:text-red-600 text-2xl leading-none w-9 h-9 flex-shrink-0">&times;</button>
+        </div>
+        <p class="ps-hint text-sm text-gray-600 mb-1">${priceHint(ps.price)}</p></div>`
     ).join('');
 }
 
@@ -748,7 +844,7 @@ function openDrawer(productId) {
     if (productId) {
         const p = allProductsCache.find(x => x.id === productId);
         if (!p) return;
-        document.getElementById('drawer-title').textContent = 'Edit Product';
+        document.getElementById('drawer-title').textContent = 'Edit product';
         document.getElementById('f-id').value       = p.id;
         document.getElementById('f-category').value = p.category || '';
         document.getElementById('f-name').value     = p.name || '';
@@ -764,11 +860,15 @@ function openDrawer(productId) {
         renderPackSizes();
         updateSlugPreview();
     } else {
-        document.getElementById('drawer-title').textContent = 'Add Product';
+        document.getElementById('drawer-title').textContent = 'Add product';
     }
     suggestNextSortOrder();
+    checkCategory();
+    renderPackSizes();
+    checkSinglePrice();
     document.getElementById('drawer').classList.add('open');
     document.getElementById('drawer-overlay').classList.remove('hidden');
+    setTimeout(() => { drawerSnapshot = drawerState(); }, 0);
 }
 
 function suggestNextSortOrder() {
@@ -782,7 +882,18 @@ function suggestNextSortOrder() {
     if (!editingId) document.getElementById('f-sort').value = count;
 }
 
-function closeDrawer() {
+// What the edit screen looked like when it opened; closing with a different
+// state asks first, so an edit is never lost by a stray tap on × or outside.
+let drawerSnapshot = '';
+function drawerState() {
+    const vals = [...document.querySelectorAll('#drawer input, #drawer textarea, #drawer select')].map(el => el.type === 'checkbox' ? el.checked : el.value);
+    return JSON.stringify([vals, currentPackSizes, currentImages]);
+}
+function closeDrawer(force) {
+    if (force !== true && document.getElementById('drawer').classList.contains('open') && drawerSnapshot && drawerState() !== drawerSnapshot) {
+        if (!confirm('Discard your changes to this product?')) return;
+    }
+    drawerSnapshot = '';
     document.getElementById('drawer').classList.remove('open');
     document.getElementById('drawer-overlay').classList.add('hidden');
 }
@@ -810,12 +921,12 @@ function setStock(on) {
     if (on) {
         toggle.classList.replace('bg-red-400', 'bg-green-500');
         dot.classList.replace('translate-x-1', 'translate-x-6');
-        label.textContent = 'In Stock';
+        label.textContent = 'In stock';
         label.className = 'text-xs font-bold text-green-600';
     } else {
         toggle.classList.replace('bg-green-500', 'bg-red-400');
         dot.classList.replace('translate-x-6', 'translate-x-1');
-        label.textContent = 'Out of Stock';
+        label.textContent = 'Out of stock';
         label.className = 'text-xs font-bold text-red-500';
     }
 }
@@ -824,7 +935,7 @@ function toggleStock() {
     setStock(!isStockOn);
 }
 
-// ── Free Resource Toggle ─────────────────────────────────────────
+// ── Free resource Toggle ─────────────────────────────────────────
 function setResource(on) {
     isResourceOn = on;
     document.getElementById('f-isresource').value = String(on);
@@ -835,13 +946,13 @@ function setResource(on) {
     if (on) {
         toggle.classList.replace('bg-gray-300', 'bg-brand-maroon');
         dot.classList.replace('translate-x-1', 'translate-x-6');
-        label.textContent = 'Free Resource';
+        label.textContent = 'Free resource';
         label.className = 'text-xs font-bold text-brand-maroon';
         hint.classList.remove('hidden');
     } else {
         toggle.classList.replace('bg-brand-maroon', 'bg-gray-300');
         dot.classList.replace('translate-x-6', 'translate-x-1');
-        label.textContent = 'Regular Product';
+        label.textContent = 'Regular product';
         label.className = 'text-xs font-bold text-gray-400';
         hint.classList.add('hidden');
     }
@@ -1038,16 +1149,44 @@ async function saveSettings() {
         showToast('Error: ' + err.message, 'red');
     } finally {
         spinner.classList.add('hidden');
-        label.textContent = 'Save Settings';
+        label.textContent = 'Save settings';
     }
 }
 
-// ── Save Product ──────────────────────────────────────────────────
+// ── Save product ──────────────────────────────────────────────────
+function existingCategories() {
+    return [...new Set(allProductsCache.map(p => (p.category || '').trim().toLowerCase()).filter(Boolean))];
+}
+// Edit distance, for "did you mean" on a mistyped category.
+function editDistance(a, b) {
+    const d = Array.from({ length: a.length + 1 }, (_, i) => [i, ...Array(b.length).fill(0)]);
+    for (let j = 1; j <= b.length; j++) d[0][j] = j;
+    for (let i = 1; i <= a.length; i++) for (let j = 1; j <= b.length; j++)
+        d[i][j] = Math.min(d[i-1][j] + 1, d[i][j-1] + 1, d[i-1][j-1] + (a[i-1] === b[j-1] ? 0 : 1));
+    return d[a.length][b.length];
+}
+function checkCategory() {
+    const el = document.getElementById('cat-warning');
+    const v = document.getElementById('f-category').value.trim().toLowerCase();
+    const cats = existingCategories();
+    if (!v || cats.includes(v)) { el.classList.add('hidden'); return true; }
+    const best = cats.map(c => [c, editDistance(v, c)]).sort((a, b) => a[1] - b[1])[0];
+    el.innerHTML = 'New category: this creates a new section on the website.' +
+        (best && best[1] <= Math.max(3, Math.round(v.length / 4))
+            ? ` Did you mean <button type="button" class="underline underline-offset-2" onclick="useCategory(this.dataset.cat)" data-cat="${esc(best[0])}">${esc(best[0])}</button>?` : '');
+    el.classList.remove('hidden');
+    return false;
+}
+function useCategory(c) { document.getElementById('f-category').value = c; suggestNextSortOrder(); checkCategory(); }
+
 async function saveProduct() {
     const name     = document.getElementById('f-name').value.trim();
     const category = document.getElementById('f-category').value.trim().toLowerCase();
     if (!name)     { showToast('Product name is required', 'red'); return; }
     if (!category) { showToast('Category is required', 'red'); return; }
+    if (!checkCategory() && !confirm(`"${category}" is a new category and will appear as a new section on the website. Create it?`)) return;
+    const badPrice = currentPackSizes.find(ps => ps.size && ps.size.trim() && priceProblem(ps.price));
+    if (badPrice && !confirm(`The price for "${badPrice.size}" has no number ("${badPrice.price || 'empty'}"). Save anyway?`)) return;
 
     const spinner = document.getElementById('save-spinner');
     const label   = document.getElementById('save-label');
@@ -1078,13 +1217,13 @@ async function saveProduct() {
             await db.collection('products').add(data);
             showToast('Product added ✓', 'green');
         }
-        closeDrawer();
+        closeDrawer(true);
         await loadProducts();
     } catch (err) {
         showToast('Error: ' + err.message, 'red');
     } finally {
         spinner.classList.add('hidden');
-        label.textContent = 'Save Product';
+        label.textContent = 'Save product';
     }
 }
 
@@ -1169,7 +1308,7 @@ async function toggleStockRow(productId, currentStock) {
         const p = allProductsCache.find(x => x.id === productId);
         if (p) p.inStock = newStock;
         await loadProducts();
-        showToast(newStock ? 'Marked In Stock ✓' : 'Marked Out of Stock ✓', 'green');
+        showToast(newStock ? 'Marked In stock ✓' : 'Marked Out of stock ✓', 'green');
     } catch (err) {
         showToast('Error: ' + err.message, 'red');
     }

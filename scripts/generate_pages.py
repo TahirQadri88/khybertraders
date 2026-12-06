@@ -75,55 +75,55 @@ except Exception as e:
 # index.html's tailwind.config fontFamily.
 PAGE_CSS = """
 * { box-sizing: border-box; margin: 0; padding: 0; }
-body { font-family: 'Manrope', sans-serif; color: #1a1a1a; background: #F6F3EA; line-height: 1.6; }
+body { font-family: 'Manrope', sans-serif; color: #131313; background: #F6F3EA; line-height: 1.6; }
 a { color: inherit; text-decoration: none; }
 .header { background: #000000; padding: 18px 20px; display: flex; align-items: center; gap: 12px; }
 .header img { width: 36px; height: 36px; object-fit: contain; }
 .header .brand { font-family: 'Archivo', sans-serif; font-weight: 700; color: #fff; font-size: 18px; }
 .header .tag { color: #FFF200; font-size: 12px; text-transform: uppercase; letter-spacing: 1px; display: block; }
 .wrap { max-width: 760px; margin: 0 auto; padding: 24px 20px 60px; }
-.crumb { font-size: 12px; color: #6b7280; margin-bottom: 18px; }
+.crumb { font-size: 14px; color: #4B5563; margin-bottom: 18px; }
 .crumb a:hover { color: #131313; text-decoration: underline; }
-h1 { font-family: 'Archivo', sans-serif; font-stretch: 78%; text-wrap: balance; font-size: 28px; color: #131313; margin-bottom: 10px; line-height: 1.25; }
+.wrap h1 { font-family: 'Archivo', sans-serif; font-weight: 800; font-stretch: 78%; text-wrap: balance; font-size: 32px; color: #131313; margin-bottom: 10px; line-height: 1.25; }
 .price { font-family: 'Archivo', sans-serif; font-stretch: 78%; font-size: 26px; font-weight: 800; color: #131313; margin-bottom: 14px; }
-.stock-in { display: inline-block; background: #dcfce7; color: #166534; font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; padding: 4px 10px; margin-bottom: 16px; }
-.stock-out { display: inline-block; background: #fee2e2; color: #991b1b; font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; padding: 4px 10px; margin-bottom: 16px; }
-.product-img { width: 100%; max-width: 380px; display: block; background: #fff; border: 1px solid #e5e7eb; margin-bottom: 10px; }
+.stock-in { display: inline-block; background: #fff; color: #131313; border: 1px solid #E7E3D8; border-radius: 999px; font-size: 14px; font-weight: 700; padding: 4px 12px; margin-bottom: 16px; }
+.stock-out { display: inline-block; background: #fff; color: #B42318; border: 1px solid #B42318; border-radius: 999px; font-size: 14px; font-weight: 700; padding: 4px 12px; margin-bottom: 16px; }
+.product-img { width: 100%; max-width: 380px; display: block; background: #fff; border: 1px solid #E7E3D8; border-radius: 8px; margin-bottom: 10px; }
 #share-canvas { display: none; }
 .charts { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; margin-bottom: 24px; }
 .chart figcaption { font-family: 'Archivo', sans-serif; font-weight: 700; font-size: 15px; margin-bottom: 8px; }
-.chart img { width: 100%; height: auto; display: block; border: 1px solid #e5e7eb; margin-bottom: 10px; }
+.chart img { width: 100%; height: auto; display: block; border: 1px solid #E7E3D8; border-radius: 8px; margin-bottom: 10px; }
 .chart .btn { width: 100%; justify-content: center; }
 .thumbs { display: flex; gap: 8px; margin-bottom: 20px; flex-wrap: wrap; }
-.thumbs img { width: 64px; height: 64px; object-fit: cover; background: #fff; border: 2px solid #e5e7eb; cursor: pointer; transition: border-color 0.15s; }
+.thumbs img { width: 64px; height: 64px; object-fit: cover; background: #fff; border: 2px solid #E7E3D8; border-radius: 6px; cursor: pointer; transition: border-color 0.15s; }
 .thumbs img:hover { border-color: #FFF200; }
 .packs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
-.packs span { background: #131313; color: #fff; font-size: 12px; font-weight: 700; padding: 6px 14px; }
+.packs span { background: #131313; color: #fff; font-size: 14px; font-weight: 700; padding: 8px 14px; border-radius: 6px; }
 .desc { color: #374151; font-size: 15px; margin-bottom: 26px; white-space: pre-line; font-family: 'Manrope', sans-serif; }
 .cta { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 40px; }
-.btn { display: inline-flex; align-items: center; gap: 8px; padding: 13px 22px; font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 0 20px; font-size: 16px; font-weight: 700; border-radius: 6px; border: 1px solid transparent; }
 .btn-primary { background: #131313; color: #fff; }
 .btn-primary:hover { background: #000000; }
 .btn-wa { background: #15803D; color: #fff; }
 .btn-wa:hover { background: #166534; }
-.btn-outline { background: #fff; color: #131313; border: 1px solid #e5e7eb; }
-.btn-outline:hover { border-color: #131313; }
+.btn-outline { background: #fff; color: #131313; border: 1px solid #131313; }
+.btn-outline:hover { background: #F6F3EA; }
 .btn-loading { opacity: 0.6; pointer-events: none; }
 .pagenav { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
-.pagenav .btn { padding: 8px 14px; font-size: 12px; letter-spacing: 0.5px; }
+.pagenav .btn { min-height: 40px; padding: 0 14px; font-size: 14px; }
 .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 16px; margin: 24px 0 32px; }
-.card { background: #fff; border: 1px solid #e5e7eb; padding: 14px; display: block; }
+.card { background: #fff; border: 1px solid #E7E3D8; border-radius: 8px; padding: 14px; display: block; }
 .card:hover { border-color: #FFF200; }
 .card img { width: 100%; aspect-ratio: 1; object-fit: cover; margin-bottom: 10px; background: #F6F3EA; }
 .card h3 { font-family: 'Archivo', sans-serif; font-stretch: 78%; font-weight: 800; font-size: 17px; color: #131313; margin-bottom: 4px; line-height: 1.2; }
 .card .cprice { font-family: 'Archivo', sans-serif; font-stretch: 78%; font-size: 16px; font-weight: 800; color: #131313; }
-.footer { text-align: center; padding: 30px 20px 96px; color: #9ca3af; font-size: 12px; }
+.footer { text-align: center; padding: 30px 20px 96px; color: #4B5563; font-size: 14px; }
 .footer a { color: #131313; }
 ul.smlist { list-style: none; margin: 8px 0 26px; }
-ul.smlist li { padding: 6px 0; border-bottom: 1px solid #e5e7eb; font-size: 14px; }
+ul.smlist li { padding: 8px 0; border-bottom: 1px solid #E7E3D8; font-size: 15px; }
 ul.smlist li a:hover { color: #131313; }
 h2.smcat a { font-family:'Archivo',sans-serif; font-size: 20px; color: #131313; }
-.related { border-top: 1px solid #e5e7eb; padding-top: 22px; margin-bottom: 30px; }
+.related { border-top: 1px solid #E7E3D8; padding-top: 22px; margin-bottom: 30px; }
 .related h2 { font-family: 'Archivo', sans-serif; font-stretch: 78%; font-weight: 800; font-size: 24px; color: #131313; margin-bottom: 12px; }
 .rel-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
 @media (min-width: 640px) { .rel-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
@@ -176,8 +176,8 @@ def product_page_extra_head():
 #cart-items-list::-webkit-scrollbar-track { background: #F6F3EA; border-radius: 3px; }
 #cart-items-list::-webkit-scrollbar-thumb { background: #131313; border-radius: 3px; }
 .line-clamp-2 { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; white-space: normal; }
-.pack-btn { background: #fff; border: 2px solid #e5e7eb; color: #131313; font-size: 12px; font-weight: 700; padding: 8px 16px; cursor: pointer; font-family: 'Manrope', sans-serif; }
-.pack-btn.active { border-color: #131313; background: #131313; color: #fff; }
+.pack-btn { background: #fff; border: 1px solid #9CA3AF; border-radius: 6px; color: #131313; font-size: 15px; font-weight: 700; padding: 10px 14px; cursor: pointer; font-family: 'Manrope', sans-serif; }
+.pack-btn.active { border: 2px solid #131313; background: #F6F3EA; color: #131313; padding: 9px 13px; }
 </style>'''
 
 def header_html_with_cart():
@@ -188,92 +188,16 @@ def header_html_with_cart():
 </a>
 <button id="cart-btn" onclick="openCart()" aria-label="View order list" style="position:relative;background:none;border:none;color:#FFF200;font-size:20px;cursor:pointer;padding:6px">
 <i class="fas fa-shopping-cart"></i>
-<span id="cart-badge" class="hidden" style="position:absolute;top:-2px;right:-2px;background:#FFF200;color:#131313;font-size:10px;font-weight:700;border-radius:9999px;width:16px;height:16px;display:flex;align-items:center;justify-content:center;line-height:1"></span>
+<span id="cart-badge" class="hidden" style="position:absolute;top:-2px;right:-2px;background:#FFF200;color:#131313;font-size:12px;font-weight:700;border-radius:9999px;min-width:18px;height:18px;padding:0 3px;display:flex;align-items:center;justify-content:center;line-height:1"></span>
 </button>
 </div>'''
 
 def cart_widget_html():
-    return '''<div id="cart-toast" class="hidden fixed bottom-28 left-1/2 -translate-x-1/2 z-[300] bg-brand-dark text-white text-xs font-bold px-4 py-2.5 shadow-xl pointer-events-none max-w-xs text-center"></div>
+    return '''<div id="cart-toast" class="hidden fixed bottom-28 left-1/2 -translate-x-1/2 z-[300] bg-brand-dark text-white text-sm font-bold px-4 py-3 rounded-md shadow-xl pointer-events-none max-w-xs text-center"></div>
 <div id="cart-overlay" class="hidden fixed inset-0 bg-black/60 z-[250]" onclick="closeCart()"></div>
-<div id="cart-drawer" class="fixed top-0 right-0 h-full w-full max-w-sm bg-white z-[260] shadow-2xl flex flex-col">
-    <div class="flex items-center justify-between px-5 py-4 bg-brand-dark text-white flex-shrink-0">
-        <div class="flex items-center gap-2">
-            <i class="fas fa-shopping-cart text-brand-gold"></i>
-            <span class="font-bold text-sm uppercase tracking-widest">Your Order List</span>
-        </div>
-        <button onclick="closeCart()" class="text-gray-400 hover:text-white text-2xl leading-none">&times;</button>
-    </div>
-    <div id="cart-empty-state" class="flex-1 flex flex-col items-center justify-center text-gray-400 p-8">
-        <i class="fas fa-shopping-cart text-5xl mb-4 text-gray-200"></i>
-        <p class="font-bold text-gray-700 mb-1">Your order list is empty</p>
-        <p class="text-xs text-center">Browse products and tap <strong>Add to Order</strong> to build your order</p>
-    </div>
-    <div id="cart-filled" class="hidden flex-1 flex flex-col overflow-hidden">
-        <div class="relative flex-1 overflow-hidden">
-            <div id="cart-items-list" class="h-full overflow-y-scroll px-4 py-3 space-y-2"></div>
-            <div id="cart-scroll-fade" class="pointer-events-none absolute bottom-0 left-0 right-0 h-10 transition-opacity duration-200" style="background:linear-gradient(to top,#fff 20%,transparent)"></div>
-        </div>
-        <div class="px-4 pb-5 pt-3 flex-shrink-0 bg-white border-t space-y-2">
-            <button onclick="openCheckout()"
-                class="w-full bg-brand-maroon hover:bg-brand-dark text-white font-bold py-3.5 text-sm uppercase tracking-widest flex items-center justify-center gap-2 transition shadow-md">
-                Review Order &amp; Checkout <i class="fas fa-arrow-right text-xs"></i>
-            </button>
-            <button onclick="clearCart()"
-                class="w-full text-[10px] text-gray-500 hover:text-red-500 transition py-1 uppercase tracking-widest">
-                Clear all items
-            </button>
-        </div>
-    </div>
-</div>
-<div id="checkout-screen" class="hidden fixed inset-0 bg-gray-100 z-[280] flex flex-col">
-    <div class="flex items-center gap-3 px-5 py-4 bg-brand-dark text-white flex-shrink-0">
-        <button onclick="closeCheckout()" class="text-gray-300 hover:text-white p-1" aria-label="Back to order list">
-            <i class="fas fa-arrow-left"></i>
-        </button>
-        <span class="font-bold text-sm uppercase tracking-widest">Checkout</span>
-        <button onclick="closeCheckout(); closeCart();" class="ml-auto text-gray-400 hover:text-white text-2xl leading-none" aria-label="Close checkout">&times;</button>
-    </div>
-    <div class="flex-1 overflow-y-auto">
-        <div class="max-w-lg mx-auto px-4 py-5 space-y-4">
-            <div class="bg-white border border-gray-200 shadow-sm">
-                <p class="px-4 pt-3 pb-2 text-[10px] font-bold uppercase tracking-widest text-gray-700 border-b border-gray-100"><i class="fas fa-receipt mr-1 text-brand-maroon"></i> Order Preview</p>
-                <div id="checkout-items"></div>
-            </div>
-            <div class="border-l-4 border-brand-maroon bg-white px-4 py-3 shadow-sm">
-                <p class="font-bold text-brand-dark text-[11px] uppercase tracking-widest mb-2">Order &amp; Delivery Terms</p>
-                <ul class="text-xs text-gray-600 space-y-1 leading-relaxed">
-                    <li id="checkout-min-order-line" class="hidden">• Minimum order value for delivery: <strong class="text-brand-maroon" id="checkout-min-order"></strong></li>
-                    <li>• Delivery charges depend on your area and vehicle — confirmed at time of order</li>
-                    <li>• Orders are dispatched after payment confirmation</li>
-                    <li>• Delivery time will be confirmed by our WhatsApp representative</li>
-                </ul>
-            </div>
-            <div class="bg-white border border-gray-200 shadow-sm px-4 py-4">
-                <p class="text-[10px] text-gray-700 uppercase tracking-widest mb-3 font-bold">Delivery Details <span class="font-normal normal-case text-brand-maroon">(required)</span></p>
-                <input id="cart-customer-name" type="text" placeholder="Your name *" required
-                    class="w-full border border-gray-200 px-3 py-2.5 text-sm mb-2 focus:outline-none focus:border-brand-maroon transition bg-white">
-                <input id="cart-customer-phone" type="tel" placeholder="Contact number *" required
-                    class="w-full border border-gray-200 px-3 py-2.5 text-sm mb-2 focus:outline-none focus:border-brand-maroon transition bg-white">
-                <input id="cart-customer-city" type="text" placeholder="City / Area *" required
-                    class="w-full border border-gray-200 px-3 py-2.5 text-sm mb-2 focus:outline-none focus:border-brand-maroon transition bg-white">
-                <input id="cart-customer-address" type="text" placeholder="Delivery address *" required
-                    class="w-full border border-gray-200 px-3 py-2.5 text-sm focus:outline-none focus:border-brand-maroon transition bg-white">
-            </div>
-        </div>
-    </div>
-    <div class="flex-shrink-0 bg-white border-t px-4 py-4 shadow-[0_-4px_12px_rgba(0,0,0,0.06)]">
-        <div class="max-w-lg mx-auto space-y-2">
-            <div id="cart-min-order-note" class="hidden text-[10px] text-amber-800 bg-amber-50 border border-amber-200 px-3 py-2 text-center leading-relaxed"></div>
-            <button onclick="checkoutViaWhatsApp()"
-                class="w-full bg-green-500 hover:bg-green-600 text-white font-bold py-3.5 text-sm uppercase tracking-widest flex items-center justify-center gap-2 transition shadow-md">
-                <i class="fab fa-whatsapp text-lg"></i> Send Order on WhatsApp
-            </button>
-            <p class="text-[10px] text-gray-600 text-center leading-relaxed">
-                <i class="fas fa-truck mr-1"></i>Delivery time depends on your area and will be confirmed by our representative on WhatsApp.
-            </p>
-        </div>
-    </div>
-</div>'''
+<div id="cart-drawer" class="fixed top-0 right-0 h-full w-full max-w-sm bg-white z-[260] shadow-2xl flex flex-col"></div><!-- built by ensureCartShell() in assets/cart.js -->
+<!-- Checkout screen: built by openCheckout() in assets/cart.js (shared with the homepage). -->
+<div id="checkout-screen" class="hidden fixed inset-0 bg-[#F6F3EA] z-[280] flex flex-col" role="dialog" aria-modal="true" aria-label="Checkout"></div>'''
 
 # ── Generate /s/ product pages and products.json ──
 if not os.path.exists('s'):
@@ -423,7 +347,7 @@ for p in rows:
 
     if len(pack_sizes) > 1:
         price_html = '<div class="packs" id="pack-selector">' + ''.join(
-            f'<button type="button" class="pack-btn{" active" if i == 0 else ""}" data-idx="{i}" onclick="selectOrderPack({i})">{H.escape(ps.get("size",""))} — {H.escape(ps.get("price",""))}</button>'
+            f'<button type="button" class="pack-btn" data-idx="{i}" onclick="selectOrderPack({i})">{H.escape(ps.get("size",""))} — {H.escape(ps.get("price",""))}</button>'
             for i, ps in enumerate(pack_sizes)
         ) + '</div>'
     elif pack_sizes:
@@ -434,7 +358,7 @@ for p in rows:
         price_html = f'<div class="price">{H.escape(p["priceDisplay"])}</div>'
     else:
         price_html = ''
-    stock_html = '' if is_resource else ('<span class="stock-in">In Stock</span>' if p['inStock'] else '<span class="stock-out">Out of Stock</span>')
+    stock_html = '' if is_resource else ('<span class="stock-in">In stock</span>' if p['inStock'] else '<span class="stock-out">Out of stock</span>')
     desc_html = wa_desc_html(desc) if desc else 'Contact us on WhatsApp for full product details.'
     alt_e = f"{name_e} — {cat_e} | Khyber Traders"
     thumbs_html = ''
@@ -452,10 +376,10 @@ for p in rows:
     page_url_js_attr = H.escape(json.dumps(page_url))
 
     if is_resource:
-        download_btn = '' if slug in CHARTS else f'<a class="btn btn-primary" href="{img}" download target="_blank"><i class="fas fa-download"></i> Download Chart</a>'
+        download_btn = '' if slug in CHARTS else f'<a class="btn btn-primary" href="{img}" download target="_blank"><i class="fas fa-download"></i> Download chart</a>'
         cta_html = (
             download_btn +
-            f'<button type="button" class="btn btn-outline" onclick="shareProductNative(event,{name_js_attr})"><i class="fas fa-share-alt"></i> Share</button>'
+            f'<button type="button" class="btn btn-outline" onclick="shareProductNative(event,{name_js_attr})"><i class="fas fa-share-nodes"></i> Share</button>'
         )
     elif p['inStock']:
         # "Order via WhatsApp" used to bypass the cart/checkout flow
@@ -465,16 +389,16 @@ for p in rows:
         # multiple items does. Ask a Question stays a separate, instant,
         # no-form shortcut for a pre-order question.
         cta_html = (
-            f'<button type="button" class="btn btn-primary" onclick="window.addToCart({name_js_attr}, window.__SELECTED_PACK__)"><i class="fas fa-plus"></i> Add to Order</button>'
-            f'<button type="button" class="btn btn-wa" onclick="window.checkoutProduct({name_js_attr}, window.__SELECTED_PACK__)"><i class="fab fa-whatsapp"></i> Checkout Now</button>'
-            f'<button type="button" class="btn btn-outline" onclick="window.inquireProduct({name_js_attr},{category_js_attr},{page_url_js_attr})"><i class="fas fa-circle-question"></i> Ask a Question</button>'
-            f'<button type="button" class="btn btn-outline" onclick="shareProductNative(event,{name_js_attr})"><i class="fas fa-share-alt"></i> Share</button>'
+            f'<button type="button" class="btn btn-primary" onclick="window.addToCart({name_js_attr}, window.__SELECTED_PACK__)"><i class="fas fa-plus"></i> Add to order</button>'
+            f'<button type="button" class="btn btn-wa" onclick="window.checkoutProduct({name_js_attr}, window.__SELECTED_PACK__)"><i class="fab fa-whatsapp"></i> Order now on WhatsApp</button>'
+            f'<button type="button" class="btn btn-outline" onclick="window.inquireProduct({name_js_attr},{category_js_attr},{page_url_js_attr})"><i class="fas fa-circle-question"></i> Ask a question</button>'
+            f'<button type="button" class="btn btn-outline" onclick="shareProductNative(event,{name_js_attr})"><i class="fas fa-share-nodes"></i> Share</button>'
         )
     else:
         cta_html = (
-            '<button type="button" class="btn" style="background:#e5e7eb;color:#9ca3af;cursor:not-allowed" disabled>Out of Stock</button>'
-            f'<button type="button" class="btn btn-outline" onclick="window.inquireProduct({name_js_attr},{category_js_attr},{page_url_js_attr})"><i class="fas fa-circle-question"></i> Ask a Question</button>'
-            f'<button type="button" class="btn btn-outline" onclick="shareProductNative(event,{name_js_attr})"><i class="fas fa-share-alt"></i> Share</button>'
+            '<button type="button" class="btn btn-outline" style="opacity:.5;cursor:not-allowed" disabled>Out of stock</button>'
+            f'<button type="button" class="btn btn-outline" onclick="window.inquireProduct({name_js_attr},{category_js_attr},{page_url_js_attr})"><i class="fas fa-circle-question"></i> Ask a question</button>'
+            f'<button type="button" class="btn btn-outline" onclick="shareProductNative(event,{name_js_attr})"><i class="fas fa-share-nodes"></i> Share</button>'
         )
 
     # window.__PRODUCT__ lets the shared cart.js (also used by index.html)
@@ -496,7 +420,7 @@ for p in rows:
     # by the time this script calls it.
     page_script = f"""<script>
     window.__PRODUCT__ = {product_json};
-    window.__SELECTED_PACK__ = (window.__PRODUCT__.packSizes && window.__PRODUCT__.packSizes.length) ? window.__PRODUCT__.packSizes[0] : null;
+    window.__SELECTED_PACK__ = (window.__PRODUCT__.packSizes && window.__PRODUCT__.packSizes.length === 1) ? window.__PRODUCT__.packSizes[0] : null;  // several sizes: the customer picks one
     function selectOrderPack(idx) {{
         window.__SELECTED_PACK__ = window.__PRODUCT__.packSizes[idx];
         document.querySelectorAll('.pack-btn').forEach(function(btn, i) {{
@@ -636,8 +560,10 @@ def make_category_og_image(cat, slug):
     # Pick the biggest heading size (of a few steps) that still wraps to at
     # most 2 lines, so short names get to use the extra space instead of
     # leaving it empty, and long names scale down instead of overflowing.
-    for size in (76, 68, 60, 52):
-        tf = load_font("PlayfairDisplay.ttf", size, 700)
+    # Brand display face: Archivo ExtraBold narrowed to 78% (as on the site).
+    for size in (96, 86, 76, 66):
+        tf = ImageFont.truetype(f"{FONT_DIR}/Archivo-Variable.ttf", size)
+        tf.set_variation_by_axes([800, 78])
         lines = wrap_text(dr, name, tf, 1040)
         if len(lines) <= 2:
             break
@@ -804,7 +730,7 @@ def make_category_page(cat, slug, products):
     <h1>{cat_e}</h1>
     {f'<p class="desc">{H.escape(CATEGORY_INTROS[cat.strip().lower()])}</p>' if cat.strip().lower() in CATEGORY_INTROS else ''}
     <p class="desc" style="margin-bottom:6px">{len(products)} product{'s' if len(products) != 1 else ''} available for wholesale order.</p>
-    <div class="cta"><a class="btn btn-primary" href="{interactive_link}">View Interactive Catalog</a></div>
+    <div class="cta"><a class="btn btn-primary" href="{interactive_link}">Open in the catalogue <i class="fas fa-arrow-right"></i></a></div>
     <div class="grid">
     {''.join(cards)}
     </div>
