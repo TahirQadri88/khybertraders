@@ -279,81 +279,215 @@ function clearCart() {
     updateCartBadge();
     renderCart();
 }
-function openCheckout() {
-    if (!cart.length) return;
-    let totalAmt = 0, allPriced = true;
-    const rows = cart.map(item => {
+// ── Checkout ─────────────────────────────────────────────────────────
+// One screen for the homepage and every product page: built here, so the
+// two never drift. Order first, then delivery details (labelled, 16px so
+// phones don't zoom, phone checked, optional map location, remembered on
+// this phone), terms folded away. Sending opens WhatsApp with the order and
+// shows a confirmation with "Open WhatsApp again", so a blocked pop-up never
+// loses the order.
+const KT_DETAILS_KEY = 'kt_customer_details_v1';
+// The Urdu face (Mehr Nastaliq, ~43 KB, assets/fonts/README.md), declared only
+// when an Urdu line is about to show (video section, checkout), so it never
+// competes with the first screen. Shared by the homepage and product pages.
+window.ktLoadUrduFont = function () {
+    if (document.getElementById('nastaliq-font')) return;
+    const style = document.createElement('style');
+    style.id = 'nastaliq-font';
+    style.textContent = "@font-face{font-family:'KT Nastaliq';src:url('/assets/fonts/mehr-nastaliq-web-urdu.woff2') format('woff2');font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+FB50-FDFF,U+FE70-FEFF,U+200C-200F,U+2026;}";
+    document.head.appendChild(style);
+};
+let _ktLocation = null; // { lat, lng, acc }
+const ktEsc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+function ktLoadDetails() { try { return JSON.parse(localStorage.getItem(KT_DETAILS_KEY) || 'null') || {}; } catch (e) { return {}; } }
+function ktSaveDetails(d) { try { if (d) localStorage.setItem(KT_DETAILS_KEY, JSON.stringify(d)); else localStorage.removeItem(KT_DETAILS_KEY); } catch (e) {} }
+// Pakistani numbers as people type them: 0300 1234567, 0300-1234567,
+// +92 300 1234567, 923001234567, or a landline with its area code.
+function ktPhoneOk(v) { const d = String(v || '').replace(/[^\d]/g, ''); return /^(0\d{9,10}|92\d{9,10})$/.test(d); }
+function ktTotals() {
+    let total = 0, allPriced = true, units = 0;
+    cart.forEach(x => { const up = parsePrice(x.priceDisplay); units += x.qty; if (up !== null) total += up * x.qty; else allPriced = false; });
+    return { total, allPriced, units };
+}
+function ktField(id, label, input, hint) {
+    return `<div class="kt-co-field" data-for="${id}">
+        <label for="${id}" class="block text-sm font-bold text-brand-dark mb-1">${label}</label>
+        ${input}
+        ${hint ? `<p class="text-xs text-gray-600 mt-1">${hint}</p>` : ''}
+        <p class="kt-co-err hidden text-sm text-[#B42318] mt-1" role="alert"></p>
+    </div>`;
+}
+function ktCheckoutStyles() {
+    if (document.getElementById('kt-co-style')) return;
+    const st = document.createElement('style'); st.id = 'kt-co-style';
+    st.textContent = `.kt-co-input{display:block;width:100%;border:1px solid #9ca3af;border-radius:6px;background:#fff;padding:12px;font:400 16px/1.35 Manrope,sans-serif;color:#131313}
+.kt-co-input:focus{outline:none;border-color:#131313;box-shadow:0 0 0 3px rgba(255,242,0,.7)}
+.kt-co-field.has-error .kt-co-input{border-color:#B42318;border-width:2px}
+.kt-co-card{background:#fff;border:1px solid #E7E3D8;border-radius:10px}
+.kt-co-h{font-family:Archivo,sans-serif;font-stretch:78%;font-weight:800;font-size:22px;line-height:1.1;color:#131313}
+.kt-co-terms summary{cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:14px 16px;font:700 14px Manrope,sans-serif;color:#131313}
+.kt-co-terms summary::-webkit-details-marker{display:none}
+.kt-co-terms summary::after{content:'+';font-size:20px;line-height:1}
+.kt-co-terms[open] summary::after{content:'\\2212'}
+.kt-co-loc{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:48px;border:1px dashed #131313;border-radius:6px;background:#fff;font:700 15px Manrope,sans-serif;color:#131313;cursor:pointer}
+.kt-co-loc.done{border-style:solid;background:#F6F3EA}
+.kt-ur{font-family:'KT Nastaliq','Noto Nastaliq Urdu',serif;font-weight:400}`;
+    document.head.appendChild(st);
+}
+function ktOrderRows() {
+    return cart.map(item => {
         const up = parsePrice(item.priceDisplay);
-        if (up !== null) totalAmt += up * item.qty; else allPriced = false;
-        return `<div class="flex justify-between items-start gap-3 px-4 py-2.5 border-b border-gray-50">
+        return `<div class="flex justify-between items-start gap-3 px-4 py-3 border-b border-[#E7E3D8]">
             <div class="min-w-0">
-                <div class="text-xs font-bold text-brand-dark leading-snug">${item.name}${item.packSize ? ' <span class="text-gray-500 font-normal">(' + item.packSize.size + ')</span>' : ''}</div>
-                <div class="text-xs text-gray-600 mt-0.5">${item.qty} × ${item.priceDisplay || 'price on confirmation'}</div>
+                <div class="text-sm font-bold text-brand-dark leading-snug">${ktEsc(stripEmoji(item.name))}${item.packSize ? ' <span class="text-gray-600 font-normal">(' + ktEsc(item.packSize.size) + ')</span>' : ''}</div>
+                <div class="text-sm text-gray-600 mt-0.5">${item.qty} × ${ktEsc(item.priceDisplay || 'price on confirmation')}</div>
             </div>
-            <div class="text-xs font-bold text-brand-maroon whitespace-nowrap pt-0.5">${up !== null ? formatPKR(up * item.qty) : '—'}</div>
+            <div class="text-sm font-bold text-brand-dark whitespace-nowrap">${up !== null ? formatPKR(up * item.qty) : '—'}</div>
         </div>`;
     }).join('');
-    document.getElementById('checkout-items').innerHTML = rows +
-        `<div class="flex justify-between items-center px-4 py-3 bg-gray-50">
-            <span class="text-xs font-bold uppercase tracking-widest text-gray-700">${allPriced ? 'Total' : 'Approx. Total'}</span>
-            <span class="text-brand-maroon" style="font-family:Archivo,sans-serif;font-stretch:78%;font-weight:800;font-size:18px;line-height:1;font-size:22px">${totalAmt > 0 ? formatPKR(totalAmt) + (allPriced ? '' : '+') : '—'}</span>
-        </div>`;
-    document.getElementById('checkout-screen').classList.remove('hidden');
-    if (typeof gtag !== 'undefined') gtag('event', 'begin_checkout', { value: totalAmt, currency: 'PKR' });
-    if (typeof trapFocus === 'function') trapFocus(document.getElementById('checkout-screen'));
+}
+function openCheckout() {
+    if (!cart.length) return;
+    ktCheckoutStyles();
+    if (typeof window.ktLoadUrduFont === 'function') window.ktLoadUrduFont();
+    const screen = document.getElementById('checkout-screen');
+    const d = ktLoadDetails();
+    const { total, allPriced, units } = ktTotals();
+    const minVal = (typeof shopSettings !== 'undefined' && shopSettings.minOrderValue) || 0;
+    const totalTxt = total > 0 ? formatPKR(total) + (allPriced ? '' : '+') : '—';
+    const belowMin = minVal > 0 && total > 0 && total < minVal;
+    _ktLocation = d.location || null;
+    const cities = ['Karachi','Hyderabad','Lahore','Islamabad','Rawalpindi','Faisalabad','Multan','Peshawar','Quetta','Sukkur','Larkana','Nawabshah','Mirpur Khas','Thatta','Badin','Sanghar','Tando Adam','Gujranwala','Sialkot','Bahawalpur'];
+    screen.innerHTML = `
+    <div class="flex items-center gap-3 px-4 py-3 bg-brand-dark text-white flex-shrink-0">
+        <button type="button" onclick="closeCheckout()" class="w-10 h-10 flex items-center justify-center text-white" aria-label="Back to order list"><i class="fas fa-arrow-left"></i></button>
+        <span class="font-bold text-base">Checkout</span>
+        <button type="button" onclick="closeCheckout(); closeCart();" class="ml-auto w-10 h-10 flex items-center justify-center text-2xl text-white" aria-label="Close checkout">&times;</button>
+    </div>
+    <div class="flex-1 overflow-y-auto" id="kt-co-body">
+      <div class="max-w-lg mx-auto px-4 py-5 space-y-4">
+        <section class="kt-co-card overflow-hidden" aria-labelledby="kt-co-order-h">
+            <div class="flex items-center justify-between px-4 pt-4 pb-2">
+                <h2 id="kt-co-order-h" class="kt-co-h">1. Your order</h2>
+                <button type="button" onclick="closeCheckout()" class="text-sm font-bold underline underline-offset-4 text-brand-dark">Edit</button>
+            </div>
+            ${ktOrderRows()}
+            <div class="flex justify-between items-center px-4 py-3 bg-[#F6F3EA]">
+                <span class="text-sm font-bold text-brand-dark">${allPriced ? 'Total' : 'Approx. total'} · ${units} unit${units !== 1 ? 's' : ''}</span>
+                <span class="kt-co-h">${totalTxt}</span>
+            </div>
+            ${minVal > 0 ? `<p class="px-4 py-3 text-sm ${belowMin ? 'font-bold text-[#B42318]' : 'text-gray-700'}">${belowMin ? 'Below the minimum for delivery (' + formatPKR(minVal) + '). You can still send it and we will confirm on WhatsApp.' : 'Minimum order for delivery: ' + formatPKR(minVal)}</p>` : ''}
+        </section>
+
+        <section class="kt-co-card px-4 py-4 space-y-4" aria-labelledby="kt-co-details-h">
+            <div>
+                <h2 id="kt-co-details-h" class="kt-co-h">2. Delivery details</h2>
+                ${d.name ? '<p class="text-sm text-gray-700 mt-1">Welcome back. Your saved details are filled in; check them before sending.</p>' : ''}
+                <p class="kt-ur mt-1 text-right" lang="ur" dir="rtl" style="font-size:19px;line-height:1.9;color:#302E29">اپنا نام، فون نمبر اور پتہ لکھیں</p>
+            </div>
+            ${ktField('cart-customer-name', 'Your name', `<input id="cart-customer-name" class="kt-co-input" type="text" autocomplete="name" autocapitalize="words" enterkeyhint="next" value="${ktEsc(d.name || '')}">`)}
+            ${ktField('cart-customer-phone', 'Mobile number', `<input id="cart-customer-phone" class="kt-co-input" type="tel" inputmode="tel" autocomplete="tel" placeholder="0300 1234567" enterkeyhint="next" value="${ktEsc(d.phone || '')}">`, 'We will confirm your order on this number.')}
+            ${ktField('cart-customer-city', 'City / area', `<input id="cart-customer-city" class="kt-co-input" type="text" list="kt-co-cities" autocomplete="address-level2" placeholder="e.g. Karachi, Malir" enterkeyhint="next" value="${ktEsc(d.city || '')}"><datalist id="kt-co-cities">${cities.map(c => `<option value="${c}">`).join('')}</datalist>`)}
+            ${ktField('cart-customer-address', 'Full address', `<textarea id="cart-customer-address" class="kt-co-input" rows="2" autocomplete="street-address" placeholder="Shop / house no., street, area, nearest landmark">${ktEsc(d.address || '')}</textarea>`)}
+            <div>
+                <button type="button" id="kt-co-loc" class="kt-co-loc" onclick="ktShareLocation()"></button>
+                <p id="kt-co-loc-msg" class="text-xs text-gray-600 mt-1">Optional. Helps the rider find you; adds a Google Maps link to your order.</p>
+            </div>
+            <label class="flex items-center gap-3 text-sm text-brand-dark cursor-pointer select-none">
+                <input type="checkbox" id="kt-co-remember" class="w-5 h-5 accent-black" checked>
+                Remember my details on this phone
+            </label>
+        </section>
+
+        <section class="space-y-2" aria-label="Terms">
+            <details class="kt-co-terms kt-co-card">
+                <summary>Order &amp; delivery terms</summary>
+                <ul class="px-4 pb-4 text-sm text-gray-700 space-y-1 leading-relaxed">
+                    ${minVal > 0 ? `<li>• Minimum order value for delivery: <strong class="text-brand-dark">${formatPKR(minVal)}</strong></li>` : ''}
+                    <li>• Delivery charges depend on your area and vehicle, confirmed at time of order</li>
+                    <li>• Orders are dispatched after payment confirmation</li>
+                    <li>• Delivery time will be confirmed by our WhatsApp representative</li>
+                    <li>• Cold chain items (vaccines) are only delivered within Karachi</li>
+                </ul>
+            </details>
+            <details class="kt-co-terms kt-co-card">
+                <summary>Returns &amp; exchange</summary>
+                <div class="px-4 pb-4 text-sm text-gray-700 leading-relaxed space-y-1">
+                    <p>• Unopened items may be returned within 7 days of delivery; delivery charges apply</p>
+                    <p>• Opened items cannot be returned or exchanged</p>
+                    <p>• Never returnable: vaccines, sprays, imported products, surgical items, items with less than 6 months to expiry, damaged or soiled packaging</p>
+                    <a href="/policy.html" target="_blank" rel="noopener" class="inline-block mt-1 font-bold underline underline-offset-4 text-brand-dark">Full policy</a>
+                </div>
+            </details>
+        </section>
+      </div>
+    </div>
+    <div class="flex-shrink-0 bg-white border-t border-[#E7E3D8] px-4 py-3 shadow-[0_-4px_12px_rgba(0,0,0,0.06)]">
+        <div class="max-w-lg mx-auto">
+            <button type="button" onclick="checkoutViaWhatsApp()" class="w-full bg-green-700 hover:bg-green-800 text-white font-bold py-4 text-base rounded-md flex items-center justify-center gap-2 transition">
+                <i class="fab fa-whatsapp text-xl"></i> Send order on WhatsApp · ${totalTxt}
+            </button>
+            <p class="text-xs text-gray-600 text-center mt-2">WhatsApp opens with your order written out. Press Send there.</p>
+        </div>
+    </div>`;
+    ktRenderLocation();
+    // Clear a field's error as soon as the customer fixes it.
+    screen.querySelectorAll('.kt-co-input').forEach(inp => inp.addEventListener('input', () => ktSetError(inp.id, '')));
+    screen.classList.remove('hidden');
+    if (typeof gtag !== 'undefined') gtag('event', 'begin_checkout', { value: total, currency: 'PKR' });
+    if (typeof trapFocus === 'function') trapFocus(screen);
+}
+function ktRenderLocation() {
+    const b = document.getElementById('kt-co-loc'); if (!b) return;
+    b.classList.toggle('done', !!_ktLocation);
+    b.innerHTML = _ktLocation ? '<i class="fas fa-circle-check text-green-700"></i> Location added · tap to update' : '<i class="fas fa-location-crosshairs"></i> Share my location';
+}
+window.ktShareLocation = function () {
+    const msg = document.getElementById('kt-co-loc-msg');
+    if (!('geolocation' in navigator)) { if (msg) msg.textContent = 'This phone cannot share its location. Please write the nearest landmark in the address.'; return; }
+    const b = document.getElementById('kt-co-loc'); if (b) b.innerHTML = '<i class="fas fa-circle-notch fa-spin"></i> Finding your location…';
+    navigator.geolocation.getCurrentPosition(pos => {
+        _ktLocation = { lat: +pos.coords.latitude.toFixed(6), lng: +pos.coords.longitude.toFixed(6), acc: Math.round(pos.coords.accuracy || 0) };
+        ktRenderLocation();
+        if (msg) msg.textContent = 'A Google Maps link to this spot will be added to your order' + (_ktLocation.acc ? ' (accurate to about ' + _ktLocation.acc + ' m).' : '.');
+    }, err => {
+        ktRenderLocation();
+        if (msg) msg.textContent = err && err.code === 1 ? 'Location permission was not given. That is fine: write the nearest landmark in the address.' : 'Could not get your location. Please write the nearest landmark in the address.';
+    }, { enableHighAccuracy: true, timeout: 15000, maximumAge: 60000 });
+};
+function ktSetError(id, text) {
+    const f = document.querySelector('.kt-co-field[data-for="' + id + '"]'); if (!f) return;
+    const e = f.querySelector('.kt-co-err');
+    f.classList.toggle('has-error', !!text);
+    if (e) { e.textContent = text; e.classList.toggle('hidden', !text); }
+    const inp = document.getElementById(id); if (inp) inp.setAttribute('aria-invalid', text ? 'true' : 'false');
 }
 function closeCheckout() {
     if (typeof releaseFocusTrap === 'function') releaseFocusTrap();
     document.getElementById('checkout-screen').classList.add('hidden');
 }
-function checkoutViaWhatsApp() {
-    if (!cart.length) return;
-    const nameEl = document.getElementById('cart-customer-name');
-    const phoneEl = document.getElementById('cart-customer-phone');
-    const cityEl = document.getElementById('cart-customer-city');
-    const addressEl = document.getElementById('cart-customer-address');
-    const name    = nameEl.value.trim();
-    const phone   = phoneEl.value.trim();
-    const city    = cityEl.value.trim();
-    const address = addressEl.value.trim();
-    const missing = [];
-    if (!name) missing.push(['Name', nameEl]);
-    if (!phone) missing.push(['Contact number', phoneEl]);
-    if (!city) missing.push(['City / Area', cityEl]);
-    if (!address) missing.push(['Delivery address', addressEl]);
-    if (missing.length) {
-        alert('Please fill in: ' + missing.map(m => m[0]).join(', '));
-        missing[0][1].focus();
-        return;
-    }
-    const itemCount = cart.reduce((s, x) => s + x.qty, 0);
-    let totalAmt = 0, allPriced = cart.length > 0;
+function ktOrderMessage(name, phone, city, address) {
+    const { total, allPriced, units } = ktTotals();
     const lines = cart.map((x, i) => {
         const up = parsePrice(x.priceDisplay);
-        if (up !== null) totalAmt += up * x.qty; else allPriced = false;
         const packStr = x.packSize ? ' (' + x.packSize.size + ')' : '';
         let detail = '';
         if (x.priceDisplay) {
-            if (x.qty > 1 && up !== null) {
-                detail = '\n   Qty: ' + x.qty + ' x ' + x.priceDisplay + ' = *' + formatPKR(up * x.qty) + '*';
-            } else if (x.qty > 1) {
-                detail = '\n   Qty: ' + x.qty + ' x ' + x.priceDisplay;
-            } else {
-                detail = '  — ' + x.priceDisplay;
-            }
-        } else if (x.qty > 1) {
-            detail = '\n   Qty: ' + x.qty;
-        }
-        return (i+1) + '. ' + x.name + packStr + detail;
+            if (x.qty > 1 && up !== null) detail = '\n   Qty: ' + x.qty + ' x ' + x.priceDisplay + ' = *' + formatPKR(up * x.qty) + '*';
+            else if (x.qty > 1) detail = '\n   Qty: ' + x.qty + ' x ' + x.priceDisplay;
+            else detail = '  — ' + x.priceDisplay;
+        } else if (x.qty > 1) detail = '\n   Qty: ' + x.qty;
+        return (i + 1) + '. ' + stripEmoji(x.name) + packStr + detail;
     }).join('\n');
     const SEP = '──────────';
     let msg = '🛒 *Order Request — Khyber Traders*\n' + SEP + '\n';
     msg += '👤 ' + name + '\n';
     msg += '📞 ' + phone + '\n';
-    msg += '📍 ' + city + (address ? ', ' + address : '') + '\n';
+    msg += '📍 ' + city + ', ' + address + '\n';
+    if (_ktLocation) msg += '🗺️ Location: https://maps.google.com/?q=' + _ktLocation.lat + ',' + _ktLocation.lng + '\n';
     msg += SEP + '\n';
-    msg += '*Items (' + itemCount + ' unit' + (itemCount !== 1 ? 's' : '') + '):*\n' + lines + '\n' + SEP + '\n';
-    if (totalAmt > 0) msg += '💰 ' + (allPriced ? 'Total' : 'Approx. Total') + ': *' + formatPKR(totalAmt) + (allPriced ? '' : '+') + '*\n' + SEP + '\n';
+    msg += '*Items (' + units + ' unit' + (units !== 1 ? 's' : '') + '):*\n' + lines + '\n' + SEP + '\n';
+    if (total > 0) msg += '💰 ' + (allPriced ? 'Total' : 'Approx. Total') + ': *' + formatPKR(total) + (allPriced ? '' : '+') + '*\n' + SEP + '\n';
     msg += 'Please confirm availability and payment details.';
     msg += '\n' + SEP + '\n';
     msg += '📋 *Order & Delivery Terms*\n';
@@ -362,11 +496,44 @@ function checkoutViaWhatsApp() {
     msg += '• Order will be dispatched after payment confirmation\n';
     msg += '• Delivery time will be confirmed by our WhatsApp representative\n';
     msg += '• Cold chain items (vaccines) are only delivered within Karachi';
-    window.open('https://wa.me/923352999006?text=' + encodeURIComponent(msg), '_blank');
-    if (typeof gtag !== 'undefined') gtag('event', 'generate_lead', { method: 'whatsapp_cart', value: itemCount });
-    clearCart();
-    closeCheckout();
-    closeCart();
+    return { msg, units, total };
+}
+function checkoutViaWhatsApp() {
+    if (!cart.length) return;
+    const val = id => (document.getElementById(id) || {}).value ? document.getElementById(id).value.trim() : '';
+    const name = val('cart-customer-name'), phone = val('cart-customer-phone'), city = val('cart-customer-city'), address = val('cart-customer-address');
+    const errors = [];
+    if (!name) errors.push(['cart-customer-name', 'Please write your name.']);
+    if (!phone) errors.push(['cart-customer-phone', 'Please write your mobile number.']);
+    else if (!ktPhoneOk(phone)) errors.push(['cart-customer-phone', 'This number looks incomplete. Write it like 0300 1234567.']);
+    if (!city) errors.push(['cart-customer-city', 'Please write your city or area.']);
+    if (!address) errors.push(['cart-customer-address', 'Please write the delivery address.']);
+    ['cart-customer-name', 'cart-customer-phone', 'cart-customer-city', 'cart-customer-address'].forEach(id => ktSetError(id, ''));
+    if (errors.length) {
+        errors.forEach(([id, text]) => ktSetError(id, text));
+        const first = document.getElementById(errors[0][0]);
+        if (first) { first.scrollIntoView({ block: 'center', behavior: 'smooth' }); setTimeout(() => first.focus({ preventScroll: true }), 250); }
+        return;
+    }
+    const remember = document.getElementById('kt-co-remember');
+    ktSaveDetails(remember && remember.checked ? { name, phone, city, address, location: _ktLocation } : null);
+    const { msg, units, total } = ktOrderMessage(name, phone, city, address);
+    const url = 'https://wa.me/923352999006?text=' + encodeURIComponent(msg);
+    window.open(url, '_blank');
+    if (typeof gtag !== 'undefined') gtag('event', 'generate_lead', { method: 'whatsapp_cart', value: units });
+    (typeof window.clearCart === 'function' ? window.clearCart : clearCart)();
+    // Confirmation, with a way back to WhatsApp if it did not open.
+    const body = document.getElementById('kt-co-body');
+    const foot = body && body.nextElementSibling;
+    if (foot) foot.remove();
+    if (body) body.innerHTML = `<div class="max-w-lg mx-auto px-4 py-10 text-center">
+        <div class="w-16 h-16 mx-auto rounded-full bg-[#FFF200] flex items-center justify-center text-3xl text-brand-dark"><i class="fas fa-check"></i></div>
+        <h2 class="kt-co-h mt-5" style="font-size:30px">Your order is ready in WhatsApp</h2>
+        <p class="text-base text-gray-700 mt-2">Press <strong>Send</strong> in WhatsApp to place it. We will confirm the delivery and payment there.</p>
+        <p class="kt-ur mt-3" lang="ur" dir="rtl" style="font-size:20px;line-height:1.9;color:#302E29">واٹس ایپ میں بھیجیں کا بٹن دبا کر آرڈر بھیج دیں</p>
+        <a href="${url}" target="_blank" rel="noopener" class="mt-6 w-full bg-green-700 hover:bg-green-800 text-white font-bold py-4 text-base rounded-md flex items-center justify-center gap-2"><i class="fab fa-whatsapp text-xl"></i> WhatsApp didn't open? Tap here</a>
+        <button type="button" onclick="closeCheckout(); closeCart();" class="mt-3 w-full border border-brand-dark text-brand-dark font-bold py-4 text-base rounded-md">Done</button>
+    </div>`;
 }
 window.inquireProduct = function(name, category, link) {
     const text = '❓ *Question about:* ' + name + '\n🔗 ' + link + '\n\nHi, I’d like to know more about this product before ordering.';
