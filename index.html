@@ -226,7 +226,9 @@
         /* Brand type system (khyber-traders-reels-studio config/brand.json +
            MASTER_SKILL taste card): Archivo ExtraBold condensed for display,
            Manrope 400/700 for text, Instrument Serif Italic for one accent word. */
-        h1, h2 { font-stretch: 78%; }
+        /* Archivo narrowed to 78% (the brand display cut, as in the hero) for every
+           display heading: section titles, download titles, category and popup titles. */
+        h1, h2, h3.font-serif, #modal-title { font-stretch: 78%; }
         h1, h2, h3 { text-wrap: balance; }
         .kt-accent { font-family: 'Instrument Serif', serif; font-style: italic; font-weight: 400; font-size: 1.12em; letter-spacing: 0; }
         #useful-info, #products { scroll-margin-top: 88px; }
@@ -239,10 +241,25 @@
         body:has(#kt-order-bar.show) #back-to-top { bottom: 168px; }
         .kt-ur { font-family: 'Noto Nastaliq Urdu', 'Manrope', sans-serif; }
         .kt-vid-en { font: 700 12px/16px 'Manrope', sans-serif; letter-spacing: .06em; text-transform: uppercase; color: #131313; min-height: 16px; margin-top: 8px; text-align: right; }
-        .kt-vid-row { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(150px, 44%); gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 8px; }
-        /* Wider screens show one tidy row; the rest are a tap away on YouTube. */
-        @media (min-width: 768px) { .kt-vid-row { grid-auto-flow: row; grid-template-columns: repeat(4, minmax(0, 1fr)); overflow: visible; gap: 16px; } .kt-vid:nth-child(n+5) { display: none; } }
-        @media (min-width: 1024px) { .kt-vid-row { grid-template-columns: repeat(6, minmax(0, 1fr)); } .kt-vid:nth-child(n+5) { display: block; } .kt-vid:nth-child(n+7) { display: none; } }
+        /* One sliding row at every width (2 cards and a peek on phones, 4 on tablets,
+           6 on desktops). Arrows, edge fades and a progress bar show that it scrolls. */
+        .kt-vid-wrap { position: relative; }
+        .kt-vid-row { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(150px, 44%); gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
+        .kt-vid-row::-webkit-scrollbar { display: none; }
+        @media (min-width: 768px) { .kt-vid-row { grid-auto-columns: calc((100% - 48px) / 4); gap: 16px; } }
+        @media (min-width: 1024px) { .kt-vid-row { grid-auto-columns: calc((100% - 80px) / 6); } }
+        .kt-vid-wrap::before, .kt-vid-wrap::after { content: ''; position: absolute; top: 0; height: var(--kt-vid-h, 60%); width: 44px; pointer-events: none; z-index: 1; opacity: 0; transition: opacity .2s; }
+        .kt-vid-wrap::before { left: 0; background: linear-gradient(to right, #fff, rgba(255,255,255,0)); }
+        .kt-vid-wrap::after { right: 0; background: linear-gradient(to left, #fff, rgba(255,255,255,0)); }
+        .kt-vid-wrap.more-left::before, .kt-vid-wrap.more-right::after { opacity: 1; }
+        .kt-vid-arrow { position: absolute; top: calc(var(--kt-vid-mid, 35%) - 22px); z-index: 2; width: 44px; height: 44px; border-radius: 50%; border: 2px solid #fff; background: #131313; color: #FFF200; display: flex; align-items: center; justify-content: center; font-size: 16px; cursor: pointer; box-shadow: 0 4px 14px rgba(0,0,0,.3); opacity: 0; pointer-events: none; transition: opacity .2s, transform .15s; }
+        .kt-vid-arrow:hover { transform: scale(1.06); }
+        .kt-vid-arrow.prev { left: 4px; } .kt-vid-arrow.next { right: 4px; }
+        .kt-vid-wrap.more-left .kt-vid-arrow.prev, .kt-vid-wrap.more-right .kt-vid-arrow.next { opacity: 1; pointer-events: auto; }
+        .kt-vid-track { position: relative; height: 4px; margin-top: 12px; background: #E5E7EB; border-radius: 2px; overflow: hidden; }
+        .kt-vid-track[hidden] { display: none; }
+        .kt-vid-track span { position: absolute; top: 0; left: 0; height: 100%; background: #131313; border-radius: 2px; transition: left .15s; }
+        .kt-vid-count { font: 400 14px 'Manrope', sans-serif; color: #4B5563; }
         .kt-vid { scroll-snap-align: start; min-width: 0; }
         .kt-vid-frame { position: relative; display: block; width: 100%; aspect-ratio: 9 / 16; background: #131313; border: 0; padding: 0; border-radius: 8px; overflow: hidden; cursor: pointer; }
         .kt-vid-frame img, .kt-vid-frame iframe { width: 100%; height: 100%; object-fit: cover; border: 0; display: block; }
@@ -455,8 +472,16 @@
                     <p class="kt-ur mt-1" style="font-size:17px;line-height:2.1;color:#302E29" lang="ur" dir="rtl">جانوروں کی بیماریوں اور دیکھ بھال پر مختصر ویڈیوز</p>
                 </div>
                 <a href="https://www.youtube.com/@animalhealthpk" target="_blank" rel="noopener" class="text-xs font-bold uppercase tracking-widest text-brand-dark underline underline-offset-4 hover:text-brand-maroon whitespace-nowrap">All videos on YouTube &rarr;</a>
+                <span id="videos-count" class="kt-vid-count sm:hidden" hidden></span>
             </div>
-            <div id="videos-container" class="kt-vid-row max-w-[1280px] mx-auto md:px-6"></div>
+            <div class="max-w-[1280px] mx-auto md:px-6">
+                <div class="kt-vid-wrap" id="videos-wrap">
+                    <button type="button" class="kt-vid-arrow prev" aria-label="Previous videos"><i class="fas fa-chevron-left" aria-hidden="true"></i></button>
+                    <div id="videos-container" class="kt-vid-row"></div>
+                    <button type="button" class="kt-vid-arrow next" aria-label="More videos"><i class="fas fa-chevron-right" aria-hidden="true"></i></button>
+                </div>
+                <div class="kt-vid-track" id="videos-track" hidden><span></span></div>
+            </div>
         </div>
     </section>
 
@@ -1440,6 +1465,31 @@
                 row.appendChild(card);
             });
             section.classList.remove('hidden');
+
+            // Make the sliding row obvious: arrows and edge fades appear only on
+            // the side that has more videos, and the bar shows how far along you are.
+            const wrap = document.getElementById('videos-wrap');
+            const track = document.getElementById('videos-track');
+            const thumb = track && track.firstElementChild;
+            const count = document.getElementById('videos-count');
+            if (count) { count.textContent = videos.length + ' videos \u00b7 swipe for more \u2192'; }
+            const syncRow = () => {
+                const max = row.scrollWidth - row.clientWidth;
+                const more = max > 2;
+                const frame = row.querySelector('.kt-vid-frame');
+                if (frame) { wrap.style.setProperty('--kt-vid-h', frame.offsetHeight + 'px'); wrap.style.setProperty('--kt-vid-mid', (frame.offsetHeight / 2) + 'px'); }
+                wrap.classList.toggle('more-left', more && row.scrollLeft > 2);
+                wrap.classList.toggle('more-right', more && row.scrollLeft < max - 2);
+                if (track) track.hidden = !more;
+                if (count) count.hidden = !more;
+                if (thumb && more) { thumb.style.width = (row.clientWidth / row.scrollWidth * 100) + '%'; thumb.style.left = (row.scrollLeft / row.scrollWidth * 100) + '%'; }
+            };
+            wrap.querySelectorAll('.kt-vid-arrow').forEach(btn => btn.addEventListener('click', () => {
+                row.scrollBy({ left: (btn.classList.contains('next') ? 1 : -1) * row.clientWidth * 0.9, behavior: 'smooth' });
+            }));
+            row.addEventListener('scroll', syncRow, { passive: true });
+            window.addEventListener('resize', syncRow);
+            requestAnimationFrame(syncRow);
 
             // Video rich results in Google search.
             const ld = document.createElement('script');

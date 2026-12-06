@@ -85,7 +85,7 @@ a { color: inherit; text-decoration: none; }
 .crumb { font-size: 12px; color: #6b7280; margin-bottom: 18px; }
 .crumb a:hover { color: #131313; text-decoration: underline; }
 h1 { font-family: 'Archivo', sans-serif; font-stretch: 78%; text-wrap: balance; font-size: 28px; color: #131313; margin-bottom: 10px; line-height: 1.25; }
-.price { font-size: 20px; font-weight: 700; color: #131313; margin-bottom: 14px; }
+.price { font-family: 'Archivo', sans-serif; font-stretch: 78%; font-size: 26px; font-weight: 800; color: #131313; margin-bottom: 14px; }
 .stock-in { display: inline-block; background: #dcfce7; color: #166534; font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; padding: 4px 10px; margin-bottom: 16px; }
 .stock-out { display: inline-block; background: #fee2e2; color: #991b1b; font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; padding: 4px 10px; margin-bottom: 16px; }
 .product-img { width: 100%; max-width: 380px; display: block; background: #fff; border: 1px solid #e5e7eb; margin-bottom: 10px; }
@@ -115,8 +115,8 @@ h1 { font-family: 'Archivo', sans-serif; font-stretch: 78%; text-wrap: balance; 
 .card { background: #fff; border: 1px solid #e5e7eb; padding: 14px; display: block; }
 .card:hover { border-color: #FFF200; }
 .card img { width: 100%; aspect-ratio: 1; object-fit: cover; margin-bottom: 10px; background: #f4f4f5; }
-.card h3 { font-family: 'Archivo', sans-serif; font-weight: 700; font-size: 14px; color: #1a1a1a; margin-bottom: 4px; line-height: 1.3; }
-.card .cprice { font-size: 12px; font-weight: 700; color: #131313; }
+.card h3 { font-family: 'Archivo', sans-serif; font-stretch: 78%; font-weight: 800; font-size: 17px; color: #131313; margin-bottom: 4px; line-height: 1.2; }
+.card .cprice { font-family: 'Archivo', sans-serif; font-stretch: 78%; font-size: 16px; font-weight: 800; color: #131313; }
 .footer { text-align: center; padding: 30px 20px 96px; color: #9ca3af; font-size: 12px; }
 .footer a { color: #131313; }
 ul.smlist { list-style: none; margin: 8px 0 26px; }
