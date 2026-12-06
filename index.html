@@ -747,6 +747,20 @@
         let allProducts  = [];
 
         // New English + Urdu charts replace the old pictures (same map as CHARTS in scripts/pagegen_helpers.py).
+        // Clean HD pack photos shown first, before the existing pictures (same map as
+        // PACK_PHOTOS in scripts/pagegen_helpers.py).
+        const PACK_PHOTOS = Object.fromEntries([
+            ['dilphes-hs-vaccine-100ml-spain-', 'packs/dilphes-hs-vaccine-100ml-spain-.jpg'],
+            ['heavy-gold-5-in-1-powder-20kg', 'packs/heavy-gold-5-in-1-powder-20kg.jpg'],
+            ['ivermectin-sg-100ml', 'packs/ivermectin-sg-100ml.jpg'],
+            ['ivomec-merialboehringer-brazil-500-ml', 'packs/ivomec-merialboehringer-brazil-500-ml.jpg'],
+            ['power-v-mix-5kg', 'packs/power-v-mix-5kg.jpg'],
+            ['life-gripe-water-1-and-5-litre', 'packs/life-gripe-water-1-and-5-litre.jpg'],
+            ['heptasef-liver-tonic-1-and-5-litre', 'packs/heptasef-liver-tonic-1-and-5-litre.jpg'],
+            ['buttery-milk-powder-cmr-26-28-milk-fat-with-34-protein', 'packs/buttery-milk-powder-cmr-26-28-milk-fat-with-34-protein.jpg']
+        ].map(([slug, file]) => [slug, `https://animalhealth.pk/images/${file}`]));
+        const withPackPhoto = (slug, imgs) => PACK_PHOTOS[slug] ? [PACK_PHOTOS[slug], ...imgs.filter(u => u !== PACK_PHOTOS[slug])] : imgs;
+
         const CHART_IMAGES = Object.fromEntries([
             ['useful-information---protocol-of-artificial-insemination-ai', 'ov-synch-chart'],
             ['useful-information---cattle-vaccination-chart-and-dosage-schedule', 'vaccine-chart'],
@@ -764,7 +778,7 @@
                         category:     d.category || '',
                         name:         d.name || '',
                         desc:         d.desc || '',
-                        images:       CHART_IMAGES[getCleanSlug(d.name || '')] || d.images || [],
+                        images:       withPackPhoto(getCleanSlug(d.name || ''), CHART_IMAGES[getCleanSlug(d.name || '')] || d.images || []),
                         packSizes:    (d.packSizes || []).map(ps => ({ ...ps, price: fmtPrice(ps.price) })),
                         priceDisplay: fmtPrice(d.priceDisplay || ''),
                         inStock:      d.inStock !== false,

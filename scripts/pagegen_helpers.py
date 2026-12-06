@@ -120,6 +120,22 @@ def icon_for(cat):
 
 # Bilingual chart files for the free "Useful Information" pages, keyed by
 # page slug. Files live in images/charts/{key}-{english|urdu}.{webp,jpg,pdf}.
+# Clean HD pack photos (owner, Dec 6 2026: "if clean and HD, add them alongside
+# the current ones, best pictures first"). Real cut-outs from the reels studio
+# (assets/products/*/pack_cutout*.png, long side >= 800 px) on white, 1000 px,
+# in images/packs/. Shown before the existing pictures, which stay. Same map as
+# PACK_PHOTOS in index.html (checked by test_js_python_parity.py).
+PACK_PHOTOS = {
+    'dilphes-hs-vaccine-100ml-spain-': 'packs/dilphes-hs-vaccine-100ml-spain-.jpg',
+    'heavy-gold-5-in-1-powder-20kg': 'packs/heavy-gold-5-in-1-powder-20kg.jpg',
+    'ivermectin-sg-100ml': 'packs/ivermectin-sg-100ml.jpg',
+    'ivomec-merialboehringer-brazil-500-ml': 'packs/ivomec-merialboehringer-brazil-500-ml.jpg',
+    'power-v-mix-5kg': 'packs/power-v-mix-5kg.jpg',
+    'life-gripe-water-1-and-5-litre': 'packs/life-gripe-water-1-and-5-litre.jpg',
+    'heptasef-liver-tonic-1-and-5-litre': 'packs/heptasef-liver-tonic-1-and-5-litre.jpg',
+    'buttery-milk-powder-cmr-26-28-milk-fat-with-34-protein': 'packs/buttery-milk-powder-cmr-26-28-milk-fat-with-34-protein.jpg',
+}
+
 CHARTS = {
     "useful-information---protocol-of-artificial-insemination-ai": (
         "ov-synch-chart",

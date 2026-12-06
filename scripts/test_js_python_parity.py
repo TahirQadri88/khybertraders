@@ -225,3 +225,14 @@ class TestStripEmojiParityAcrossCartJsAndPython:
 def test_dewromer_shown_as_dewormer():
     assert cat_title("dewromer drenches") == "Dewormer Drenches"
     assert get_clean_slug("dewromer drenches") == "dewromer-drenches"  # URL unchanged
+
+
+def test_index_pack_photos_match_python():
+    import os, re
+    from pagegen_helpers import PACK_PHOTOS
+    root = os.path.join(os.path.dirname(__file__), "..")
+    src = open(os.path.join(root, "index.html"), encoding="utf-8").read()
+    block = src[src.index("const PACK_PHOTOS"):src.index("const withPackPhoto")]
+    assert dict(re.findall(r"\['([^']+)', '(packs/[^']+)'\]", block)) == PACK_PHOTOS
+    for f in PACK_PHOTOS.values():
+        assert os.path.exists(os.path.join(root, "images", f)), f

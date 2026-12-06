@@ -1,6 +1,6 @@
 import os, re, json, urllib.parse, tempfile, html as H
 from datetime import datetime, timezone
-from pagegen_helpers import get_clean_slug, parse_price_num, cat_title, truncate_meta, cld_optimize, icon_for, charts_html, CHARTS, wa_desc_html, fmt_price, strip_emoji
+from pagegen_helpers import get_clean_slug, parse_price_num, cat_title, truncate_meta, cld_optimize, icon_for, charts_html, CHARTS, wa_desc_html, fmt_price, strip_emoji, PACK_PHOTOS
 
 BASE_URL = "https://animalhealth.pk"
 TODAY = datetime.now(timezone.utc).strftime('%Y-%m-%d')
@@ -325,6 +325,8 @@ for p in rows:
     imgs  = p['images']
     slug  = get_clean_slug(name)
     cat_slug = get_clean_slug(p['category'])
+    if slug in PACK_PHOTOS:  # clean HD pack photo first, the existing pictures after it
+        imgs = [f"{BASE_URL}/images/{PACK_PHOTOS[slug]}"] + [i for i in imgs if not i.endswith(PACK_PHOTOS[slug])]
     if slug in CHARTS:  # new bilingual charts replace the old single image
         imgs = [f"{BASE_URL}/images/charts/{CHARTS[slug][0]}-{lang}.jpg" for lang in ("english", "urdu")]
     img   = imgs[0] if imgs else f"{BASE_URL}/images/website%20banner.jpg"
