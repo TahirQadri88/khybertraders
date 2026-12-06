@@ -23,55 +23,55 @@
     <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://animalhealth.pk/"}, {"@type": "ListItem", "position": 2, "name": "Ear Tags for Cattle & Goats", "item": "https://animalhealth.pk/c/ear-tags-for-cattle-and-goats.html"}]}</script>
     <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..100,800&family=Manrope:wght@400;700&display=swap" rel="stylesheet"><style>
 * { box-sizing: border-box; margin: 0; padding: 0; }
-body { font-family: 'Manrope', sans-serif; color: #1a1a1a; background: #F6F3EA; line-height: 1.6; }
+body { font-family: 'Manrope', sans-serif; color: #131313; background: #F6F3EA; line-height: 1.6; }
 a { color: inherit; text-decoration: none; }
 .header { background: #000000; padding: 18px 20px; display: flex; align-items: center; gap: 12px; }
 .header img { width: 36px; height: 36px; object-fit: contain; }
 .header .brand { font-family: 'Archivo', sans-serif; font-weight: 700; color: #fff; font-size: 18px; }
 .header .tag { color: #FFF200; font-size: 12px; text-transform: uppercase; letter-spacing: 1px; display: block; }
 .wrap { max-width: 760px; margin: 0 auto; padding: 24px 20px 60px; }
-.crumb { font-size: 12px; color: #6b7280; margin-bottom: 18px; }
+.crumb { font-size: 14px; color: #4B5563; margin-bottom: 18px; }
 .crumb a:hover { color: #131313; text-decoration: underline; }
-h1 { font-family: 'Archivo', sans-serif; font-stretch: 78%; text-wrap: balance; font-size: 28px; color: #131313; margin-bottom: 10px; line-height: 1.25; }
+.wrap h1 { font-family: 'Archivo', sans-serif; font-weight: 800; font-stretch: 78%; text-wrap: balance; font-size: 32px; color: #131313; margin-bottom: 10px; line-height: 1.25; }
 .price { font-family: 'Archivo', sans-serif; font-stretch: 78%; font-size: 26px; font-weight: 800; color: #131313; margin-bottom: 14px; }
-.stock-in { display: inline-block; background: #dcfce7; color: #166534; font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; padding: 4px 10px; margin-bottom: 16px; }
-.stock-out { display: inline-block; background: #fee2e2; color: #991b1b; font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; padding: 4px 10px; margin-bottom: 16px; }
-.product-img { width: 100%; max-width: 380px; display: block; background: #fff; border: 1px solid #e5e7eb; margin-bottom: 10px; }
+.stock-in { display: inline-block; background: #fff; color: #131313; border: 1px solid #E7E3D8; border-radius: 999px; font-size: 14px; font-weight: 700; padding: 4px 12px; margin-bottom: 16px; }
+.stock-out { display: inline-block; background: #fff; color: #B42318; border: 1px solid #B42318; border-radius: 999px; font-size: 14px; font-weight: 700; padding: 4px 12px; margin-bottom: 16px; }
+.product-img { width: 100%; max-width: 380px; display: block; background: #fff; border: 1px solid #E7E3D8; border-radius: 8px; margin-bottom: 10px; }
 #share-canvas { display: none; }
 .charts { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; margin-bottom: 24px; }
 .chart figcaption { font-family: 'Archivo', sans-serif; font-weight: 700; font-size: 15px; margin-bottom: 8px; }
-.chart img { width: 100%; height: auto; display: block; border: 1px solid #e5e7eb; margin-bottom: 10px; }
+.chart img { width: 100%; height: auto; display: block; border: 1px solid #E7E3D8; border-radius: 8px; margin-bottom: 10px; }
 .chart .btn { width: 100%; justify-content: center; }
 .thumbs { display: flex; gap: 8px; margin-bottom: 20px; flex-wrap: wrap; }
-.thumbs img { width: 64px; height: 64px; object-fit: cover; background: #fff; border: 2px solid #e5e7eb; cursor: pointer; transition: border-color 0.15s; }
+.thumbs img { width: 64px; height: 64px; object-fit: cover; background: #fff; border: 2px solid #E7E3D8; border-radius: 6px; cursor: pointer; transition: border-color 0.15s; }
 .thumbs img:hover { border-color: #FFF200; }
 .packs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
-.packs span { background: #131313; color: #fff; font-size: 12px; font-weight: 700; padding: 6px 14px; }
+.packs span { background: #131313; color: #fff; font-size: 14px; font-weight: 700; padding: 8px 14px; border-radius: 6px; }
 .desc { color: #374151; font-size: 15px; margin-bottom: 26px; white-space: pre-line; font-family: 'Manrope', sans-serif; }
 .cta { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 40px; }
-.btn { display: inline-flex; align-items: center; gap: 8px; padding: 13px 22px; font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 0 20px; font-size: 16px; font-weight: 700; border-radius: 6px; border: 1px solid transparent; }
 .btn-primary { background: #131313; color: #fff; }
 .btn-primary:hover { background: #000000; }
 .btn-wa { background: #15803D; color: #fff; }
 .btn-wa:hover { background: #166534; }
-.btn-outline { background: #fff; color: #131313; border: 1px solid #e5e7eb; }
-.btn-outline:hover { border-color: #131313; }
+.btn-outline { background: #fff; color: #131313; border: 1px solid #131313; }
+.btn-outline:hover { background: #F6F3EA; }
 .btn-loading { opacity: 0.6; pointer-events: none; }
 .pagenav { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
-.pagenav .btn { padding: 8px 14px; font-size: 12px; letter-spacing: 0.5px; }
+.pagenav .btn { min-height: 40px; padding: 0 14px; font-size: 14px; }
 .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 16px; margin: 24px 0 32px; }
-.card { background: #fff; border: 1px solid #e5e7eb; padding: 14px; display: block; }
+.card { background: #fff; border: 1px solid #E7E3D8; border-radius: 8px; padding: 14px; display: block; }
 .card:hover { border-color: #FFF200; }
 .card img { width: 100%; aspect-ratio: 1; object-fit: cover; margin-bottom: 10px; background: #F6F3EA; }
 .card h3 { font-family: 'Archivo', sans-serif; font-stretch: 78%; font-weight: 800; font-size: 17px; color: #131313; margin-bottom: 4px; line-height: 1.2; }
 .card .cprice { font-family: 'Archivo', sans-serif; font-stretch: 78%; font-size: 16px; font-weight: 800; color: #131313; }
-.footer { text-align: center; padding: 30px 20px 96px; color: #9ca3af; font-size: 12px; }
+.footer { text-align: center; padding: 30px 20px 96px; color: #4B5563; font-size: 14px; }
 .footer a { color: #131313; }
 ul.smlist { list-style: none; margin: 8px 0 26px; }
-ul.smlist li { padding: 6px 0; border-bottom: 1px solid #e5e7eb; font-size: 14px; }
+ul.smlist li { padding: 8px 0; border-bottom: 1px solid #E7E3D8; font-size: 15px; }
 ul.smlist li a:hover { color: #131313; }
 h2.smcat a { font-family:'Archivo',sans-serif; font-size: 20px; color: #131313; }
-.related { border-top: 1px solid #e5e7eb; padding-top: 22px; margin-bottom: 30px; }
+.related { border-top: 1px solid #E7E3D8; padding-top: 22px; margin-bottom: 30px; }
 .related h2 { font-family: 'Archivo', sans-serif; font-stretch: 78%; font-weight: 800; font-size: 24px; color: #131313; margin-bottom: 12px; }
 .rel-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
 @media (min-width: 640px) { .rel-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
@@ -92,7 +92,7 @@ h2.smcat a { font-family:'Archivo',sans-serif; font-size: 20px; color: #131313; 
     <h1>Ear Tags for Cattle &amp; Goats</h1>
     <p class="desc">Identification tags for cattle and goats, used for herd record-keeping, traceability, and management. Supplied in bulk with optional laser engraving.</p>
     <p class="desc" style="margin-bottom:6px">1 product available for wholesale order.</p>
-    <div class="cta"><a class="btn btn-primary" href="https://animalhealth.pk/?cat=ear-tags-for-cattle-and-goats">View Interactive Catalog</a></div>
+    <div class="cta"><a class="btn btn-primary" href="https://animalhealth.pk/?cat=ear-tags-for-cattle-and-goats">Open in the catalogue <i class="fas fa-arrow-right"></i></a></div>
     <div class="grid">
     <a class="card" href="https://animalhealth.pk/s/ear-tags-for-cows-buffalos-sheep-and-goats.html">
     <img src="https://animalhealth.pk/images/tags1.jpeg" alt="Ear Tags for Cows Buffalos Sheep &amp; Goats — Ear Tags for Cattle &amp; Goats | Khyber Traders" loading="lazy">
