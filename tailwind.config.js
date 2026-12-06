@@ -16,7 +16,7 @@ module.exports = {
         mono: ['"Manrope"', 'sans-serif'],
       },
       colors: {
-        brand: { maroon: '#131313', gold: '#FFF200', goldBright: '#FFF200', dark: '#000000', light: '#F6F6F6' },
+        brand: { maroon: '#131313', gold: '#FFF200', goldBright: '#FFF200', dark: '#000000', light: '#F6F3EA' },
       },
       boxShadow: { sleek: 'none', glow: 'none' },
     },

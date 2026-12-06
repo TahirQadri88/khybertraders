@@ -69,13 +69,13 @@ except Exception as e:
 # Brand tokens: this Python string can't @import index.html's :root
 # CSS custom properties (no build pipeline connects the two), so the
 # hex values below (#131313 ink, #FFF200 yellow, #000000 dark,
-# #F6F6F6 surface) are a manually-synced mirror of the :root block
+# #F6F3EA surface) are a manually-synced mirror of the :root block
 # in index.html's <style> tag. Two-typeface system: Archivo
 # (display/headings) + Manrope (body) — keep in sync with
 # index.html's tailwind.config fontFamily.
 PAGE_CSS = """
 * { box-sizing: border-box; margin: 0; padding: 0; }
-body { font-family: 'Manrope', sans-serif; color: #1a1a1a; background: #f4f4f5; line-height: 1.6; }
+body { font-family: 'Manrope', sans-serif; color: #1a1a1a; background: #F6F3EA; line-height: 1.6; }
 a { color: inherit; text-decoration: none; }
 .header { background: #000000; padding: 18px 20px; display: flex; align-items: center; gap: 12px; }
 .header img { width: 36px; height: 36px; object-fit: contain; }
@@ -114,7 +114,7 @@ h1 { font-family: 'Archivo', sans-serif; font-stretch: 78%; text-wrap: balance; 
 .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 16px; margin: 24px 0 32px; }
 .card { background: #fff; border: 1px solid #e5e7eb; padding: 14px; display: block; }
 .card:hover { border-color: #FFF200; }
-.card img { width: 100%; aspect-ratio: 1; object-fit: cover; margin-bottom: 10px; background: #f4f4f5; }
+.card img { width: 100%; aspect-ratio: 1; object-fit: cover; margin-bottom: 10px; background: #F6F3EA; }
 .card h3 { font-family: 'Archivo', sans-serif; font-stretch: 78%; font-weight: 800; font-size: 17px; color: #131313; margin-bottom: 4px; line-height: 1.2; }
 .card .cprice { font-family: 'Archivo', sans-serif; font-stretch: 78%; font-size: 16px; font-weight: 800; color: #131313; }
 .footer { text-align: center; padding: 30px 20px 96px; color: #9ca3af; font-size: 12px; }
@@ -173,7 +173,7 @@ def product_page_extra_head():
 #cart-drawer { transition: transform 0.3s ease; transform: translateX(100%); }
 #cart-drawer.open { transform: translateX(0); }
 #cart-items-list::-webkit-scrollbar { width: 5px; }
-#cart-items-list::-webkit-scrollbar-track { background: #f4f4f5; border-radius: 3px; }
+#cart-items-list::-webkit-scrollbar-track { background: #F6F3EA; border-radius: 3px; }
 #cart-items-list::-webkit-scrollbar-thumb { background: #131313; border-radius: 3px; }
 .line-clamp-2 { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; white-space: normal; }
 .pack-btn { background: #fff; border: 2px solid #e5e7eb; color: #131313; font-size: 12px; font-weight: 700; padding: 8px 16px; cursor: pointer; font-family: 'Manrope', sans-serif; }
