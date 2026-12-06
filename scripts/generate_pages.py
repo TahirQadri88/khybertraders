@@ -1,6 +1,7 @@
 import os, re, json, urllib.parse, tempfile, html as H
 from datetime import datetime, timezone
 from pagegen_helpers import get_clean_slug, parse_price_num, cat_title, truncate_meta, cld_optimize, icon_for, charts_html, CHARTS, wa_desc_html, fmt_price, strip_emoji, PACK_PHOTOS
+from pagegen_helpers import cat_urdu, price_text, seo_product_title, seo_product_desc, seo_category_title, seo_category_desc
 
 BASE_URL = "https://animalhealth.pk"
 TODAY = datetime.now(timezone.utc).strftime('%Y-%m-%d')
@@ -58,6 +59,9 @@ try:
             'sortOrder':    d.get('sortOrder', 0) or 0,
             'minQty':       max(1, int(d.get('minQty') or 1)),
             'isResource':   is_resource,
+            # The admin panel stamps updatedAt on every save; the sitemap uses it
+            # so Google sees which pages really changed (not today, every sync).
+            'updated':      (d['updatedAt'].date().isoformat() if hasattr(d.get('updatedAt'), 'date') else ''),
         })
     rows.sort(key=lambda p: (p['category'], p['sortOrder']))
     print(f"Loaded {len(rows)} products from Firestore.")
@@ -123,6 +127,8 @@ ul.smlist { list-style: none; margin: 8px 0 26px; }
 ul.smlist li { padding: 8px 0; border-bottom: 1px solid #E7E3D8; font-size: 15px; }
 ul.smlist li a:hover { color: #131313; }
 h2.smcat a { font-family:'Archivo',sans-serif; font-size: 20px; color: #131313; }
+@font-face { font-family: 'KT Nastaliq'; src: url('/assets/fonts/mehr-nastaliq-web-urdu.woff2') format('woff2'); font-display: swap; unicode-range: U+0600-06FF, U+0750-077F, U+FB50-FDFF, U+FE70-FEFF, U+200C-200F; }
+.ur { font-family: 'KT Nastaliq', 'Noto Nastaliq Urdu', serif; font-size: 22px; line-height: 1.9; color: #302E29; text-align: right; margin: -4px 0 12px; }
 .related { border-top: 1px solid #E7E3D8; padding-top: 22px; margin-bottom: 30px; }
 .related h2 { font-family: 'Archivo', sans-serif; font-stretch: 78%; font-weight: 800; font-size: 24px; color: #131313; margin-bottom: 12px; }
 .rel-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
@@ -263,8 +269,12 @@ for p in rows:
         desc_line = desc_line[1:-1].strip()
     if desc_line.lower() == disp.lower():
         desc_line = ''
-    short_desc = H.escape(truncate_meta(f"{disp} — {desc_line}. Wholesale from Khyber Traders, Karachi." if desc_line else f"{disp} — wholesale veterinary supply from Khyber Traders, Karachi."))
     pack_sizes = p.get('packSizes') or []
+    urdu = cat_urdu(p['category'])
+    price_phrase = price_text(p['priceDisplay'], pack_sizes)
+    short_desc = H.escape(seo_product_desc(disp, price_phrase, desc_line, urdu, p.get('isResource', False)))
+    title_e = H.escape(seo_product_title(disp, p.get('isResource', False)))
+    og_title_e = H.escape(f"{disp} — {price_phrase}" if price_phrase and not p.get('isResource', False) else disp)
     price_num = parse_price_num(p['priceDisplay'])
     availability = "https://schema.org/InStock" if p['inStock'] else "https://schema.org/OutOfStock"
     is_resource = p.get('isResource', False)
@@ -277,7 +287,7 @@ for p in rows:
         "description": (desc.replace('*', '') if desc else short_desc)[:500],
         "sku": slug,
         "category": cat_title(p['category']),
-        "brand": {"@type": "Brand", "name": "Khyber Traders"},
+        # No "brand": Khyber Traders is the seller, not the maker of these products.
     }
     if pack_sizes:
         offers = []
@@ -290,6 +300,7 @@ for p in rows:
                 "url": page_url,
                 "priceCurrency": "PKR",
                 "price": pn.replace(',', ''),
+                "itemCondition": "https://schema.org/NewCondition",
                 "availability": availability,
                 "seller": {"@type": "Organization", "name": "Khyber Traders"},
                 "hasMerchantReturnPolicy": {
@@ -308,6 +319,7 @@ for p in rows:
             "url": page_url,
             "priceCurrency": "PKR",
             "price": price_num.replace(',', ''),
+            "itemCondition": "https://schema.org/NewCondition",
             "availability": availability,
             "seller": {"@type": "Organization", "name": "Khyber Traders"},
             "hasMerchantReturnPolicy": {
@@ -435,16 +447,16 @@ for p in rows:
     <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>{name_e} | Khyber Traders — Wholesale Veterinary Pharmacy Karachi</title>
+    <title>{title_e}</title>
     <meta name="description" content="{short_desc}">
     <link rel="canonical" href="{page_url}">
-    <meta property="og:title" content="{name_e}">
+    <meta property="og:title" content="{og_title_e}">
     <meta property="og:description" content="{short_desc}">
     <meta property="og:image" content="{cld_optimize(img, 1000)}">
     <meta property="og:url" content="{page_url}">
     <meta property="og:type" content="product">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="{name_e}">
+    <meta name="twitter:title" content="{og_title_e}">
     <meta name="twitter:description" content="{short_desc}">
     <meta name="twitter:image" content="{cld_optimize(img, 1000)}">
     <link rel="icon" type="image/png" sizes="32x32" href="{BASE_URL}/images/favicon-32.png">
@@ -464,6 +476,7 @@ for p in rows:
     <div class="crumb"><a href="{BASE_URL}/">Home</a> &rsaquo; <a href="{cat_link}">{cat_e}</a> &rsaquo; {name_e}</div>
     {charts_html(slug, BASE_URL) or f'<img class="product-img" id="main-img" src="{cld_optimize(img, 700)}" alt="{alt_e}" loading="lazy">' + thumbs_html}
     <h1>{name_e}</h1>
+    {f'<p class="ur" lang="ur" dir="rtl">{H.escape(urdu)}</p>' if urdu else ''}
     {price_html}
     {stock_html}
     <p class="desc">{desc_html}</p>
@@ -647,7 +660,9 @@ def make_category_page(cat, slug, products):
     page_url = f"{BASE_URL}/c/{slug}.html"
     interactive_link = f"{BASE_URL}/?cat={slug}"
     og_image = f"{BASE_URL}/images/og/{slug}.png"
-    short_desc = H.escape(f"Browse {cat_title(cat)} — {len(products)} wholesale veterinary product{'s' if len(products) != 1 else ''} from Khyber Traders, Karachi.")
+    cat_ur = cat_urdu(cat)
+    short_desc = H.escape(seo_category_desc(cat_title(cat), CATEGORY_INTROS.get(cat.strip().lower(), ''), len(products), cat_ur))
+    cat_title_e = H.escape(seo_category_title(cat_title(cat)))
 
     ld = {
         "@context": "https://schema.org",
@@ -703,7 +718,7 @@ def make_category_page(cat, slug, products):
     <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>{cat_e} | Khyber Traders — Wholesale Veterinary Pharmacy Karachi</title>
+    <title>{cat_title_e}</title>
     <meta name="description" content="{short_desc}">
     <link rel="canonical" href="{page_url}">
     <meta property="og:title" content="{cat_e} — Khyber Traders">
@@ -728,6 +743,7 @@ def make_category_page(cat, slug, products):
     <div class="wrap">
     <div class="crumb"><a href="{BASE_URL}/">Home</a> &rsaquo; {cat_e}</div>
     <h1>{cat_e}</h1>
+    {f'<p class="ur" lang="ur" dir="rtl">{H.escape(cat_ur)}</p>' if cat_ur else ''}
     {f'<p class="desc">{H.escape(CATEGORY_INTROS[cat.strip().lower()])}</p>' if cat.strip().lower() in CATEGORY_INTROS else ''}
     <p class="desc" style="margin-bottom:6px">{len(products)} product{'s' if len(products) != 1 else ''} available for wholesale order.</p>
     <div class="cta"><a class="btn btn-primary" href="{interactive_link}">Open in the catalogue <i class="fas fa-arrow-right"></i></a></div>
@@ -763,9 +779,27 @@ print(f"Generated {len(live_slugs)} category pages.")
 sm_urls = [f"{BASE_URL}/", f"{BASE_URL}/policy.html"]
 sm_urls += [f"{BASE_URL}/c/{get_clean_slug(c)}.html" for c in live_categories]
 sm_urls += [f"{BASE_URL}/s/{get_clean_slug(p['name'])}.html" for p in rows]
-sm_items = ''.join(f'<url><loc>{u}</loc><lastmod>{TODAY}</lastmod></url>\n' for u in sm_urls)
+# lastmod: when the page's products were last saved in the admin panel
+# (omitted when unknown, rather than claiming "today" on every sync).
+# Product photos are listed too, so they can appear in Google Images.
+def _xml(s): return H.escape(s, quote=True)
+_upd = {get_clean_slug(p['name']): p.get('updated', '') for p in rows}
+_cat_upd = {}
+for p in rows:
+    if p.get('updated'): _cat_upd[p['category']] = max(_cat_upd.get(p['category'], ''), p['updated'])
+_site_upd = max([d for d in _upd.values() if d] or [''])
+def _sm_url(loc, lastmod='', images=()):
+    out = f'<url><loc>{_xml(loc)}</loc>' + (f'<lastmod>{lastmod}</lastmod>' if lastmod else '')
+    out += ''.join(f'<image:image><image:loc>{_xml(i)}</image:loc></image:image>' for i in images if i and i.startswith('http'))
+    return out + '</url>\n'
+sm_items = _sm_url(f"{BASE_URL}/", _site_upd) + _sm_url(f"{BASE_URL}/policy.html")
+sm_items += ''.join(_sm_url(f"{BASE_URL}/c/{get_clean_slug(c)}.html", _cat_upd.get(c, ''), [f"{BASE_URL}/images/og/{get_clean_slug(c)}.png"]) for c in live_categories)
+for p in rows:
+    s_ = get_clean_slug(p['name'])
+    pimgs = ([f"{BASE_URL}/images/{PACK_PHOTOS[s_]}"] if s_ in PACK_PHOTOS else []) + list(p.get('images') or [])
+    sm_items += _sm_url(f"{BASE_URL}/s/{s_}.html", _upd.get(s_, ''), list(dict.fromkeys(pimgs))[:5])
 with open("sitemap.xml", "w", encoding="utf-8") as fh:
-    fh.write(f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{sm_items}</urlset>\n')
+    fh.write(f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n{sm_items}</urlset>\n')
 
 sm_sections = []
 for cat in live_categories:
@@ -779,8 +813,8 @@ sitemap_html = f"""<!DOCTYPE html>
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Full Product Catalog | Khyber Traders</title>
-<meta name="description" content="Complete list of wholesale veterinary products from Khyber Traders, Karachi — organized by category.">
+<title>All Veterinary Products &amp; Prices | Khyber Traders Karachi</title>
+<meta name="description" content="Every wholesale veterinary product at Khyber Traders, Karachi, by category: vaccines, dewormers, injections, feed supplements, shampoos and farm equipment.">
 <link rel="canonical" href="{BASE_URL}/sitemap.html">
 <link rel="icon" type="image/png" sizes="32x32" href="{BASE_URL}/images/favicon-32.png">
 <link rel="icon" type="image/png" sizes="64x64" href="{BASE_URL}/images/favicon-64.png">
