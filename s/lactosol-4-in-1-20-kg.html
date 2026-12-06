@@ -21,55 +21,55 @@
     <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://animalhealth.pk/"}, {"@type": "ListItem", "position": 2, "name": "Feed Premix & Minerals Mixture", "item": "https://animalhealth.pk/c/feed-premix-and-minerals-mixture.html"}, {"@type": "ListItem", "position": 3, "name": "Lactosol (4 in 1) 20 kg", "item": "https://animalhealth.pk/s/lactosol-4-in-1-20-kg.html"}]}</script>
     <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..100,800&family=Manrope:wght@400;700&display=swap" rel="stylesheet"><style>
 * { box-sizing: border-box; margin: 0; padding: 0; }
-body { font-family: 'Manrope', sans-serif; color: #1a1a1a; background: #F6F3EA; line-height: 1.6; }
+body { font-family: 'Manrope', sans-serif; color: #131313; background: #F6F3EA; line-height: 1.6; }
 a { color: inherit; text-decoration: none; }
 .header { background: #000000; padding: 18px 20px; display: flex; align-items: center; gap: 12px; }
 .header img { width: 36px; height: 36px; object-fit: contain; }
 .header .brand { font-family: 'Archivo', sans-serif; font-weight: 700; color: #fff; font-size: 18px; }
 .header .tag { color: #FFF200; font-size: 12px; text-transform: uppercase; letter-spacing: 1px; display: block; }
 .wrap { max-width: 760px; margin: 0 auto; padding: 24px 20px 60px; }
-.crumb { font-size: 12px; color: #6b7280; margin-bottom: 18px; }
+.crumb { font-size: 14px; color: #4B5563; margin-bottom: 18px; }
 .crumb a:hover { color: #131313; text-decoration: underline; }
-h1 { font-family: 'Archivo', sans-serif; font-stretch: 78%; text-wrap: balance; font-size: 28px; color: #131313; margin-bottom: 10px; line-height: 1.25; }
+.wrap h1 { font-family: 'Archivo', sans-serif; font-weight: 800; font-stretch: 78%; text-wrap: balance; font-size: 32px; color: #131313; margin-bottom: 10px; line-height: 1.25; }
 .price { font-family: 'Archivo', sans-serif; font-stretch: 78%; font-size: 26px; font-weight: 800; color: #131313; margin-bottom: 14px; }
-.stock-in { display: inline-block; background: #dcfce7; color: #166534; font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; padding: 4px 10px; margin-bottom: 16px; }
-.stock-out { display: inline-block; background: #fee2e2; color: #991b1b; font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; padding: 4px 10px; margin-bottom: 16px; }
-.product-img { width: 100%; max-width: 380px; display: block; background: #fff; border: 1px solid #e5e7eb; margin-bottom: 10px; }
+.stock-in { display: inline-block; background: #fff; color: #131313; border: 1px solid #E7E3D8; border-radius: 999px; font-size: 14px; font-weight: 700; padding: 4px 12px; margin-bottom: 16px; }
+.stock-out { display: inline-block; background: #fff; color: #B42318; border: 1px solid #B42318; border-radius: 999px; font-size: 14px; font-weight: 700; padding: 4px 12px; margin-bottom: 16px; }
+.product-img { width: 100%; max-width: 380px; display: block; background: #fff; border: 1px solid #E7E3D8; border-radius: 8px; margin-bottom: 10px; }
 #share-canvas { display: none; }
 .charts { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; margin-bottom: 24px; }
 .chart figcaption { font-family: 'Archivo', sans-serif; font-weight: 700; font-size: 15px; margin-bottom: 8px; }
-.chart img { width: 100%; height: auto; display: block; border: 1px solid #e5e7eb; margin-bottom: 10px; }
+.chart img { width: 100%; height: auto; display: block; border: 1px solid #E7E3D8; border-radius: 8px; margin-bottom: 10px; }
 .chart .btn { width: 100%; justify-content: center; }
 .thumbs { display: flex; gap: 8px; margin-bottom: 20px; flex-wrap: wrap; }
-.thumbs img { width: 64px; height: 64px; object-fit: cover; background: #fff; border: 2px solid #e5e7eb; cursor: pointer; transition: border-color 0.15s; }
+.thumbs img { width: 64px; height: 64px; object-fit: cover; background: #fff; border: 2px solid #E7E3D8; border-radius: 6px; cursor: pointer; transition: border-color 0.15s; }
 .thumbs img:hover { border-color: #FFF200; }
 .packs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
-.packs span { background: #131313; color: #fff; font-size: 12px; font-weight: 700; padding: 6px 14px; }
+.packs span { background: #131313; color: #fff; font-size: 14px; font-weight: 700; padding: 8px 14px; border-radius: 6px; }
 .desc { color: #374151; font-size: 15px; margin-bottom: 26px; white-space: pre-line; font-family: 'Manrope', sans-serif; }
 .cta { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 40px; }
-.btn { display: inline-flex; align-items: center; gap: 8px; padding: 13px 22px; font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 0 20px; font-size: 16px; font-weight: 700; border-radius: 6px; border: 1px solid transparent; }
 .btn-primary { background: #131313; color: #fff; }
 .btn-primary:hover { background: #000000; }
 .btn-wa { background: #15803D; color: #fff; }
 .btn-wa:hover { background: #166534; }
-.btn-outline { background: #fff; color: #131313; border: 1px solid #e5e7eb; }
-.btn-outline:hover { border-color: #131313; }
+.btn-outline { background: #fff; color: #131313; border: 1px solid #131313; }
+.btn-outline:hover { background: #F6F3EA; }
 .btn-loading { opacity: 0.6; pointer-events: none; }
 .pagenav { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
-.pagenav .btn { padding: 8px 14px; font-size: 12px; letter-spacing: 0.5px; }
+.pagenav .btn { min-height: 40px; padding: 0 14px; font-size: 14px; }
 .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 16px; margin: 24px 0 32px; }
-.card { background: #fff; border: 1px solid #e5e7eb; padding: 14px; display: block; }
+.card { background: #fff; border: 1px solid #E7E3D8; border-radius: 8px; padding: 14px; display: block; }
 .card:hover { border-color: #FFF200; }
 .card img { width: 100%; aspect-ratio: 1; object-fit: cover; margin-bottom: 10px; background: #F6F3EA; }
 .card h3 { font-family: 'Archivo', sans-serif; font-stretch: 78%; font-weight: 800; font-size: 17px; color: #131313; margin-bottom: 4px; line-height: 1.2; }
 .card .cprice { font-family: 'Archivo', sans-serif; font-stretch: 78%; font-size: 16px; font-weight: 800; color: #131313; }
-.footer { text-align: center; padding: 30px 20px 96px; color: #9ca3af; font-size: 12px; }
+.footer { text-align: center; padding: 30px 20px 96px; color: #4B5563; font-size: 14px; }
 .footer a { color: #131313; }
 ul.smlist { list-style: none; margin: 8px 0 26px; }
-ul.smlist li { padding: 6px 0; border-bottom: 1px solid #e5e7eb; font-size: 14px; }
+ul.smlist li { padding: 8px 0; border-bottom: 1px solid #E7E3D8; font-size: 15px; }
 ul.smlist li a:hover { color: #131313; }
 h2.smcat a { font-family:'Archivo',sans-serif; font-size: 20px; color: #131313; }
-.related { border-top: 1px solid #e5e7eb; padding-top: 22px; margin-bottom: 30px; }
+.related { border-top: 1px solid #E7E3D8; padding-top: 22px; margin-bottom: 30px; }
 .related h2 { font-family: 'Archivo', sans-serif; font-stretch: 78%; font-weight: 800; font-size: 24px; color: #131313; margin-bottom: 12px; }
 .rel-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
 @media (min-width: 640px) { .rel-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
@@ -89,8 +89,8 @@ h2.smcat a { font-family:'Archivo',sans-serif; font-size: 20px; color: #131313; 
 #cart-items-list::-webkit-scrollbar-track { background: #F6F3EA; border-radius: 3px; }
 #cart-items-list::-webkit-scrollbar-thumb { background: #131313; border-radius: 3px; }
 .line-clamp-2 { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; white-space: normal; }
-.pack-btn { background: #fff; border: 2px solid #e5e7eb; color: #131313; font-size: 12px; font-weight: 700; padding: 8px 16px; cursor: pointer; font-family: 'Manrope', sans-serif; }
-.pack-btn.active { border-color: #131313; background: #131313; color: #fff; }
+.pack-btn { background: #fff; border: 1px solid #9CA3AF; border-radius: 6px; color: #131313; font-size: 15px; font-weight: 700; padding: 10px 14px; cursor: pointer; font-family: 'Manrope', sans-serif; }
+.pack-btn.active { border: 2px solid #131313; background: #F6F3EA; color: #131313; padding: 9px 13px; }
 </style>
     </head>
     <body>
@@ -101,7 +101,7 @@ h2.smcat a { font-family:'Archivo',sans-serif; font-size: 20px; color: #131313; 
 </a>
 <button id="cart-btn" onclick="openCart()" aria-label="View order list" style="position:relative;background:none;border:none;color:#FFF200;font-size:20px;cursor:pointer;padding:6px">
 <i class="fas fa-shopping-cart"></i>
-<span id="cart-badge" class="hidden" style="position:absolute;top:-2px;right:-2px;background:#FFF200;color:#131313;font-size:10px;font-weight:700;border-radius:9999px;width:16px;height:16px;display:flex;align-items:center;justify-content:center;line-height:1"></span>
+<span id="cart-badge" class="hidden" style="position:absolute;top:-2px;right:-2px;background:#FFF200;color:#131313;font-size:12px;font-weight:700;border-radius:9999px;min-width:18px;height:18px;padding:0 3px;display:flex;align-items:center;justify-content:center;line-height:1"></span>
 </button>
 </div>
     <div class="wrap">
@@ -113,7 +113,7 @@ h2.smcat a { font-family:'Archivo',sans-serif; font-size: 20px; color: #131313; 
     <img class="product-img" id="main-img" src="https://res.cloudinary.com/dkay9chpe/image/upload/w_700,q_auto,f_auto,c_limit/v1790861194/khybertraders/products/ifdspvt77wfibmjoynvb.jpg" alt="Lactosol (4 in 1) 20 kg — Feed Premix &amp; Minerals Mixture | Khyber Traders" loading="lazy"><div class="thumbs"><img src="https://res.cloudinary.com/dkay9chpe/image/upload/w_150,q_auto,f_auto,c_limit/v1790861194/khybertraders/products/ifdspvt77wfibmjoynvb.jpg" data-full="https://res.cloudinary.com/dkay9chpe/image/upload/w_700,q_auto,f_auto,c_limit/v1790861194/khybertraders/products/ifdspvt77wfibmjoynvb.jpg" alt="Lactosol (4 in 1) 20 kg — Feed Premix &amp; Minerals Mixture | Khyber Traders" loading="lazy" onclick="document.getElementById('main-img').src=this.dataset.full"><img src="https://res.cloudinary.com/dkay9chpe/image/upload/w_150,q_auto,f_auto,c_limit/v1790861194/khybertraders/products/kgllcpjq6liplpviyuay.jpg" data-full="https://res.cloudinary.com/dkay9chpe/image/upload/w_700,q_auto,f_auto,c_limit/v1790861194/khybertraders/products/kgllcpjq6liplpviyuay.jpg" alt="Lactosol (4 in 1) 20 kg — Feed Premix &amp; Minerals Mixture | Khyber Traders" loading="lazy" onclick="document.getElementById('main-img').src=this.dataset.full"><img src="https://res.cloudinary.com/dkay9chpe/image/upload/w_150,q_auto,f_auto,c_limit/v1790860379/khybertraders/products/ejjg2zycygcj1sea9ya0.jpg" data-full="https://res.cloudinary.com/dkay9chpe/image/upload/w_700,q_auto,f_auto,c_limit/v1790860379/khybertraders/products/ejjg2zycygcj1sea9ya0.jpg" alt="Lactosol (4 in 1) 20 kg — Feed Premix &amp; Minerals Mixture | Khyber Traders" loading="lazy" onclick="document.getElementById('main-img').src=this.dataset.full"></div>
     <h1>Lactosol (4 in 1) 20 kg</h1>
     <div class="price">Rs. 12,500</div>
-    <span class="stock-in">In Stock</span>
+    <span class="stock-in">In stock</span>
     <p class="desc">LACTO SOL Health &amp; Milk Booster | 4-in-1 Formula
 20 KG Bag
 Vitamins Minerals DCP + Calcium Bypass Fat
@@ -124,7 +124,7 @@ Better farm profits
 
 Suitable for: Cattle • Buffalo • Sheep • Goats • Calves</p>
     <div class="cta">
-    <button type="button" class="btn btn-primary" onclick="window.addToCart(&quot;Lactosol (4 in 1) 20 kg&quot;, window.__SELECTED_PACK__)"><i class="fas fa-plus"></i> Add to Order</button><button type="button" class="btn btn-wa" onclick="window.checkoutProduct(&quot;Lactosol (4 in 1) 20 kg&quot;, window.__SELECTED_PACK__)"><i class="fab fa-whatsapp"></i> Checkout Now</button><button type="button" class="btn btn-outline" onclick="window.inquireProduct(&quot;Lactosol (4 in 1) 20 kg&quot;,&quot;feed premix &amp; minerals mixture&quot;,&quot;https://animalhealth.pk/s/lactosol-4-in-1-20-kg.html&quot;)"><i class="fas fa-circle-question"></i> Ask a Question</button><button type="button" class="btn btn-outline" onclick="shareProductNative(event,&quot;Lactosol (4 in 1) 20 kg&quot;)"><i class="fas fa-share-alt"></i> Share</button>
+    <button type="button" class="btn btn-primary" onclick="window.addToCart(&quot;Lactosol (4 in 1) 20 kg&quot;, window.__SELECTED_PACK__)"><i class="fas fa-plus"></i> Add to order</button><button type="button" class="btn btn-wa" onclick="window.checkoutProduct(&quot;Lactosol (4 in 1) 20 kg&quot;, window.__SELECTED_PACK__)"><i class="fab fa-whatsapp"></i> Order now on WhatsApp</button><button type="button" class="btn btn-outline" onclick="window.inquireProduct(&quot;Lactosol (4 in 1) 20 kg&quot;,&quot;feed premix &amp; minerals mixture&quot;,&quot;https://animalhealth.pk/s/lactosol-4-in-1-20-kg.html&quot;)"><i class="fas fa-circle-question"></i> Ask a question</button><button type="button" class="btn btn-outline" onclick="shareProductNative(event,&quot;Lactosol (4 in 1) 20 kg&quot;)"><i class="fas fa-share-nodes"></i> Share</button>
     </div>
     <section class="related"><h2>More in Feed Premix &amp; Minerals Mixture</h2><div class="rel-grid"><a class="card" href="https://animalhealth.pk/s/power-v-mix-5kg.html"><img src="https://animalhealth.pk/images/Power%20V%20Mix%205kg.png" alt="Power V Mix 5kg" loading="lazy"><h3>Power V Mix 5kg</h3><div class="cprice">Rs. 3,500</div></a><a class="card" href="https://animalhealth.pk/s/heavy-gold-5-in-1-powder-20kg.html"><img src="https://animalhealth.pk/images/heavygold.jpeg" alt="HEAVY GOLD 5 in 1 Powder 20kg" loading="lazy"><h3>HEAVY GOLD 5 in 1 Powder 20kg</h3><div class="cprice">Rs. 14,500</div></a><a class="card" href="https://animalhealth.pk/s/mega-v-mix-25kg-turkey.html"><img src="https://animalhealth.pk/images/Mega%20V%20Mix%20Post.jpeg" alt="Mega V Mix 25kg Turkey" loading="lazy"><h3>Mega V Mix 25kg Turkey</h3><div class="cprice">Rs. 13,500</div></a><a class="card" href="https://animalhealth.pk/s/fatty-vit-6-in-1-powder-20kg.html"><img src="https://animalhealth.pk/images/FattyVit.JPG" alt="FATTY VIT 6 IN 1 Powder 20kg" loading="lazy"><h3>FATTY VIT 6 IN 1 Powder 20kg</h3><div class="cprice">Rs. 13,000</div></a></div><a class="rel-all" href="https://animalhealth.pk/c/feed-premix-and-minerals-mixture.html">See all 5 in Feed Premix &amp; Minerals Mixture &rarr;</a></section>
     </div>
@@ -132,38 +132,9 @@ Suitable for: Cattle • Buffalo • Sheep • Goats • Calves</p>
 <p>Khyber Traders &middot; Katchi Gali, Karachi &middot; <a href="tel:+923352999006">0335 2999006</a> &middot; <a href="tel:+923102999262">0310-2999262</a></p>
 <p style="margin-top:6px"><a href="https://animalhealth.pk/">Home</a> &middot; <a href="https://animalhealth.pk/sitemap.html">Full Catalog</a> &middot; <a href="https://animalhealth.pk/policy.html">Returns &amp; Delivery Policy</a></p>
 </div>
-    <div id="cart-toast" class="hidden fixed bottom-28 left-1/2 -translate-x-1/2 z-[300] bg-brand-dark text-white text-xs font-bold px-4 py-2.5 shadow-xl pointer-events-none max-w-xs text-center"></div>
+    <div id="cart-toast" class="hidden fixed bottom-28 left-1/2 -translate-x-1/2 z-[300] bg-brand-dark text-white text-sm font-bold px-4 py-3 rounded-md shadow-xl pointer-events-none max-w-xs text-center"></div>
 <div id="cart-overlay" class="hidden fixed inset-0 bg-black/60 z-[250]" onclick="closeCart()"></div>
-<div id="cart-drawer" class="fixed top-0 right-0 h-full w-full max-w-sm bg-white z-[260] shadow-2xl flex flex-col">
-    <div class="flex items-center justify-between px-5 py-4 bg-brand-dark text-white flex-shrink-0">
-        <div class="flex items-center gap-2">
-            <i class="fas fa-shopping-cart text-brand-gold"></i>
-            <span class="font-bold text-sm uppercase tracking-widest">Your Order List</span>
-        </div>
-        <button onclick="closeCart()" class="text-gray-400 hover:text-white text-2xl leading-none">&times;</button>
-    </div>
-    <div id="cart-empty-state" class="flex-1 flex flex-col items-center justify-center text-gray-400 p-8">
-        <i class="fas fa-shopping-cart text-5xl mb-4 text-gray-200"></i>
-        <p class="font-bold text-gray-700 mb-1">Your order list is empty</p>
-        <p class="text-xs text-center">Browse products and tap <strong>Add to Order</strong> to build your order</p>
-    </div>
-    <div id="cart-filled" class="hidden flex-1 flex flex-col overflow-hidden">
-        <div class="relative flex-1 overflow-hidden">
-            <div id="cart-items-list" class="h-full overflow-y-scroll px-4 py-3 space-y-2"></div>
-            <div id="cart-scroll-fade" class="pointer-events-none absolute bottom-0 left-0 right-0 h-10 transition-opacity duration-200" style="background:linear-gradient(to top,#fff 20%,transparent)"></div>
-        </div>
-        <div class="px-4 pb-5 pt-3 flex-shrink-0 bg-white border-t space-y-2">
-            <button onclick="openCheckout()"
-                class="w-full bg-brand-maroon hover:bg-brand-dark text-white font-bold py-3.5 text-sm uppercase tracking-widest flex items-center justify-center gap-2 transition shadow-md">
-                Review Order &amp; Checkout <i class="fas fa-arrow-right text-xs"></i>
-            </button>
-            <button onclick="clearCart()"
-                class="w-full text-[10px] text-gray-500 hover:text-red-500 transition py-1 uppercase tracking-widest">
-                Clear all items
-            </button>
-        </div>
-    </div>
-</div>
+<div id="cart-drawer" class="fixed top-0 right-0 h-full w-full max-w-sm bg-white z-[260] shadow-2xl flex flex-col"></div><!-- built by ensureCartShell() in assets/cart.js -->
 <!-- Checkout screen: built by openCheckout() in assets/cart.js (shared with the homepage). -->
 <div id="checkout-screen" class="hidden fixed inset-0 bg-[#F6F3EA] z-[280] flex flex-col" role="dialog" aria-modal="true" aria-label="Checkout"></div>
     <canvas id="share-canvas"></canvas>
