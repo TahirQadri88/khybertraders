@@ -189,3 +189,33 @@ class TestFmtPrice:
         for raw in ["Rs 500", "Rs. 10000", "@235 (Rs 9400)", "2000"]:
             once = fmt_price(raw)
             assert fmt_price(once) == once
+
+
+class TestSeoText:
+    def test_product_title_uses_price_in_pakistan(self):
+        from pagegen_helpers import seo_product_title
+        assert seo_product_title("Punch 1000ml") == "Punch 1000ml Price in Pakistan | Khyber Traders"
+        assert "Free Download" in seo_product_title("Vaccine chart", is_resource=True)
+
+    def test_price_text(self):
+        from pagegen_helpers import price_text
+        assert price_text("Rs. 14,500", []) == "Rs. 14,500"
+        assert price_text("", [{"price": "Rs. 2,500"}, {"price": "Rs. 1,500"}]) == "from Rs. 1,500"
+        assert price_text("", [{"price": "Rs. 3,000"}, {"price": "Rs. 3,000"}]) == "Rs. 3,000"
+        assert price_text("Contact for price", []) == ""
+
+    def test_descriptions_fit_and_keep_urdu(self):
+        from pagegen_helpers import seo_product_desc, seo_category_desc, cat_urdu
+        ur = cat_urdu("vaccines")
+        assert ur
+        d = seo_product_desc("Aftodoll 50ml (FMD Vaccine) Turkey", "Rs. 7,500", "x" * 300, ur)
+        assert len(d) <= 158 and ur in d and "Rs. 7,500" in d
+        c = seo_category_desc("Vaccines", "y" * 300, 11, ur)
+        assert len(c) <= 158 and ur in c and c.startswith("11 products")
+
+    def test_unknown_category_has_no_urdu_line(self):
+        # A category added in the admin panel later simply gets no Urdu line
+        # (never a failed sync); add its name to CATEGORY_URDU when convenient.
+        from pagegen_helpers import cat_urdu, CATEGORY_URDU
+        assert cat_urdu("a brand new category") == ""
+        assert all(k == k.strip().lower() and v for k, v in CATEGORY_URDU.items())

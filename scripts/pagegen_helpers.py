@@ -127,7 +127,7 @@ def icon_for(cat):
 # PACK_PHOTOS in index.html (checked by test_js_python_parity.py).
 PACK_PHOTOS = {
     'dilphes-hs-vaccine-100ml-spain-': 'packs/dilphes-hs-vaccine-100ml-spain-.jpg',
-    'heavy-gold-5-in-1-powder-20kg': 'packs/heavy-gold-5-in-1-powder-20kg.jpg',
+    'heavy-gold-5-in-1-powder-20kg': 'packs/heavy-gold-5-in-1-powder-20kg-studio.jpg',
     'ivermectin-sg-100ml': 'packs/ivermectin-sg-100ml.jpg',
     'ivomec-merialboehringer-brazil-500-ml': 'packs/ivomec-merialboehringer-brazil-500-ml.jpg',
     'power-v-mix-5kg': 'packs/power-v-mix-5kg.jpg',
@@ -165,3 +165,66 @@ def charts_html(slug, base_url):
             '</figure>')
     out.append('</div>')
     return "".join(out)
+
+
+# ── SEO (Dec 2026) ────────────────────────────────────────────────────
+# Urdu names for each category, shown on category and product pages and
+# used in their descriptions, so searches typed in Urdu can find them.
+# Plain trade terms only, no claims. Categories not listed get no Urdu line.
+CATEGORY_URDU = {
+    'anti-lice shampoo for cattle': 'مویشیوں کے لیے جوئیں مار شیمپو',
+    'butter milk for fattening cattle': 'جانوروں کے لیے دودھ کا پاؤڈر',
+    'dewromer drenches': 'پیٹ کے کیڑوں کی دوا',
+    'drench guns and drencher syringes': 'دوا پلانے والی ڈرینچ گن اور سرنج',
+    'ear tags for cattle & goats': 'جانوروں کے کان کے ٹیگ',
+    'feed premix & minerals mixture': 'ونڈا، منرل اور وٹامن مکسچر',
+    'feeders and nipples': 'بچھڑوں کے فیڈر اور نپل',
+    'gripe water': 'جانوروں کا گرائپ واٹر',
+    'ivomec & other skin inj.': 'آئیوومیک اور دیگر انجیکشن',
+    'liver tonic / growth promoter / digestive support': 'جگر کا ٹانک اور ہاضمے کی دوا',
+    'steel needles and reusable injectors for vet use': 'جانوروں کی سوئیاں اور انجیکٹر',
+    'toxin binders': 'ٹاکسن بائنڈر',
+    'vaccines': 'جانوروں کی ویکسین',
+}
+
+def cat_urdu(cat):
+    return CATEGORY_URDU.get((cat or '').strip().lower(), '')
+
+def price_text(price_display, pack_sizes):
+    """The price phrase for titles and descriptions: one price, or "from"
+    the lowest pack price. '' when nothing has a number."""
+    nums = []
+    for ps in pack_sizes or []:
+        n = parse_price_num(ps.get('price', ''))
+        if n: nums.append(int(n.replace(',', '')))
+    if nums:
+        lo = min(nums)
+        return (f"from Rs. {lo:,}" if len(set(nums)) > 1 else f"Rs. {lo:,}")
+    n = parse_price_num(price_display or '')
+    return f"Rs. {int(n.replace(',', '')):,}" if n else ''
+
+def seo_product_title(name, is_resource=False):
+    # Pakistanis search "<product> price in Pakistan"; lead with that.
+    if is_resource:
+        return f"{name} | Free Download | Khyber Traders"
+    return f"{name} Price in Pakistan | Khyber Traders"
+
+def seo_product_desc(name, price, desc_line, urdu='', is_resource=False):
+    if is_resource:
+        text = f"{name}: free download from Khyber Traders, Karachi."
+    else:
+        text = f"{name}" + (f" wholesale price {price}." if price else " at wholesale price.")
+        if urdu: text += f" {urdu}."
+        text += " Order on WhatsApp from Khyber Traders, Karachi."
+        if desc_line: text += f" {desc_line}."
+        return truncate_meta(text)
+    if urdu: text += f" {urdu}"
+    return truncate_meta(text)
+
+def seo_category_title(cat_name):
+    return f"{cat_name}: Wholesale Price in Pakistan | Khyber Traders"
+
+def seo_category_desc(cat_name, intro, count, urdu=''):
+    lead = intro or f"Wholesale {cat_name.lower()} for livestock farms."
+    text = f"{count} products" + (f" ({urdu})" if urdu else "") + f". {lead}"
+    return truncate_meta(text)
