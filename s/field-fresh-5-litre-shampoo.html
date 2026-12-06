@@ -135,7 +135,7 @@ h2.smcat a { font-family:'Archivo',sans-serif; font-size: 20px; color: #131313; 
     <script src="https://animalhealth.pk/assets/cart.js"></script>
     <script>
     window.__PRODUCT__ = {"name": "Field Fresh 5 Litre Shampoo", "category": "anti-lice shampoo for cattle", "desc": "5 Litre Can of Premium Quality Anti Lice and Clean Skin Shampoo for Cattle", "packSizes": [], "priceDisplay": "Rs. 3,500", "images": ["https://res.cloudinary.com/dkay9chpe/image/upload/v1783175669/khybertraders/products/istwjj52ldshbxcnqbyj.jpg", "https://animalhealth.pk/images/fieldfresh.jpeg"], "inStock": true, "minQty": 3, "isResource": false};
-    window.__SELECTED_PACK__ = (window.__PRODUCT__.packSizes && window.__PRODUCT__.packSizes.length) ? window.__PRODUCT__.packSizes[0] : null;
+    window.__SELECTED_PACK__ = (window.__PRODUCT__.packSizes && window.__PRODUCT__.packSizes.length === 1) ? window.__PRODUCT__.packSizes[0] : null;  // several sizes: the customer picks one
     function selectOrderPack(idx) {
         window.__SELECTED_PACK__ = window.__PRODUCT__.packSizes[idx];
         document.querySelectorAll('.pack-btn').forEach(function(btn, i) {

@@ -141,7 +141,7 @@ For making your Cattle
     <script src="https://animalhealth.pk/assets/cart.js"></script>
     <script>
     window.__PRODUCT__ = {"name": "Farm Fresh Lite 400ml (Small)", "category": "anti-lice shampoo for cattle", "desc": "Farm Fresh Lite Small Pack 400ml\n\nFor making your Cattle\n- Clean\n- ⁠Healthy\n- ⁠Shiny\n- ⁠Lice Free", "packSizes": [], "priceDisplay": "Rs. 500", "images": ["https://res.cloudinary.com/dkay9chpe/image/upload/v1783175101/khybertraders/products/tbmkio4ixzufldcgduhs.jpg"], "inStock": false, "minQty": 12, "isResource": false};
-    window.__SELECTED_PACK__ = (window.__PRODUCT__.packSizes && window.__PRODUCT__.packSizes.length) ? window.__PRODUCT__.packSizes[0] : null;
+    window.__SELECTED_PACK__ = (window.__PRODUCT__.packSizes && window.__PRODUCT__.packSizes.length === 1) ? window.__PRODUCT__.packSizes[0] : null;  // several sizes: the customer picks one
     function selectOrderPack(idx) {
         window.__SELECTED_PACK__ = window.__PRODUCT__.packSizes[idx];
         document.querySelectorAll('.pack-btn').forEach(function(btn, i) {

@@ -144,7 +144,7 @@ All Items in a single bag</p>
     <script src="https://animalhealth.pk/assets/cart.js"></script>
     <script>
     window.__PRODUCT__ = {"name": "HEAVY GOLD 5 in 1 Powder 20kg", "category": "feed premix & minerals mixture", "desc": "*Heavy Gold 20kg*\n\nPowerful Combination of\n1. Vitamins\n2. ⁠Minerals\n3. ⁠DCP\n4. ⁠Yeast &\n5. ByPass fat\n\nAll Items in a single bag", "packSizes": [], "priceDisplay": "Rs. 14,500", "images": ["https://animalhealth.pk/images/packs/heavy-gold-5-in-1-powder-20kg.jpg", "https://animalhealth.pk/images/heavygold.jpeg"], "inStock": true, "minQty": 1, "isResource": false};
-    window.__SELECTED_PACK__ = (window.__PRODUCT__.packSizes && window.__PRODUCT__.packSizes.length) ? window.__PRODUCT__.packSizes[0] : null;
+    window.__SELECTED_PACK__ = (window.__PRODUCT__.packSizes && window.__PRODUCT__.packSizes.length === 1) ? window.__PRODUCT__.packSizes[0] : null;  // several sizes: the customer picks one
     function selectOrderPack(idx) {
         window.__SELECTED_PACK__ = window.__PRODUCT__.packSizes[idx];
         document.querySelectorAll('.pack-btn').forEach(function(btn, i) {

@@ -145,7 +145,7 @@ Keep your herd healthy! #Vaccinate_Your_Herd</p>
     <script src="https://animalhealth.pk/assets/cart.js"></script>
     <script>
     window.__PRODUCT__ = {"name": "Dilphes (HS Vaccine) 100ml Spain 🇪🇸", "category": "vaccines", "desc": "Protect your livestock with Dilphes HS vaccine!\nGuard against Haemorrhagic Septicaemia (H.S) & respiratory diseases in cattle, sheep, & goats.\n\n2cc for Cows and Buffalos\n1cc for Sheep & Goats\nRepeat every 6-12 months\nSubcutaneously (SC)\n\nPacking: 100ml vial\n\nKeep your herd healthy! #Vaccinate_Your_Herd", "packSizes": [], "priceDisplay": "Rs. 7,500", "images": ["https://animalhealth.pk/images/packs/dilphes-hs-vaccine-100ml-spain-.jpg", "https://res.cloudinary.com/dkay9chpe/image/upload/v1791465401/khybertraders/products/njb21cqwqvshgohymx7j.jpg", "https://res.cloudinary.com/dkay9chpe/image/upload/v1791465501/khybertraders/products/rqehvuqylgbtvh7kes9w.jpg"], "inStock": true, "minQty": 1, "isResource": false};
-    window.__SELECTED_PACK__ = (window.__PRODUCT__.packSizes && window.__PRODUCT__.packSizes.length) ? window.__PRODUCT__.packSizes[0] : null;
+    window.__SELECTED_PACK__ = (window.__PRODUCT__.packSizes && window.__PRODUCT__.packSizes.length === 1) ? window.__PRODUCT__.packSizes[0] : null;  // several sizes: the customer picks one
     function selectOrderPack(idx) {
         window.__SELECTED_PACK__ = window.__PRODUCT__.packSizes[idx];
         document.querySelectorAll('.pack-btn').forEach(function(btn, i) {
