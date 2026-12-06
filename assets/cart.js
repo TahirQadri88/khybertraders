@@ -151,7 +151,71 @@ async function fetchSettings() {
     } catch (e) { /* settings not yet configured — silent */ }
 }
 
+// ── Shared UI style (new brand style, Dec 2026) ─────────────────────────
+// Buttons in normal case on rounded corners, narrow Archivo headings, cream
+// and stone neutrals. Used by the homepage, product pages, the order list,
+// the product popup and checkout, so every screen speaks the same style.
+(function ktUiStyles() {
+    if (document.getElementById('kt-ui-style')) return;
+    const st = document.createElement('style'); st.id = 'kt-ui-style';
+    st.textContent = `.kt-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 18px;border-radius:6px;border:1px solid transparent;font:700 16px/1.2 Manrope,sans-serif;text-transform:none;letter-spacing:0;text-decoration:none;cursor:pointer;transition:background-color .15s,color .15s,border-color .15s}
+.kt-btn-sm{min-height:42px;font-size:15px;padding:0 14px}
+.kt-btn-block{display:flex;width:100%}
+.kt-btn-dark{background:#131313;color:#fff}.kt-btn-dark:hover{background:#000}
+.kt-btn-wa{background:#15803D;color:#fff}.kt-btn-wa:hover{background:#166534}
+.kt-btn-yellow{background:#FFF200;color:#131313}.kt-btn-yellow:hover{background:#131313;color:#FFF200}
+.kt-btn-line{background:#fff;color:#131313;border-color:#131313}.kt-btn-line:hover{background:#F6F3EA}
+.kt-h{font-family:Archivo,Manrope,sans-serif;font-stretch:78%;font-weight:800;line-height:1.1;color:#131313}
+.kt-note{background:#F6F3EA;border-left:4px solid #131313;padding:10px 12px;font:400 15px/1.45 Manrope,sans-serif;color:#131313;border-radius:4px}
+.kt-meta{font:400 14px/1.4 Manrope,sans-serif;color:#4B5563}
+#cart-drawer{background:#fff}
+.kt-cart-row{display:flex;align-items:center;gap:10px;background:#fff;border:1px solid #E7E3D8;border-radius:8px;padding:10px}
+.kt-cart-qty{width:36px;height:36px;border-radius:6px;background:#F6F3EA;color:#131313;font:700 18px/1 Manrope,sans-serif;display:flex;align-items:center;justify-content:center}
+.kt-cart-qty:hover{background:#131313;color:#fff}
+.kt-size{min-width:120px;padding:10px 12px;border:1px solid #9CA3AF;border-radius:6px;background:#fff;text-align:left;font:700 15px/1.3 Manrope,sans-serif;color:#131313;cursor:pointer}
+.kt-size span{display:block;font-weight:400;font-size:14px;color:#4B5563}
+.kt-size:hover{border-color:#131313}
+.kt-size.selected{border:2px solid #131313;background:#F6F3EA;padding:9px 11px}`;
+    document.head.appendChild(st);
+})();
+
+// The order list drawer, built here for every page (the homepage and the
+// product pages used to keep separate hand-written copies).
+function ensureCartShell() {
+    const drawer = document.getElementById('cart-drawer');
+    if (!drawer || drawer.dataset.ktShell) return;
+    drawer.dataset.ktShell = '1';
+    drawer.setAttribute('role', 'dialog'); drawer.setAttribute('aria-modal', 'true'); drawer.setAttribute('aria-label', 'Your order');
+    drawer.innerHTML = `
+    <div class="flex items-center justify-between px-4 py-3 bg-brand-dark text-white flex-shrink-0">
+        <div class="flex items-center gap-3"><i class="fas fa-cart-shopping text-brand-gold"></i><span class="kt-h" style="font-size:22px;color:#fff">Your order</span></div>
+        <button type="button" onclick="closeCart()" aria-label="Close order list" class="w-10 h-10 flex items-center justify-center text-2xl text-white">&times;</button>
+    </div>
+    <div id="cart-empty-state" class="flex-1 flex flex-col items-center justify-center p-8 text-center">
+        <div class="w-16 h-16 rounded-full bg-[#F6F3EA] flex items-center justify-center text-2xl text-brand-dark"><i class="fas fa-cart-shopping"></i></div>
+        <p class="kt-h mt-4" style="font-size:24px">Your order is empty</p>
+        <p class="kt-meta mt-1">Browse products and tap <strong class="text-brand-dark">Add</strong> to build your order.</p>
+        <button type="button" onclick="closeCart(); var s=document.getElementById('products'); if(s) s.scrollIntoView({behavior:'smooth'}); else location.href='/#products';" class="kt-btn kt-btn-dark mt-5">Browse products</button>
+    </div>
+    <div id="cart-filled" class="hidden flex-1 flex flex-col overflow-hidden">
+        <div class="relative flex-1 overflow-hidden">
+            <div id="cart-items-list" class="h-full overflow-y-scroll px-4 py-3 space-y-2"></div>
+            <div id="cart-scroll-fade" class="pointer-events-none absolute bottom-0 left-0 right-0 h-10 transition-opacity duration-200" style="background:linear-gradient(to top,#fff 20%,transparent)"></div>
+        </div>
+        <div class="px-4 pb-5 pt-3 flex-shrink-0 bg-white border-t border-[#E7E3D8] space-y-1">
+            <button type="button" onclick="openCheckout()" class="kt-btn kt-btn-dark kt-btn-block">Review order &amp; checkout <i class="fas fa-arrow-right text-sm"></i></button>
+            <button type="button" onclick="clearCart()" class="w-full py-2 text-sm text-[#4B5563] hover:text-[#B42318] underline underline-offset-4">Clear all items</button>
+        </div>
+    </div>`;
+    if (!document.getElementById('cart-toast')) {
+        const t = document.createElement('div'); t.id = 'cart-toast';
+        t.className = 'hidden fixed bottom-28 left-1/2 -translate-x-1/2 z-[300] bg-brand-dark text-white text-sm font-bold px-4 py-3 rounded-md shadow-xl pointer-events-none max-w-xs text-center';
+        document.body.appendChild(t);
+    }
+}
+
 function openCart() {
+    ensureCartShell();
     document.getElementById('cart-overlay').classList.remove('hidden');
     document.getElementById('cart-drawer').classList.add('open');
     renderCart();
@@ -240,6 +304,7 @@ function updateCartScrollFade() {
     fade.style.opacity = (canScroll && !atBottom) ? '1' : '0';
 }
 function renderCart() {
+    ensureCartShell();
     const filled = document.getElementById('cart-filled');
     const empty  = document.getElementById('cart-empty-state');
     const list   = document.getElementById('cart-items-list');
@@ -251,23 +316,25 @@ function renderCart() {
         const unitPrice = parsePrice(item.priceDisplay);
         if (unitPrice !== null) totalAmt += unitPrice * item.qty;
         else allPriced = false;
-        return `<div class="flex items-center gap-2 bg-gray-50 border border-gray-100 p-2">
-            ${item.image ? `<img src="${cldOptimize(item.image,150)}" class="w-12 h-12 object-cover flex-shrink-0 border border-gray-200">` : '<div class="w-12 h-12 bg-gray-200 flex-shrink-0 flex items-center justify-center"><i class="fas fa-box-open text-gray-300 text-sm"></i></div>'}
+        return `<div class="kt-cart-row">
+            ${item.image ? `<img src="${cldOptimize(item.image,150)}" alt="" class="w-14 h-14 object-contain bg-white rounded-md border border-[#E7E3D8] flex-shrink-0">` : '<div class="w-14 h-14 rounded-md bg-[#F6F3EA] flex-shrink-0 flex items-center justify-center"><i class="fas fa-box-open text-[#4B5563]"></i></div>'}
             <div class="flex-1 min-w-0">
-                <div class="font-bold text-brand-dark text-xs leading-tight line-clamp-2">${stripEmoji(item.name)}</div>
-                ${item.packSize ? '<div class="text-xs text-gray-600 font-bold mt-0.5">' + item.packSize.size + '</div>' : '<div class="text-xs text-gray-600 mt-0.5">' + catTitle(item.category) + '</div>'}
-                ${item.priceDisplay ? '<div class="text-xs font-bold text-brand-maroon">' + item.priceDisplay + (item.qty > 1 ? ' ×' + item.qty : '') + '</div>' : ''}
-                ${(item.minQty || 1) > 1 ? '<div class="text-xs text-gray-700 mt-0.5">Minimum ' + item.minQty + ' units</div>' : ''}
+                <div class="font-bold text-brand-dark text-sm leading-snug line-clamp-2">${ktEsc(stripEmoji(item.name))}</div>
+                <div class="kt-meta">${item.packSize ? ktEsc(item.packSize.size) : ktEsc(catTitle(item.category))}</div>
+                ${item.priceDisplay ? '<div class="text-sm font-bold text-brand-dark">' + ktEsc(item.priceDisplay) + (item.qty > 1 ? ' × ' + item.qty : '') + '</div>' : ''}
+                ${(item.minQty || 1) > 1 ? '<div class="kt-meta">Minimum ' + item.minQty + ' units</div>' : ''}
             </div>
-            <div class="flex items-center gap-0.5 flex-shrink-0">
-                <button onclick="window.updateCartQty(${idx},${item.qty-1})" class="w-7 h-7 bg-gray-200 hover:bg-brand-maroon hover:text-white font-bold text-sm flex items-center justify-center transition">−</button>
-                <span class="w-6 text-center text-xs font-bold">${item.qty}</span>
-                <button onclick="window.updateCartQty(${idx},${item.qty+1})" class="w-7 h-7 bg-gray-200 hover:bg-brand-maroon hover:text-white font-bold text-sm flex items-center justify-center transition">+</button>
-                <button onclick="window.removeFromCart(${idx})" class="w-7 h-7 text-gray-300 hover:text-red-500 text-sm flex items-center justify-center transition ml-0.5"><i class="fas fa-trash-alt"></i></button>
+            <div class="flex flex-col items-end gap-1.5 flex-shrink-0">
+                <div class="flex items-center gap-1">
+                    <button type="button" aria-label="One less" onclick="window.updateCartQty(${idx},${item.qty-1})" class="kt-cart-qty">−</button>
+                    <span class="w-7 text-center text-sm font-bold">${item.qty}</span>
+                    <button type="button" aria-label="One more" onclick="window.updateCartQty(${idx},${item.qty+1})" class="kt-cart-qty">+</button>
+                </div>
+                <button type="button" aria-label="Remove ${ktEsc(stripEmoji(item.name))}" onclick="window.removeFromCart(${idx})" class="text-sm text-[#4B5563] hover:text-[#B42318] underline underline-offset-4">Remove</button>
             </div>
         </div>`;
-    }).join('') + (cart.length > 0 ? `<div class="flex justify-between items-center border-t border-dashed border-gray-300 pt-2 mt-1 px-1">
-            <span class="text-xs font-bold text-gray-700 uppercase tracking-widest">Estimated Total</span>
+    }).join('') + (cart.length > 0 ? `<div class="flex justify-between items-center border-t border-dashed border-[#E7E3D8] pt-3 mt-1 px-1">
+            <span class="text-sm font-bold text-brand-dark">Estimated total</span>
             <span class="text-brand-maroon" style="font-family:Archivo,sans-serif;font-stretch:78%;font-weight:800;font-size:18px;line-height:1">${totalAmt > 0 ? (allPriced ? formatPKR(totalAmt) : '~ ' + formatPKR(totalAmt) + '+') : '—'}</span>
         </div>` : '');
     setTimeout(updateCartScrollFade, 0);
@@ -673,5 +740,9 @@ updateCartBadge();
   function render(){const ps=products();if(!ps.length)return;ensureControls();syncStickyOffset();categories(ps);const visible=filtered(ps),root=document.getElementById('kt-home-catalogue');if(!root)return;if(!visible.length){root.innerHTML='<div class="kt-empty">No products match your search. Try another product name, brand or category.</div>';}else{const catOrder=[...new Set(visible.map(cat))].sort((a,b)=>a.localeCompare(b));const browsing=state.category==='All'&&!state.query;root.innerHTML=catOrder.map(c=>{const inCat=visible.filter(p=>cat(p)===c);const items=inCat.filter(p=>p.inStock!==false).concat(inCat.filter(p=>p.inStock===false));const cut=browsing&&!state.expanded[c]&&items.length>PREVIEW;const shownItems=cut?items.slice(0,PREVIEW):items;return `<section class="kt-cat-section" data-cat="${esc(c)}"><div class="kt-cat-divider" data-cat="${esc(c)}">${esc(catTitle(c))}</div><div class="kt-grid">${shownItems.map(card).join('')}</div>${cut?`<button type="button" class="kt-more" data-cat="${esc(c)}">Show all ${items.length} products</button>`:''}</section>`;}).join('');root.querySelectorAll('.kt-more').forEach(b=>b.addEventListener('click',()=>{state.expanded[b.dataset.cat]=true;render();const next=root.querySelector(`.kt-cat-section[data-cat="${CSS.escape(b.dataset.cat)}"] .kt-card:nth-child(${PREVIEW+1}) a`);if(next)next.focus({preventScroll:true});}));}root.querySelectorAll('.kt-card').forEach(el=>{const p=ps.find(x=>x.name===el.dataset.name);if(!p)return;el.querySelectorAll('.kt-pack').forEach(b=>b.addEventListener('click',()=>{el.querySelectorAll('.kt-pack').forEach(x=>x.classList.remove('selected'));b.classList.add('selected');}));el.querySelector('.kt-choose')?.addEventListener('click',()=>{if(typeof openProductByName==='function')openProductByName(p.name);});el.querySelectorAll('.kt-qty-btn').forEach(b=>b.addEventListener('click',()=>{const m=minQty(p),cur=state.qty[key(p)]||m;state.qty[key(p)]=b.dataset.dir==='+'?cur+1:Math.max(m,cur-1);el.querySelector('.kt-qty-value').textContent=state.qty[key(p)];}));el.querySelector('.kt-add')?.addEventListener('click',()=>add(p,el));el.querySelector('.kt-view')?.addEventListener('click',()=>{if(typeof openProductByName==='function')openProductByName(p.name);});el.querySelector('.kt-share')?.addEventListener('click',(ev)=>{if(typeof shareProductNative==='function')shareProductNative(ev,p.name);});});updateOrderBar();computeActiveSection();}
   function updateOrderBar(){const bar=document.getElementById('kt-order-bar');if(!bar)return;const units=totalUnits();bar.classList.toggle('show',units>0);document.getElementById('kt-order-products').textContent=cart.length+(cart.length===1?' product':' products');document.getElementById('kt-order-units').textContent=units+(units===1?' unit':' units');}
   function install(){if(state.installed)return;state.installed=true;installStyles();ensureControls();syncStickyOffset();let spyTicking=false;window.addEventListener('scroll',()=>{if(!spyTicking){spyTicking=true;requestAnimationFrame(()=>{spyTicking=false;computeActiveSection();});}},{passive:true});window.addEventListener('resize',()=>{syncStickyOffset();computeActiveSection();});const legacy=window.addToCart;window.addToCart=function(name,pack){legacy(name,pack);if(document.getElementById('cart-drawer')?.classList.contains('open'))closeCart();updateOrderBar();};const oldQty=window.updateCartQty;window.updateCartQty=function(i,q){oldQty(i,q);updateOrderBar();};const oldRemove=window.removeFromCart;window.removeFromCart=function(i){oldRemove(i);updateOrderBar();};const oldClear=window.clearCart;window.clearCart=function(){oldClear();updateOrderBar();};render();}
+  // Category links (/?cat=<slug>, from the category pages' "View the catalogue"
+  // button) open the catalogue filtered to that category. They used to open the
+  // old category popup, which this catalogue hides, so nothing appeared.
+  window.ktShowCategory=function(slug){const ps=products();if(!ps.length)return false;const c=[...new Set(ps.map(cat))].find(x=>getCleanSlug(x)===slug);if(!c)return false;install();state.category=c;state.activeSection=null;render();const el=document.getElementById('products');if(el)el.scrollIntoView({behavior:'smooth'});return true;};
   let tries=0,shellReady=false;function boot(){if(!isHome())return;if(!shellReady){shellReady=true;installStyles();ensureControls();syncStickyOffset();const root=document.getElementById('kt-home-catalogue');if(root)root.innerHTML='<div class="kt-loading"><i class="fas fa-circle-notch fa-spin"></i><span>Loading products…</span></div>';}if(products().length){install();return;}if(++tries<400)setTimeout(boot,50);}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot,{once:true});else boot();
 })();
