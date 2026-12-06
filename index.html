@@ -466,19 +466,26 @@
     <!-- Free Resources Section (informational downloads -- charts, protocols --
          not sellable products, so no cart/order UI here, only Download + Share) -->
     <!-- Free tool from the toolkit (TOOLKIT_MAP gap 3): the owner's livestock weight calculator. -->
-    <section id="weight-tool" class="py-6 sm:py-8 bg-white border-b border-gray-200">
+    <section id="weight-tool" class="py-8 sm:py-12 bg-brand-dark text-white border-b border-gray-200" aria-labelledby="weight-tool-heading">
         <div class="container mx-auto px-4 sm:px-6">
-            <a href="https://tahirqadri88.github.io/pakistan-livestock-weight-app/" target="_blank" rel="noopener"
-               class="group max-w-3xl mx-auto flex items-center gap-4 border border-gray-300 hover:border-brand-dark rounded-lg p-4 sm:p-5 transition">
-                <span class="flex-shrink-0 w-12 h-12 sm:w-14 sm:h-14 bg-brand-dark text-brand-gold rounded-lg flex items-center justify-center text-xl sm:text-2xl" aria-hidden="true"><i class="fas fa-weight-scale"></i></span>
-                <span class="flex-1 min-w-0">
-                    <span class="block text-xs font-bold uppercase tracking-widest text-brand-maroon font-mono">Free tool</span>
-                    <span class="block font-serif font-extrabold text-brand-dark text-lg sm:text-xl leading-tight" style="font-stretch:78%">Livestock Weight Calculator</span>
-                    <span class="block text-sm text-gray-600 mt-0.5">Find an animal's weight from tape measurements.</span>
-                    <span class="block kt-ur mt-1" style="font-size:20px;line-height:1.9;color:#302E29" lang="ur" dir="rtl">ناپ سے جانور کا وزن معلوم کریں</span>
-                </span>
-                <span class="hidden sm:flex flex-shrink-0 w-10 h-10 rounded-full bg-brand-gold text-brand-dark items-center justify-center group-hover:bg-brand-dark group-hover:text-brand-gold transition" aria-hidden="true"><i class="fas fa-arrow-right"></i></span>
-            </a>
+            <div class="max-w-5xl mx-auto grid md:grid-cols-2 gap-6 md:gap-10 items-center">
+                <a href="https://wazan.animalhealth.pk/" target="_blank" rel="noopener" class="block max-w-sm mx-auto w-full" aria-label="Open the free Livestock Weight Calculator">
+                    <img src="images/zinda-wazan-poster.webp" width="1080" height="1350" loading="lazy" decoding="async" alt="Zinda Wazan: find an animal's live weight from tape measurements, free at wazan.animalhealth.pk" class="w-full h-auto rounded-xl border border-brand-gold">
+                </a>
+                <div>
+                    <span class="block text-xs font-bold uppercase tracking-widest text-brand-gold font-mono">Free tool by Khyber Traders</span>
+                    <h2 id="weight-tool-heading" class="font-serif font-extrabold text-3xl sm:text-4xl leading-tight mt-2" style="font-stretch:78%">Livestock Weight Calculator</h2>
+                    <p class="text-gray-300 mt-3">No weighing scale needed. Measure the animal with a tape, enter two numbers, and get the live weight, maunds and meat estimate in seconds.</p>
+                    <p class="kt-ur mt-3" style="font-size:22px;line-height:1.9;color:#F6F3EA" lang="ur" dir="rtl">کانٹے کے بغیر، صرف فیتے کی ناپ سے جانور کا زندہ وزن معلوم کریں</p>
+                    <ul class="mt-4 space-y-2 text-sm text-gray-200">
+                        <li class="flex gap-2"><i class="fas fa-check text-brand-gold mt-1" aria-hidden="true"></i><span>Cattle, buffalo, goat and sheep, with Pakistani breeds</span></li>
+                        <li class="flex gap-2"><i class="fas fa-check text-brand-gold mt-1" aria-hidden="true"></i><span>English and Urdu; works on any phone, even offline</span></li>
+                        <li class="flex gap-2"><i class="fas fa-check text-brand-gold mt-1" aria-hidden="true"></i><span>Share the report as a picture, PDF or Excel file</span></li>
+                    </ul>
+                    <a href="https://wazan.animalhealth.pk/" target="_blank" rel="noopener" class="inline-flex items-center gap-3 mt-6 bg-brand-gold text-brand-dark font-bold px-6 py-3 rounded-lg hover:bg-white transition">Open the free calculator <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
+                    <p class="text-xs text-gray-400 mt-3">For reference only. It is an estimate, not a scale weight.</p>
+                </div>
+            </div>
         </div>
     </section>
 
