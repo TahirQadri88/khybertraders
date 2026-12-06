@@ -347,7 +347,7 @@ for p in rows:
 
     if len(pack_sizes) > 1:
         price_html = '<div class="packs" id="pack-selector">' + ''.join(
-            f'<button type="button" class="pack-btn{" active" if i == 0 else ""}" data-idx="{i}" onclick="selectOrderPack({i})">{H.escape(ps.get("size",""))} — {H.escape(ps.get("price",""))}</button>'
+            f'<button type="button" class="pack-btn" data-idx="{i}" onclick="selectOrderPack({i})">{H.escape(ps.get("size",""))} — {H.escape(ps.get("price",""))}</button>'
             for i, ps in enumerate(pack_sizes)
         ) + '</div>'
     elif pack_sizes:
@@ -420,7 +420,7 @@ for p in rows:
     # by the time this script calls it.
     page_script = f"""<script>
     window.__PRODUCT__ = {product_json};
-    window.__SELECTED_PACK__ = (window.__PRODUCT__.packSizes && window.__PRODUCT__.packSizes.length) ? window.__PRODUCT__.packSizes[0] : null;
+    window.__SELECTED_PACK__ = (window.__PRODUCT__.packSizes && window.__PRODUCT__.packSizes.length === 1) ? window.__PRODUCT__.packSizes[0] : null;  // several sizes: the customer picks one
     function selectOrderPack(idx) {{
         window.__SELECTED_PACK__ = window.__PRODUCT__.packSizes[idx];
         document.querySelectorAll('.pack-btn').forEach(function(btn, i) {{
