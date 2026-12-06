@@ -50,7 +50,7 @@ jobs:
           npx --yes tailwindcss@3.4.17 -c tailwind.config.js -i assets/tailwind.input.css -o assets/site.css --minify
           test -s assets/site.css
           SHA_SHORT=$(git rev-parse --short HEAD)
-          sed -i "s|assets/site\.css\"|assets/site.css?v=${SHA_SHORT}\"|g" index.html
+          sed -i "s|assets/site\.css\"|assets/site.css?v=${SHA_SHORT}\"|g" index.html admin.html
           for f in s/*.html; do
             [ -f "$f" ] && sed -i "s|assets/site\.css\"|assets/site.css?v=${SHA_SHORT}\"|g" "$f"
           done

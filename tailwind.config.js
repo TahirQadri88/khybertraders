@@ -5,7 +5,7 @@
 //   npx tailwindcss@3.4.17 -c tailwind.config.js -i assets/tailwind.input.css -o assets/site.css --minify
 module.exports = {
   // generate_pages.py holds the cart widget markup used on every /s/ product page.
-  content: ['./index.html', './assets/cart.js', './scripts/generate_pages.py'],
+  content: ['./index.html', './assets/cart.js', './scripts/generate_pages.py', './admin.html'],
   theme: {
     extend: {
       fontFamily: {
