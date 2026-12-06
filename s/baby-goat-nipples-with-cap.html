@@ -143,7 +143,7 @@ Ideal for healthy feeding &amp; growth of baby goats.</p>
     <script src="https://animalhealth.pk/assets/cart.js"></script>
     <script>
     window.__PRODUCT__ = {"name": "BABY GOAT NIPPLES with CAP", "category": "feeders and nipples", "desc": "*BABY GOAT NIPPLES with CAP*\n\nEasy Feeding\nSoft & Flexible Nipple\nSafe & Durable Material\nFits Standard Bottles\nEasy to Use & Clean\n\nIdeal for healthy feeding & growth of baby goats.", "packSizes": [], "priceDisplay": "Rs. 85", "images": ["https://res.cloudinary.com/dkay9chpe/image/upload/v1789115326/khybertraders/products/n4sdj29xrr4tamfba4pf.jpg"], "inStock": true, "minQty": 50, "isResource": false};
-    window.__SELECTED_PACK__ = (window.__PRODUCT__.packSizes && window.__PRODUCT__.packSizes.length) ? window.__PRODUCT__.packSizes[0] : null;
+    window.__SELECTED_PACK__ = (window.__PRODUCT__.packSizes && window.__PRODUCT__.packSizes.length === 1) ? window.__PRODUCT__.packSizes[0] : null;  // several sizes: the customer picks one
     function selectOrderPack(idx) {
         window.__SELECTED_PACK__ = window.__PRODUCT__.packSizes[idx];
         document.querySelectorAll('.pack-btn').forEach(function(btn, i) {

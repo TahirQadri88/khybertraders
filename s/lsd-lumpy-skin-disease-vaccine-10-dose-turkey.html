@@ -136,7 +136,7 @@ h2.smcat a { font-family:'Archivo',sans-serif; font-size: 20px; color: #131313; 
     <script src="https://animalhealth.pk/assets/cart.js"></script>
     <script>
     window.__PRODUCT__ = {"name": "LSD (lumpy skin disease) Vaccine 10 dose Turkey", "category": "vaccines", "desc": "*LSD NDOLL TURKEY* 20ML\n*10 DOSE VIAL FOR COWS*", "packSizes": [], "priceDisplay": "Rs. 3,800", "images": ["https://animalhealth.pk/images/LSDNDOLL.jpeg"], "inStock": true, "minQty": 1, "isResource": false};
-    window.__SELECTED_PACK__ = (window.__PRODUCT__.packSizes && window.__PRODUCT__.packSizes.length) ? window.__PRODUCT__.packSizes[0] : null;
+    window.__SELECTED_PACK__ = (window.__PRODUCT__.packSizes && window.__PRODUCT__.packSizes.length === 1) ? window.__PRODUCT__.packSizes[0] : null;  // several sizes: the customer picks one
     function selectOrderPack(idx) {
         window.__SELECTED_PACK__ = window.__PRODUCT__.packSizes[idx];
         document.querySelectorAll('.pack-btn').forEach(function(btn, i) {

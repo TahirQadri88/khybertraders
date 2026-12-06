@@ -138,7 +138,7 @@ Use within 2 hours after mixing</p>
     <script src="https://animalhealth.pk/assets/cart.js"></script>
     <script>
     window.__PRODUCT__ = {"name": "PPR Vaccine Russian 50 dose vial", "category": "vaccines", "desc": "PPR VACCINE (RUSSIAN )\nFreeze Dried Tablet With 50ml Diluent\n1cc per Goat\nUse within 2 hours after mixing", "packSizes": [], "priceDisplay": "Rs. 2,500", "images": ["https://res.cloudinary.com/dkay9chpe/image/upload/v1782769823/khybertraders/products/ub3uf7rexc2x65ctkpfb.jpg"], "inStock": false, "minQty": 1, "isResource": false};
-    window.__SELECTED_PACK__ = (window.__PRODUCT__.packSizes && window.__PRODUCT__.packSizes.length) ? window.__PRODUCT__.packSizes[0] : null;
+    window.__SELECTED_PACK__ = (window.__PRODUCT__.packSizes && window.__PRODUCT__.packSizes.length === 1) ? window.__PRODUCT__.packSizes[0] : null;  // several sizes: the customer picks one
     function selectOrderPack(idx) {
         window.__SELECTED_PACK__ = window.__PRODUCT__.packSizes[idx];
         document.querySelectorAll('.pack-btn').forEach(function(btn, i) {

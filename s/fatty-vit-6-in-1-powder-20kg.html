@@ -138,7 +138,7 @@ h2.smcat a { font-family:'Archivo',sans-serif; font-size: 20px; color: #131313; 
     <script src="https://animalhealth.pk/assets/cart.js"></script>
     <script>
     window.__PRODUCT__ = {"name": "FATTY VIT 6 IN 1 Powder 20kg", "category": "feed premix & minerals mixture", "desc": "*FATTY VIT 6 IN 1 Powder*\n(Vitamins + Minerals + DCP + ByPass Fat + Yeast + Toxin Binder)\n20kg bag\n*Dose: 100gm per Cow ; 25gm per Goat Daily*", "packSizes": [], "priceDisplay": "Rs. 13,000", "images": ["https://animalhealth.pk/images/FattyVit.JPG"], "inStock": false, "minQty": 1, "isResource": false};
-    window.__SELECTED_PACK__ = (window.__PRODUCT__.packSizes && window.__PRODUCT__.packSizes.length) ? window.__PRODUCT__.packSizes[0] : null;
+    window.__SELECTED_PACK__ = (window.__PRODUCT__.packSizes && window.__PRODUCT__.packSizes.length === 1) ? window.__PRODUCT__.packSizes[0] : null;  // several sizes: the customer picks one
     function selectOrderPack(idx) {
         window.__SELECTED_PACK__ = window.__PRODUCT__.packSizes[idx];
         document.querySelectorAll('.pack-btn').forEach(function(btn, i) {

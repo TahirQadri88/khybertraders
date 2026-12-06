@@ -136,7 +136,7 @@ h2.smcat a { font-family:'Archivo',sans-serif; font-size: 20px; color: #131313; 
     <script src="https://animalhealth.pk/assets/cart.js"></script>
     <script>
     window.__PRODUCT__ = {"name": "Power V Mix 5kg", "category": "feed premix & minerals mixture", "desc": "*Power V Mix* Turkey 5kg*\n(Powerful Combo of Vitamins, Minerals, DCP, Yeast & Toxin Binder)", "packSizes": [], "priceDisplay": "Rs. 3,500", "images": ["https://animalhealth.pk/images/packs/power-v-mix-5kg.jpg", "https://animalhealth.pk/images/Power%20V%20Mix%205kg.png", "https://animalhealth.pk/images/PowerVMix.jpeg"], "inStock": true, "minQty": 1, "isResource": false};
-    window.__SELECTED_PACK__ = (window.__PRODUCT__.packSizes && window.__PRODUCT__.packSizes.length) ? window.__PRODUCT__.packSizes[0] : null;
+    window.__SELECTED_PACK__ = (window.__PRODUCT__.packSizes && window.__PRODUCT__.packSizes.length === 1) ? window.__PRODUCT__.packSizes[0] : null;  // several sizes: the customer picks one
     function selectOrderPack(idx) {
         window.__SELECTED_PACK__ = window.__PRODUCT__.packSizes[idx];
         document.querySelectorAll('.pack-btn').forEach(function(btn, i) {
