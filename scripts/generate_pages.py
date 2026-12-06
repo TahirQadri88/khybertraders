@@ -1,6 +1,6 @@
 import os, re, json, urllib.parse, tempfile, html as H
 from datetime import datetime, timezone
-from pagegen_helpers import get_clean_slug, parse_price_num, cat_title, truncate_meta, cld_optimize, icon_for
+from pagegen_helpers import get_clean_slug, parse_price_num, cat_title, truncate_meta, cld_optimize, icon_for, charts_html, CHARTS, wa_desc_html, fmt_price, strip_emoji, PACK_PHOTOS
 
 BASE_URL = "https://animalhealth.pk"
 TODAY = datetime.now(timezone.utc).strftime('%Y-%m-%d')
@@ -52,8 +52,8 @@ try:
             'category':     (d.get('category') or '').strip(),
             'desc':         (d.get('desc') or '').strip(),
             'images':       d.get('images') or [],
-            'priceDisplay': (d.get('priceDisplay') or '').strip(),
-            'packSizes':    [ps for ps in (d.get('packSizes') or []) if ps.get('size')],
+            'priceDisplay': fmt_price(d.get('priceDisplay')),
+            'packSizes':    [{**ps, 'price': fmt_price(ps.get('price'))} for ps in (d.get('packSizes') or []) if ps.get('size')],
             'inStock':      d.get('inStock', True),
             'sortOrder':    d.get('sortOrder', 0) or 0,
             'minQty':       max(1, int(d.get('minQty') or 1)),
@@ -69,27 +69,31 @@ except Exception as e:
 # Brand tokens: this Python string can't @import index.html's :root
 # CSS custom properties (no build pipeline connects the two), so the
 # hex values below (#131313 ink, #FFF200 yellow, #000000 dark,
-# #F6F6F6 surface) are a manually-synced mirror of the :root block
+# #F6F3EA surface) are a manually-synced mirror of the :root block
 # in index.html's <style> tag. Two-typeface system: Archivo
 # (display/headings) + Manrope (body) — keep in sync with
 # index.html's tailwind.config fontFamily.
 PAGE_CSS = """
 * { box-sizing: border-box; margin: 0; padding: 0; }
-body { font-family: 'Manrope', sans-serif; color: #1a1a1a; background: #f4f4f5; line-height: 1.6; }
+body { font-family: 'Manrope', sans-serif; color: #1a1a1a; background: #F6F3EA; line-height: 1.6; }
 a { color: inherit; text-decoration: none; }
 .header { background: #000000; padding: 18px 20px; display: flex; align-items: center; gap: 12px; }
 .header img { width: 36px; height: 36px; object-fit: contain; }
 .header .brand { font-family: 'Archivo', sans-serif; font-weight: 700; color: #fff; font-size: 18px; }
-.header .tag { color: #FFF200; font-size: 9px; text-transform: uppercase; letter-spacing: 2px; display: block; }
+.header .tag { color: #FFF200; font-size: 12px; text-transform: uppercase; letter-spacing: 1px; display: block; }
 .wrap { max-width: 760px; margin: 0 auto; padding: 24px 20px 60px; }
 .crumb { font-size: 12px; color: #6b7280; margin-bottom: 18px; }
 .crumb a:hover { color: #131313; text-decoration: underline; }
-h1 { font-family: 'Archivo', sans-serif; font-size: 28px; color: #131313; margin-bottom: 10px; line-height: 1.25; }
-.price { font-size: 20px; font-weight: 700; color: #131313; margin-bottom: 14px; }
-.stock-in { display: inline-block; background: #dcfce7; color: #166534; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; padding: 4px 10px; margin-bottom: 16px; }
-.stock-out { display: inline-block; background: #fee2e2; color: #991b1b; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; padding: 4px 10px; margin-bottom: 16px; }
+h1 { font-family: 'Archivo', sans-serif; font-stretch: 78%; text-wrap: balance; font-size: 28px; color: #131313; margin-bottom: 10px; line-height: 1.25; }
+.price { font-family: 'Archivo', sans-serif; font-stretch: 78%; font-size: 26px; font-weight: 800; color: #131313; margin-bottom: 14px; }
+.stock-in { display: inline-block; background: #dcfce7; color: #166534; font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; padding: 4px 10px; margin-bottom: 16px; }
+.stock-out { display: inline-block; background: #fee2e2; color: #991b1b; font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; padding: 4px 10px; margin-bottom: 16px; }
 .product-img { width: 100%; max-width: 380px; display: block; background: #fff; border: 1px solid #e5e7eb; margin-bottom: 10px; }
 #share-canvas { display: none; }
+.charts { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; margin-bottom: 24px; }
+.chart figcaption { font-family: 'Archivo', sans-serif; font-weight: 700; font-size: 15px; margin-bottom: 8px; }
+.chart img { width: 100%; height: auto; display: block; border: 1px solid #e5e7eb; margin-bottom: 10px; }
+.chart .btn { width: 100%; justify-content: center; }
 .thumbs { display: flex; gap: 8px; margin-bottom: 20px; flex-wrap: wrap; }
 .thumbs img { width: 64px; height: 64px; object-fit: cover; background: #fff; border: 2px solid #e5e7eb; cursor: pointer; transition: border-color 0.15s; }
 .thumbs img:hover { border-color: #FFF200; }
@@ -100,30 +104,37 @@ h1 { font-family: 'Archivo', sans-serif; font-size: 28px; color: #131313; margin
 .btn { display: inline-flex; align-items: center; gap: 8px; padding: 13px 22px; font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; }
 .btn-primary { background: #131313; color: #fff; }
 .btn-primary:hover { background: #000000; }
-.btn-wa { background: #25D366; color: #fff; }
-.btn-wa:hover { background: #128C4A; }
+.btn-wa { background: #15803D; color: #fff; }
+.btn-wa:hover { background: #166534; }
 .btn-outline { background: #fff; color: #131313; border: 1px solid #e5e7eb; }
 .btn-outline:hover { border-color: #131313; }
 .btn-loading { opacity: 0.6; pointer-events: none; }
 .pagenav { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
-.pagenav .btn { padding: 8px 14px; font-size: 11px; letter-spacing: 0.5px; }
+.pagenav .btn { padding: 8px 14px; font-size: 12px; letter-spacing: 0.5px; }
 .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 16px; margin: 24px 0 32px; }
 .card { background: #fff; border: 1px solid #e5e7eb; padding: 14px; display: block; }
 .card:hover { border-color: #FFF200; }
-.card img { width: 100%; aspect-ratio: 1; object-fit: cover; margin-bottom: 10px; background: #f4f4f5; }
-.card h3 { font-family: 'Archivo', sans-serif; font-weight: 700; font-size: 14px; color: #1a1a1a; margin-bottom: 4px; line-height: 1.3; }
-.card .cprice { font-size: 12px; font-weight: 700; color: #131313; }
-.footer { text-align: center; padding: 30px 20px; color: #9ca3af; font-size: 11px; }
+.card img { width: 100%; aspect-ratio: 1; object-fit: cover; margin-bottom: 10px; background: #F6F3EA; }
+.card h3 { font-family: 'Archivo', sans-serif; font-stretch: 78%; font-weight: 800; font-size: 17px; color: #131313; margin-bottom: 4px; line-height: 1.2; }
+.card .cprice { font-family: 'Archivo', sans-serif; font-stretch: 78%; font-size: 16px; font-weight: 800; color: #131313; }
+.footer { text-align: center; padding: 30px 20px 96px; color: #9ca3af; font-size: 12px; }
 .footer a { color: #131313; }
 ul.smlist { list-style: none; margin: 8px 0 26px; }
 ul.smlist li { padding: 6px 0; border-bottom: 1px solid #e5e7eb; font-size: 14px; }
 ul.smlist li a:hover { color: #131313; }
 h2.smcat a { font-family:'Archivo',sans-serif; font-size: 20px; color: #131313; }
+.related { border-top: 1px solid #e5e7eb; padding-top: 22px; margin-bottom: 30px; }
+.related h2 { font-family: 'Archivo', sans-serif; font-stretch: 78%; font-weight: 800; font-size: 24px; color: #131313; margin-bottom: 12px; }
+.rel-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+@media (min-width: 640px) { .rel-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.rel-grid .card { padding: 10px; }
+.rel-grid .card img { object-fit: contain; background: #fff; }
+.rel-all { display: inline-block; margin-top: 14px; font-weight: 700; font-size: 14px; color: #131313; text-decoration: underline; text-underline-offset: 4px; }
 """
 
 def page_head_common():
     return ('<link rel="preconnect" href="https://fonts.googleapis.com">'
-            '<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800&family=Manrope:wght@400;500;700&display=swap" rel="stylesheet">'
+            '<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..100,800&family=Manrope:wght@400;700&display=swap" rel="stylesheet">'
             f'<style>{PAGE_CSS}</style>'
             '<script async src="https://www.googletagmanager.com/gtag/js?id=G-GZN53B9YMP"></script>'
             '<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}'
@@ -139,7 +150,7 @@ def header_html():
 
 def footer_html():
     return f'''<div class="footer">
-<p>Khyber Traders &middot; Katchi Gali, Karachi &middot; <a href="tel:+923352999006">0335-2999006</a></p>
+<p>Khyber Traders &middot; Katchi Gali, Karachi &middot; <a href="tel:+923352999006">0335 2999006</a> &middot; <a href="tel:+923102999262">0310-2999262</a></p>
 <p style="margin-top:6px"><a href="{BASE_URL}/">Home</a> &middot; <a href="{BASE_URL}/sitemap.html">Full Catalog</a> &middot; <a href="{BASE_URL}/policy.html">Returns &amp; Delivery Policy</a></p>
 </div>'''
 
@@ -147,27 +158,22 @@ def footer_html():
 # ── are untouched): the cart/checkout widget shared with index.html   ──
 # ── needs Firebase + Tailwind + Font Awesome, loaded only here.        ──
 def product_page_extra_head():
-    return '''<script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-app-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore-compat.js"></script>
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-<script src="https://cdn.tailwindcss.com"></script>
-<script>
-tailwind.config = {
-    theme: { extend: {
-        /* mono aliased to Manrope, not removed — see index.html's
-           tailwind.config for why (keeps font-mono classes on the
-           shared cart widget visually intact with only 2 real
-           typefaces loaded). */
-        fontFamily: { sans: ['"Manrope"', 'sans-serif'], serif: ['"Archivo"', 'sans-serif'], mono: ['"Manrope"', 'sans-serif'] },
-        colors: { brand: { maroon: '#131313', gold: '#FFF200', goldBright: '#FFF200', dark: '#000000', light: '#F6F6F6' } }
-    } }
-};
-</script>
+    # Speed (product pages are where shared WhatsApp links land): nothing
+    # here blocks the first paint. Firebase is preloaded and run at the end
+    # of <body> (in the page template, just before cart.js); icons load async; the
+    # cart widget's utility classes come from the site stylesheet compiled at
+    # deploy (deploy.yml, tailwind.config.js scans this file), not the ~400 KB
+    # Tailwind Play CDN compiler.
+    return '''<link rel="preload" as="script" href="https://www.gstatic.com/firebasejs/10.12.0/firebase-app-compat.js">
+<link rel="preload" as="script" href="https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore-compat.js">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"></noscript>
+<link rel="stylesheet" href="https://animalhealth.pk/assets/site.css">
 <style>
 #cart-drawer { transition: transform 0.3s ease; transform: translateX(100%); }
 #cart-drawer.open { transform: translateX(0); }
 #cart-items-list::-webkit-scrollbar { width: 5px; }
-#cart-items-list::-webkit-scrollbar-track { background: #f4f4f5; border-radius: 3px; }
+#cart-items-list::-webkit-scrollbar-track { background: #F6F3EA; border-radius: 3px; }
 #cart-items-list::-webkit-scrollbar-thumb { background: #131313; border-radius: 3px; }
 .line-clamp-2 { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; white-space: normal; }
 .pack-btn { background: #fff; border: 2px solid #e5e7eb; color: #131313; font-size: 12px; font-weight: 700; padding: 8px 16px; cursor: pointer; font-family: 'Manrope', sans-serif; }
@@ -182,7 +188,7 @@ def header_html_with_cart():
 </a>
 <button id="cart-btn" onclick="openCart()" aria-label="View order list" style="position:relative;background:none;border:none;color:#FFF200;font-size:20px;cursor:pointer;padding:6px">
 <i class="fas fa-shopping-cart"></i>
-<span id="cart-badge" class="hidden" style="position:absolute;top:-2px;right:-2px;background:#FFF200;color:#131313;font-size:9px;font-weight:700;border-radius:9999px;width:16px;height:16px;display:flex;align-items:center;justify-content:center;line-height:1"></span>
+<span id="cart-badge" class="hidden" style="position:absolute;top:-2px;right:-2px;background:#FFF200;color:#131313;font-size:10px;font-weight:700;border-radius:9999px;width:16px;height:16px;display:flex;align-items:center;justify-content:center;line-height:1"></span>
 </button>
 </div>'''
 
@@ -280,23 +286,60 @@ for f in os.listdir('s'):
 products_data = []
 by_category = {}
 
+# "More in this category" on each product page: visitors arriving from a
+# shared WhatsApp link see related products instead of a dead end.
+# In-stock first, free downloads excluded, at most 4.
+rows_by_cat = {}
+for r in rows:
+    if not r.get('isResource'):
+        rows_by_cat.setdefault(r['category'], []).append(r)
+
+def related_html(p):
+    others = [r for r in rows_by_cat.get(p['category'], []) if r['name'] != p['name']]
+    others = [r for r in others if r.get('inStock', True) is not False] + [r for r in others if r.get('inStock', True) is False]
+    if not others:
+        return ''
+    cards = []
+    for r in others[:4]:
+        packs = r.get('packSizes') or []
+        if packs:
+            price = f'{packs[0].get("size","")} {packs[0].get("price","")}{" +" if len(packs) > 1 else ""}'
+        else:
+            price = r.get('priceDisplay') or ''
+        shown = H.escape(strip_emoji(r['name']))
+        rimg = (r.get('images') or [f"{BASE_URL}/images/website%20banner.jpg"])[0]
+        cards.append(f'<a class="card" href="{BASE_URL}/s/{get_clean_slug(r["name"])}.html">'
+                     f'<img src="{cld_optimize(rimg, 300)}" alt="{shown}" loading="lazy">'
+                     f'<h3>{shown}</h3>' + (f'<div class="cprice">{H.escape(price)}</div>' if price else '') + '</a>')
+    cat_name = H.escape(cat_title(p['category']))
+    total = len(rows_by_cat.get(p['category'], []))
+    return (f'<section class="related"><h2>More in {cat_name}</h2><div class="rel-grid">{"".join(cards)}</div>'
+            f'<a class="rel-all" href="{BASE_URL}/c/{get_clean_slug(p["category"])}.html">See all {total} in {cat_name} &rarr;</a></section>')
+
 for p in rows:
     name  = p['name']
-    desc  = p['desc']
+    # Display copies without emoji (brand rule). `name` itself stays as typed:
+    # the slug, products.json and the embedded cart object key off it.
+    disp  = strip_emoji(name)
+    desc  = strip_emoji(p['desc'])
     imgs  = p['images']
     slug  = get_clean_slug(name)
     cat_slug = get_clean_slug(p['category'])
+    if slug in PACK_PHOTOS:  # clean HD pack photo first, the existing pictures after it
+        imgs = [f"{BASE_URL}/images/{PACK_PHOTOS[slug]}"] + [i for i in imgs if not i.endswith(PACK_PHOTOS[slug])]
+    if slug in CHARTS:  # new bilingual charts replace the old single image
+        imgs = [f"{BASE_URL}/images/charts/{CHARTS[slug][0]}-{lang}.jpg" for lang in ("english", "urdu")]
     img   = imgs[0] if imgs else f"{BASE_URL}/images/website%20banner.jpg"
     page_url = f"{BASE_URL}/s/{slug}.html"
     cat_link = f"{BASE_URL}/c/{cat_slug}.html"
-    name_e = H.escape(name)
+    name_e = H.escape(disp)
     cat_e = H.escape(cat_title(p['category']))
     desc_line = desc.split(chr(10))[0].replace('*', '').strip() if desc else ''
     if desc_line.startswith('(') and desc_line.endswith(')'):
         desc_line = desc_line[1:-1].strip()
-    if desc_line.lower() == name.lower():
+    if desc_line.lower() == disp.lower():
         desc_line = ''
-    short_desc = H.escape(truncate_meta(f"{name} — {desc_line}. Wholesale from Khyber Traders, Karachi." if desc_line else f"{name} — wholesale veterinary supply from Khyber Traders, Karachi."))
+    short_desc = H.escape(truncate_meta(f"{disp} — {desc_line}. Wholesale from Khyber Traders, Karachi." if desc_line else f"{disp} — wholesale veterinary supply from Khyber Traders, Karachi."))
     pack_sizes = p.get('packSizes') or []
     price_num = parse_price_num(p['priceDisplay'])
     availability = "https://schema.org/InStock" if p['inStock'] else "https://schema.org/OutOfStock"
@@ -305,7 +348,7 @@ for p in rows:
     ld = {
         "@context": "https://schema.org",
         "@type": "Product",
-        "name": name,
+        "name": disp,
         "image": imgs if imgs else [img],
         "description": (desc.replace('*', '') if desc else short_desc)[:500],
         "sku": slug,
@@ -373,7 +416,7 @@ for p in rows:
         "itemListElement": [
             {"@type": "ListItem", "position": 1, "name": "Home", "item": f"{BASE_URL}/"},
             {"@type": "ListItem", "position": 2, "name": cat_title(p['category']), "item": cat_link},
-            {"@type": "ListItem", "position": 3, "name": name, "item": page_url},
+            {"@type": "ListItem", "position": 3, "name": disp, "item": page_url},
         ]
     }
     breadcrumb_ld_json = json.dumps(breadcrumb_ld, ensure_ascii=False).replace('</', '<\\/')
@@ -392,7 +435,7 @@ for p in rows:
     else:
         price_html = ''
     stock_html = '' if is_resource else ('<span class="stock-in">In Stock</span>' if p['inStock'] else '<span class="stock-out">Out of Stock</span>')
-    desc_html = H.escape(desc) if desc else 'Contact us on WhatsApp for full product details.'
+    desc_html = wa_desc_html(desc) if desc else 'Contact us on WhatsApp for full product details.'
     alt_e = f"{name_e} — {cat_e} | Khyber Traders"
     thumbs_html = ''
     if len(imgs) > 1:
@@ -409,8 +452,9 @@ for p in rows:
     page_url_js_attr = H.escape(json.dumps(page_url))
 
     if is_resource:
+        download_btn = '' if slug in CHARTS else f'<a class="btn btn-primary" href="{img}" download target="_blank"><i class="fas fa-download"></i> Download Chart</a>'
         cta_html = (
-            f'<a class="btn btn-primary" href="{img}" download target="_blank"><i class="fas fa-download"></i> Download Chart</a>'
+            download_btn +
             f'<button type="button" class="btn btn-outline" onclick="shareProductNative(event,{name_js_attr})"><i class="fas fa-share-alt"></i> Share</button>'
         )
     elif p['inStock']:
@@ -494,8 +538,7 @@ for p in rows:
     <a href="{cat_link}" class="btn btn-outline"><i class="fas fa-arrow-left"></i> {cat_e}</a>
     </div>
     <div class="crumb"><a href="{BASE_URL}/">Home</a> &rsaquo; <a href="{cat_link}">{cat_e}</a> &rsaquo; {name_e}</div>
-    <img class="product-img" id="main-img" src="{cld_optimize(img, 700)}" alt="{alt_e}" loading="lazy">
-    {thumbs_html}
+    {charts_html(slug, BASE_URL) or f'<img class="product-img" id="main-img" src="{cld_optimize(img, 700)}" alt="{alt_e}" loading="lazy">' + thumbs_html}
     <h1>{name_e}</h1>
     {price_html}
     {stock_html}
@@ -503,10 +546,13 @@ for p in rows:
     <div class="cta">
     {cta_html}
     </div>
+    {'' if p.get('isResource') else related_html(p)}
     </div>
     {footer_html()}
     {cart_widget_html()}
     <canvas id="share-canvas"></canvas>
+    <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore-compat.js"></script>
     <script src="{BASE_URL}/assets/cart.js"></script>
     {page_script}
     </body>
@@ -690,7 +736,7 @@ def make_category_page(cat, slug, products):
             # validator ("Either 'offers', 'review', or 'aggregateRating'
             # should be specified") on every single item, on every category
             # page.
-            {"@type": "WebPage", "name": p['name'], "url": f"{BASE_URL}/s/{p['slug']}.html"}
+            {"@type": "WebPage", "name": strip_emoji(p['name']), "url": f"{BASE_URL}/s/{p['slug']}.html"}
             for p in products
         ]
     }
@@ -719,10 +765,10 @@ def make_category_page(cat, slug, products):
             price_tag = f'<div class="cprice">{H.escape(p["priceDisplay"])}</div>'
         else:
             price_tag = ''
-        card_alt = f'{H.escape(p["name"])} — {cat_e} | Khyber Traders'
+        card_alt = f'{H.escape(strip_emoji(p["name"]))} — {cat_e} | Khyber Traders'
         cards.append(f'''<a class="card" href="{BASE_URL}/s/{p['slug']}.html">
     <img src="{cld_optimize(pimg, 450)}" alt="{card_alt}" loading="lazy">
-    <h3>{H.escape(p['name'])}</h3>
+    <h3>{H.escape(strip_emoji(p['name']))}</h3>
     {price_tag}
     </a>''')
 
@@ -799,7 +845,7 @@ sm_sections = []
 for cat in live_categories:
     cat_e = H.escape(cat_title(cat))
     cslug = get_clean_slug(cat)
-    items = ''.join(f'<li><a href="{BASE_URL}/s/{p["slug"]}.html">{H.escape(p["name"])}</a></li>' for p in by_category.get(cat, []))
+    items = ''.join(f'<li><a href="{BASE_URL}/s/{p["slug"]}.html">{H.escape(strip_emoji(p["name"]))}</a></li>' for p in by_category.get(cat, []))
     sm_sections.append(f'<h2 class="smcat"><a href="{BASE_URL}/c/{cslug}.html">{cat_e}</a></h2><ul class="smlist">{items}</ul>')
 sm_body = ''.join(sm_sections)
 sitemap_html = f"""<!DOCTYPE html>

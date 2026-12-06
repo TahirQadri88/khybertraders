@@ -17,7 +17,7 @@ import xml.etree.ElementTree as ET
 from html.parser import HTMLParser
 from pathlib import Path
 
-from pagegen_helpers import get_clean_slug
+from pagegen_helpers import get_clean_slug, strip_emoji
 
 SITEMAP_NS = {"sm": "http://www.sitemaps.org/schemas/sitemap/0.9"}
 
@@ -112,10 +112,14 @@ def validate(repo_root: Path) -> list:
         # (e.g. a literal `"` becomes `&quot;`) and JSON-escaped inside the
         # embedded window.__PRODUCT__ object (e.g. `"` becomes `\"`), so
         # check for any of those forms rather than the raw string.
+        # Visible text drops emoji (brand rule), so the emoji-free form counts too.
+        shown = strip_emoji(p["name"])
         name_variants = {
             p["name"],
             html.escape(p["name"]),
             json.dumps(p["name"])[1:-1],
+            shown,
+            html.escape(shown),
         }
         if not any(variant in html_text for variant in name_variants):
             problems.append(f"s/{p['slug']}.html does not contain the product's own name in any form")
@@ -156,6 +160,23 @@ def validate(repo_root: Path) -> list:
         problems.append("sitemap.html does not exist")
     elif "</html>" not in sitemap_html_path.read_text(encoding="utf-8"):
         problems.append("sitemap.html looks truncated (no closing </html>)")
+
+    videos_path = repo_root / "videos.json"
+    if videos_path.exists():
+        try:
+            videos = json.loads(videos_path.read_text(encoding="utf-8"))
+        except json.JSONDecodeError as e:
+            problems.append(f"videos.json is not valid JSON: {e}")
+        else:
+            if not isinstance(videos, list):
+                problems.append("videos.json is not a list")
+            else:
+                for i, v in enumerate(videos):
+                    vid = v.get("id", "") if isinstance(v, dict) else ""
+                    if not (isinstance(vid, str) and len(vid) == 11 and vid.replace("-", "").replace("_", "").isalnum()):
+                        problems.append(f"videos.json[{i}] has an invalid YouTube id {vid!r}")
+                    elif not (v.get("title") or "").strip():
+                        problems.append(f"videos.json[{i}] ({vid}) has no title")
 
     return problems
 

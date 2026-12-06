@@ -15,6 +15,8 @@ from pagegen_helpers import (
     truncate_meta,
     cld_optimize,
     icon_for,
+    wa_desc_html,
+    fmt_price,
 )
 
 
@@ -125,3 +127,65 @@ class TestIconFor:
     def test_empty_and_none(self):
         assert icon_for("") == "box-open"
         assert icon_for(None) == "box-open"
+
+
+class TestWaDescHtml:
+    def test_whatsapp_bold_becomes_strong(self):
+        assert wa_desc_html("*BABY GOAT NIPPLES with CAP* Easy Feed") == "<strong>BABY GOAT NIPPLES with CAP</strong> Easy Feed"
+
+    def test_stray_asterisk_is_dropped(self):
+        assert wa_desc_html("Power V Mix Turkey 5kg*") == "Power V Mix Turkey 5kg"
+
+    def test_html_is_escaped_before_bolding(self):
+        assert wa_desc_html('*<b>"x"</b>*') == "<strong>&lt;b&gt;&quot;x&quot;&lt;/b&gt;</strong>"
+
+    def test_bold_never_spans_lines(self):
+        assert wa_desc_html("*a\nb*") == "a\nb"
+
+    def test_underscores_left_alone(self):
+        # hashtags like #Vaccinate_Your_Herd must not turn into italics
+        assert wa_desc_html("#Vaccinate_Your_Herd") == "#Vaccinate_Your_Herd"
+
+    def test_empty(self):
+        assert wa_desc_html("") == ""
+        assert wa_desc_html(None) == ""
+
+
+def test_charts_html_bilingual_with_pdfs():
+    from pagegen_helpers import charts_html, CHARTS
+    import os
+    root = os.path.join(os.path.dirname(__file__), "..")
+    for slug, (key, _alt) in CHARTS.items():
+        out = charts_html(slug, "https://animalhealth.pk")
+        for lang in ("english", "urdu"):
+            for ext in ("webp", "jpg", "pdf"):
+                assert f"/images/charts/{key}-{lang}.{ext}" in out
+                assert os.path.exists(os.path.join(root, "images", "charts", f"{key}-{lang}.{ext}"))
+        assert out.count('alt="') == 2
+    assert charts_html("some-product", "https://animalhealth.pk") == ""
+
+
+class TestFmtPrice:
+    def test_plain_prices_become_brand_format(self):
+        assert fmt_price("Rs 500") == "Rs. 500"
+        assert fmt_price("Rs. 10000") == "Rs. 10,000"
+        assert fmt_price("Rs.40000") == "Rs. 40,000"
+        assert fmt_price("Rs 12,500") == "Rs. 12,500"
+        assert fmt_price("Rs 80/-") == "Rs. 80"
+
+    def test_bare_number_is_a_price(self):
+        assert fmt_price("2000") == "Rs. 2,000"
+        assert fmt_price("380") == "Rs. 380"
+
+    def test_amount_inside_a_note_formatted_in_place(self):
+        assert fmt_price("@235 (Rs 9400)") == "@235 (Rs. 9,400)"
+
+    def test_non_prices_left_as_typed(self):
+        assert fmt_price("Free to Download") == "Free to Download"
+        assert fmt_price("") == ""
+        assert fmt_price(None) == ""
+
+    def test_idempotent(self):
+        for raw in ["Rs 500", "Rs. 10000", "@235 (Rs 9400)", "2000"]:
+            once = fmt_price(raw)
+            assert fmt_price(once) == once

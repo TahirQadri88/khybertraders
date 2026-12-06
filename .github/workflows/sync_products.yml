@@ -42,6 +42,13 @@ jobs:
           FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
         run: python scripts/generate_pages.py
 
+      - name: Fetch YouTube Videos
+        # Refreshes videos.json from the channel's public feed for the
+        # homepage video section. Never blocks the product sync: on any
+        # failure the script keeps the last good videos.json.
+        continue-on-error: true
+        run: python scripts/youtube_feed.py
+
       - name: Validate Generated Output
         # Structural sanity check on what the generator just wrote (valid
         # JSON/XML, matching slugs, no truncated/malformed HTML) -- catches
@@ -54,7 +61,7 @@ jobs:
         run: |
           git config --global user.name "Product-Bot"
           git config --global user.email "bot@animalhealth.pk"
-          git add s/ c/ images/og/ products.json sitemap.xml sitemap.html
+          git add s/ c/ images/og/ products.json sitemap.xml sitemap.html videos.json
           if git diff --staged --quiet; then
             echo "No changes to sync."
             echo "changed=false" >> "$GITHUB_OUTPUT"
@@ -81,8 +88,8 @@ jobs:
           # Clear first so products deleted upstream also disappear from main,
           # rather than lingering as orphaned pages.
           rm -rf s c images/og
-          git checkout "$SRC" -- s c images/og products.json sitemap.xml sitemap.html
-          git add -A s c images/og products.json sitemap.xml sitemap.html
+          git checkout "$SRC" -- s c images/og products.json sitemap.xml sitemap.html videos.json
+          git add -A s c images/og products.json sitemap.xml sitemap.html videos.json
 
           if git diff --staged --quiet; then
             echo "main already has the current generated content; nothing to mirror."

@@ -171,3 +171,40 @@ class TestSitemapCounting:
         (tmp_path / "sitemap.xml").write_text("<urlset><not-closed>", encoding="utf-8")
         problems = validate(tmp_path)
         assert any("not valid XML" in p for p in problems)
+
+
+class TestVideosJson:
+    def test_valid_videos_json_passes(self, tmp_path):
+        _write_minimal_valid_tree(tmp_path)
+        (tmp_path / "videos.json").write_text(json.dumps([{"id": "RbDSSYwL2cY", "title": "x"}]), encoding="utf-8")
+        assert validate(tmp_path) == []
+
+    def test_missing_videos_json_is_fine(self, tmp_path):
+        _write_minimal_valid_tree(tmp_path)
+        assert validate(tmp_path) == []
+
+    def test_bad_video_id_caught(self, tmp_path):
+        _write_minimal_valid_tree(tmp_path)
+        (tmp_path / "videos.json").write_text(json.dumps([{"id": "<script>", "title": "x"}]), encoding="utf-8")
+        assert any("invalid YouTube id" in p for p in validate(tmp_path))
+
+    def test_invalid_json_caught(self, tmp_path):
+        _write_minimal_valid_tree(tmp_path)
+        (tmp_path / "videos.json").write_text("[{", encoding="utf-8")
+        assert any("videos.json is not valid JSON" in p for p in validate(tmp_path))
+
+
+class TestEmojiNames:
+    def test_name_shown_without_emoji_is_accepted(self, tmp_path):
+        _write_minimal_valid_tree(tmp_path)
+        from pagegen_helpers import get_clean_slug
+        data = json.loads((tmp_path / "products.json").read_text())
+        data[0]["name"] = 'Royal CAINA Steel Needle 3/4" (I.M) \U0001F1EA\U0001F1F8'
+        new_slug = get_clean_slug(data[0]["name"])
+        old_page = tmp_path / "s" / f"{data[0]['slug']}.html"
+        old_page.rename(tmp_path / "s" / f"{new_slug}.html")  # page shows the name without the flag
+        sitemap = tmp_path / "sitemap.xml"
+        sitemap.write_text(sitemap.read_text().replace(data[0]["slug"], new_slug), encoding="utf-8")
+        data[0]["slug"] = new_slug
+        (tmp_path / "products.json").write_text(json.dumps(data), encoding="utf-8")
+        assert validate(tmp_path) == []
