@@ -209,7 +209,12 @@
            never covers the hero or the trust strip (the top bar and menu carry WhatsApp there). */
         @media (max-width: 767px) { #whatsapp-float { transition: opacity .25s, transform .25s; } #whatsapp-float.kt-float-wait { opacity: 0; transform: translateY(16px); pointer-events: none; } }
         body:has(#kt-order-bar.show) #back-to-top { bottom: 168px; }
-        .kt-ur { font-family: 'Noto Nastaliq Urdu', 'Manrope', sans-serif; font-weight: 500; } /* one weight loaded (~165 KB): every Urdu line uses it */
+        .kt-fkb { display: block; height: 34px; width: auto; margin-left: auto; }
+        @media (min-width: 640px) { .kt-fkb { height: 40px; } }
+        .kt-ur { font-family: 'KT Nastaliq', 'Noto Nastaliq Urdu', serif; font-weight: 400; }
+        /* Urdu face: Mehr Nastaliq Web (assets/fonts/README.md, CC BY-SA 4.0), the familiar
+           Jameel-style Nastaliq at ~43 KB. It draws small, so Urdu sizes are ~1.3x the
+           Latin size beside it. @font-face is added by loadVideos() when the Urdu area is near. */
         .kt-vid-en { font: 700 12px/16px 'Manrope', sans-serif; letter-spacing: .06em; text-transform: uppercase; color: #131313; min-height: 16px; margin-top: 8px; text-align: right; }
         /* One sliding row at every width (2 cards and a peek on phones, 4 on tablets,
            6 on desktops). Arrows, edge fades and a progress bar show that it scrolls. */
@@ -235,8 +240,8 @@
         .kt-vid-frame img, .kt-vid-frame iframe { width: 100%; height: 100%; object-fit: cover; border: 0; display: block; }
         .kt-vid-play { position: absolute; left: 8px; bottom: 8px; width: 36px; height: 36px; border-radius: 50%; background: #FFF200; color: #000; display: flex; align-items: center; justify-content: center; font-size: 13px; box-shadow: 0 2px 8px rgba(0,0,0,.35); }
         .kt-vid-frame:hover .kt-vid-play { background: #fff; }
-        .kt-vid-ep { font: 500 13px/2 'Noto Nastaliq Urdu', 'Manrope', sans-serif; color: #302E29; text-align: right; margin-top: 6px; }
-        .kt-vid-title { font: 500 16px/2.1 'Noto Nastaliq Urdu', 'Manrope', sans-serif; color: #131313; text-align: right; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; padding-bottom: 4px; }
+        .kt-vid-ep { font: 400 17px/1.9 'KT Nastaliq', 'Noto Nastaliq Urdu', serif; color: #302E29; text-align: right; margin-top: 6px; }
+        .kt-vid-title { font: 400 20px/1.95 'KT Nastaliq', 'Noto Nastaliq Urdu', serif; color: #131313; text-align: right; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; padding-bottom: 4px; }
 
         /* Respect the OS-level "reduce motion" preference: collapse every
            transition/animation to effectively instant rather than removing
@@ -441,7 +446,8 @@
                 <div>
                     <span class="text-brand-maroon font-bold uppercase tracking-widest text-xs font-mono">Useful Information</span>
                     <h2 id="videos-heading" class="text-xl sm:text-2xl font-serif font-extrabold text-brand-dark mt-0.5 leading-tight">Farm Ki Baat &mdash; Video Explainers</h2>
-                    <p class="kt-ur mt-1" style="font-size:17px;line-height:2.1;color:#302E29" lang="ur" dir="rtl">جانوروں کی بیماریوں اور دیکھ بھال پر مختصر ویڈیوز</p>
+                    <img src="images/farm-ki-baat-aslam.svg" alt="فارم کی بات" lang="ur" width="160" height="40" class="kt-fkb mt-3">
+                    <p class="kt-ur mt-1" style="font-size:22px;line-height:1.9;color:#302E29" lang="ur" dir="rtl">جانوروں کی بیماریوں اور دیکھ بھال پر مختصر ویڈیوز</p>
                 </div>
                 <a href="https://www.youtube.com/@animalhealthpk" target="_blank" rel="noopener" class="text-xs font-bold uppercase tracking-widest text-brand-dark underline underline-offset-4 hover:text-brand-maroon whitespace-nowrap">All videos on YouTube &rarr;</a>
                 <span id="videos-count" class="kt-vid-count sm:hidden" hidden></span>
@@ -469,7 +475,7 @@
                     <span class="block text-xs font-bold uppercase tracking-widest text-brand-maroon font-mono">Free tool</span>
                     <span class="block font-serif font-extrabold text-brand-dark text-lg sm:text-xl leading-tight" style="font-stretch:78%">Livestock Weight Calculator</span>
                     <span class="block text-sm text-gray-600 mt-0.5">Find an animal's weight from tape measurements.</span>
-                    <span class="block kt-ur mt-1" style="font-size:16px;line-height:2;color:#302E29" lang="ur" dir="rtl">ناپ سے جانور کا وزن معلوم کریں</span>
+                    <span class="block kt-ur mt-1" style="font-size:20px;line-height:1.9;color:#302E29" lang="ur" dir="rtl">ناپ سے جانور کا وزن معلوم کریں</span>
                 </span>
                 <span class="hidden sm:flex flex-shrink-0 w-10 h-10 rounded-full bg-brand-gold text-brand-dark items-center justify-center group-hover:bg-brand-dark group-hover:text-brand-gold transition" aria-hidden="true"><i class="fas fa-arrow-right"></i></span>
             </a>
@@ -1497,14 +1503,14 @@
             });
             document.head.appendChild(ld);
 
-            // Nastaliq is large, so only fetch it once the section is close.
+            // The Urdu face (~43 KB) is only declared once the Urdu area is close,
+            // so it never competes with the first screen.
             const loadFont = () => {
                 if (document.getElementById('nastaliq-font')) return;
-                const link = document.createElement('link');
-                link.id = 'nastaliq-font';
-                link.rel = 'stylesheet';
-                link.href = 'https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@500&display=swap';
-                document.head.appendChild(link);
+                const style = document.createElement('style');
+                style.id = 'nastaliq-font';
+                style.textContent = "@font-face{font-family:'KT Nastaliq';src:url('assets/fonts/mehr-nastaliq-web-urdu.woff2') format('woff2');font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+FB50-FDFF,U+FE70-FEFF,U+200C-200F,U+2026;}";
+                document.head.appendChild(style);
             };
             if ('IntersectionObserver' in window) {
                 const io = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { loadFont(); io.disconnect(); } }, { rootMargin: '600px' });
