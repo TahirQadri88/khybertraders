@@ -273,7 +273,7 @@ for p in rows:
     urdu = cat_urdu(p['category'])
     price_phrase = price_text(p['priceDisplay'], pack_sizes)
     short_desc = H.escape(seo_product_desc(disp, price_phrase, desc_line, urdu, p.get('isResource', False)))
-    title_e = H.escape(seo_product_title(disp, p.get('isResource', False)))
+    title_e = H.escape(seo_product_title(disp, p.get('isResource', False), p['category']))
     og_title_e = H.escape(f"{disp} — {price_phrase}" if price_phrase and not p.get('isResource', False) else disp)
     price_num = parse_price_num(p['priceDisplay'])
     availability = "https://schema.org/InStock" if p['inStock'] else "https://schema.org/OutOfStock"
@@ -662,7 +662,7 @@ def make_category_page(cat, slug, products):
     og_image = f"{BASE_URL}/images/og/{slug}.png"
     cat_ur = cat_urdu(cat)
     short_desc = H.escape(seo_category_desc(cat_title(cat), CATEGORY_INTROS.get(cat.strip().lower(), ''), len(products), cat_ur))
-    cat_title_e = H.escape(seo_category_title(cat_title(cat)))
+    cat_title_e = H.escape(seo_category_title(cat_title(cat), cat))
 
     ld = {
         "@context": "https://schema.org",
