@@ -219,3 +219,18 @@ class TestSeoText:
         from pagegen_helpers import cat_urdu, CATEGORY_URDU
         assert cat_urdu("a brand new category") == ""
         assert all(k == k.strip().lower() and v for k, v in CATEGORY_URDU.items())
+
+
+class TestSearchTermsInTitles:
+    def test_product_type_word_added_only_when_missing(self):
+        from pagegen_helpers import seo_product_title
+        assert seo_product_title("IVERMECTIN SG 100ML", category="ivomec & other skin inj.").startswith("IVERMECTIN SG 100ML Injection Price in Pakistan")
+        assert seo_product_title("PPR Vaccine Turkey (100 dose)", category="vaccines").startswith("PPR Vaccine Turkey (100 dose) Price")
+        assert seo_product_title("ANTOX 9 100ml (Russia)", category="vaccines").startswith("ANTOX 9 100ml (Russia) Vaccine Price")
+        assert seo_product_title("Oxanid Drench 1000ml", category="dewromer drenches").startswith("Oxanid Drench 1000ml Price")
+        assert seo_product_title("Feeder", category="feeders and nipples") == "Feeder Price in Pakistan | Khyber Traders"
+
+    def test_category_titles_use_search_words(self):
+        from pagegen_helpers import seo_category_title
+        assert seo_category_title("Vaccines", "vaccines").startswith("PPR, Lumpy Skin (LSD) & FMD Vaccine Price in Pakistan")
+        assert seo_category_title("Gripe Water", "gripe water") == "Gripe Water: Wholesale Price in Pakistan | Khyber Traders"

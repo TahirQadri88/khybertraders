@@ -203,10 +203,37 @@ def price_text(price_display, pack_sizes):
     n = parse_price_num(price_display or '')
     return f"Rs. {int(n.replace(',', '')):,}" if n else ''
 
-def seo_product_title(name, is_resource=False):
+# Search Console (Sep-Dec 2026): 67% of query impressions were "<thing>
+# price in pakistan", and people name the product TYPE ("ivermectin
+# injection", "mineral mixture", "ppr vaccine"), which our category names
+# ("ivomec & other skin inj.", "feed premix & minerals mixture") and many
+# product names don't say. These put the searchers' own words in the titles.
+CATEGORY_SEO_TITLE = {
+    'vaccines': 'PPR, Lumpy Skin (LSD) & FMD Vaccine Price in Pakistan',
+    'ivomec & other skin inj.': 'Ivermectin & Ivomec Injection Price in Pakistan',
+    'feed premix & minerals mixture': 'Mineral Mixture & Feed Premix Price in Pakistan',
+    'toxin binders': 'Toxin Binder Price in Pakistan',
+    'dewromer drenches': 'Dewormer Drench (Deworming Medicine) Price in Pakistan',
+    'butter milk for fattening cattle': 'Calf Milk Replacer (Buttery Milk) Price in Pakistan',
+    'liver tonic / growth promoter / digestive support': 'Liver Tonic & Growth Promoter Price in Pakistan',
+}
+# Added to a product's title when its name doesn't already contain it.
+CATEGORY_PRODUCT_WORD = {
+    'vaccines': 'Vaccine',
+    'ivomec & other skin inj.': 'Injection',
+    'feed premix & minerals mixture': 'Mineral Mixture',
+    'toxin binders': 'Toxin Binder',
+    'dewromer drenches': 'Dewormer',
+    'liver tonic / growth promoter / digestive support': 'Liver Tonic',
+}
+
+def seo_product_title(name, is_resource=False, category=''):
     # Pakistanis search "<product> price in Pakistan"; lead with that.
     if is_resource:
         return f"{name} | Free Download | Khyber Traders"
+    word = CATEGORY_PRODUCT_WORD.get((category or '').strip().lower(), '')
+    if word and word.lower() not in name.lower() and not (word == 'Dewormer' and 'drench' in name.lower()):
+        name = f"{name} {word}"
     return f"{name} Price in Pakistan | Khyber Traders"
 
 def seo_product_desc(name, price, desc_line, urdu='', is_resource=False):
@@ -221,8 +248,9 @@ def seo_product_desc(name, price, desc_line, urdu='', is_resource=False):
     if urdu: text += f" {urdu}"
     return truncate_meta(text)
 
-def seo_category_title(cat_name):
-    return f"{cat_name}: Wholesale Price in Pakistan | Khyber Traders"
+def seo_category_title(cat_name, category=''):
+    custom = CATEGORY_SEO_TITLE.get((category or '').strip().lower())
+    return f"{custom} | Khyber Traders" if custom else f"{cat_name}: Wholesale Price in Pakistan | Khyber Traders"
 
 def seo_category_desc(cat_name, intro, count, urdu=''):
     lead = intro or f"Wholesale {cat_name.lower()} for livestock farms."
