@@ -290,8 +290,8 @@
     "category": "vaccines",
     "name": "CUBOLAC 100ml (SPAIN)",
     "slug": "cubolac-100ml-spain",
-    "inStock": false,
-    "priceDisplay": "Rs. 8,000"
+    "inStock": true,
+    "priceDisplay": "Rs. 11,500"
   },
   {
     "category": "vaccines",
@@ -332,7 +332,7 @@
     "category": "vaccines",
     "name": "PPR Vaccine Turkey (100 dose)",
     "slug": "ppr-vaccine-turkey-100-dose",
-    "inStock": false,
+    "inStock": true,
     "priceDisplay": "Rs. 3,500"
   },
   {
@@ -346,14 +346,14 @@
     "category": "vaccines",
     "name": "FMD (Foot & Mouth Disease) Vaccine Russian Aqua / Jel Base",
     "slug": "fmd-foot-and-mouth-disease-vaccine-russian-aqua--jel-base",
-    "inStock": false,
-    "priceDisplay": "Rs. 9,500"
+    "inStock": true,
+    "priceDisplay": "Rs. 9,800"
   },
   {
     "category": "vaccines",
     "name": "Aftodoll 50ml (FMD Vaccine) Turkey 🇹🇷",
     "slug": "aftodoll-50ml-fmd-vaccine-turkey-",
-    "inStock": false,
+    "inStock": true,
     "priceDisplay": "Rs. 7,500"
   },
   {
