@@ -146,6 +146,11 @@ CHARTS = {
         "vaccine-chart",
         "Vaccination chart for cattle and goats: FMD, HS, clostridial, LSD and PPR vaccines "
         "with doses, schedule, brands and how to store vaccines"),
+    "useful-information-for-fattening-and-qurbani-animals": (
+        "qurbani-basics-chart",
+        "7 basics for Qurbani and fattening animals: deworming drenches, skin injection, "
+        "mineral and vitamin premix, buttery milk, digestion and liver tonic, toxin binder "
+        "and vaccines (FMD, HS, enterotoxemia, black quarter, lumpy skin, PPR), with brands"),
 }
 
 def charts_html(slug, base_url):
