@@ -269,6 +269,10 @@
            never covers the hero or the trust strip (the top bar and menu carry WhatsApp there). */
         @media (max-width: 767px) { #whatsapp-float { transition: opacity .25s, transform .25s; } #whatsapp-float.kt-float-wait { opacity: 0; transform: translateY(16px); pointer-events: none; } }
         body:has(#kt-order-bar.show) #back-to-top { bottom: 168px; }
+        .kt-lang { display: flex; gap: 6px; padding: 10px 12px 0; }
+        .kt-lang button { flex: 1; min-height: 40px; border: 1px solid #131313; border-radius: 999px; background: #fff; color: #131313; font: 700 15px/1 'Manrope', sans-serif; }
+        .kt-lang button .kt-ur { font-size: 19px; line-height: 1; }
+        .kt-lang button.on { background: #131313; color: #FFF200; }
         .kt-fkb { display: block; height: 34px; width: auto; margin-left: auto; }
         @media (min-width: 640px) { .kt-fkb { height: 40px; } }
         .kt-ur { font-family: 'KT Nastaliq', 'Noto Nastaliq Urdu', serif; font-weight: 400; }
@@ -893,13 +897,21 @@
             const container = document.getElementById('resources-container');
             const resources = allProducts.filter(p => p.isResource);
             section.classList.toggle('hidden', resources.length === 0);
-            container.innerHTML = resources.map(p => {
+            // Bilingual charts (CHART_IMAGES) get an English / اردو switch on the card;
+            // the picture and the Download button follow the chosen language.
+            if (resources.some(p => CHART_IMAGES[getCleanSlug(p.name)]) && window.ktLoadUrduFont) window.ktLoadUrduFont();
+            container.innerHTML = resources.map((p, idx) => {
                 const img = p.images[0] || '';
+                const bilingual = !!CHART_IMAGES[getCleanSlug(p.name)];
                 const plainDesc = waDescPlain(stripEmoji(p.desc)).replace(/\n+/g, ' ').trim();
                 return `
-                <div class="bg-white border border-[#E7E3D8] hover:border-brand-dark rounded-lg transition flex flex-col overflow-hidden">
+                <div class="bg-white border border-[#E7E3D8] hover:border-brand-dark rounded-lg transition flex flex-col overflow-hidden" data-res="${idx}">
+                    ${bilingual ? `<div class="kt-lang" role="group" aria-label="Chart language">
+                        <button type="button" class="on" aria-pressed="true" onclick="ktResLang(${idx},0)">English</button>
+                        <button type="button" aria-pressed="false" onclick="ktResLang(${idx},1)"><span class="kt-ur" lang="ur" dir="rtl">اردو</span></button>
+                    </div>` : ''}
                     <div class="bg-[#F6F3EA] aspect-[3/4] flex items-center justify-center">
-                        ${img ? `<img src="${cldOptimize(img,400)}" alt="${p.name.replace(/"/g,'&quot;')}" class="w-full h-full object-contain cursor-zoom-in" onclick="openLightbox('${img}')" loading="lazy">`
+                        ${img ? `<img src="${cldOptimize(img,400)}" alt="${p.name.replace(/"/g,'&quot;')}" class="kt-res-img w-full h-full object-contain cursor-zoom-in" onclick="openLightbox(this.dataset.full)" data-full="${img}" loading="lazy">`
                               : `<i class="fas fa-file-download text-gray-300 text-3xl"></i>`}
                     </div>
                     <div class="p-4 flex flex-col flex-grow">
@@ -908,7 +920,7 @@
                         <p class="text-sm text-gray-600 mb-3 line-clamp-2 leading-relaxed">${plainDesc || 'Free downloadable reference chart.'}</p>
                         <div class="grid grid-cols-2 gap-2 mt-auto">
                             ${img
-                                ? `<a href="${img}" download target="_blank" class="kt-btn kt-btn-dark kt-btn-sm"><i class="fas fa-download"></i> Download</a>`
+                                ? `<a href="${bilingual ? img.replace(/\.jpg$/, '.pdf') : img}" download target="_blank" class="kt-res-dl kt-btn kt-btn-dark kt-btn-sm"><i class="fas fa-download"></i> ${bilingual ? 'Download PDF' : 'Download'}</a>`
                                 : `<button disabled class="kt-btn kt-btn-line kt-btn-sm opacity-50 cursor-not-allowed">Unavailable</button>`}
                             <button onclick="shareProductNative(event,'${p.name.replace(/'/g,"\\'")}')" class="kt-btn kt-btn-line kt-btn-sm"><i class="fas fa-share-nodes"></i> Share</button>
                         </div>
@@ -917,6 +929,19 @@
             }).join('');
             retriggerFade(container);
         }
+        // Switch a bilingual chart card between English (0) and Urdu (1).
+        window.ktResLang = function (idx, lang) {
+            const card = document.querySelector(`#resources-container [data-res="${idx}"]`);
+            const p = allProducts.filter(x => x.isResource)[idx];
+            const urls = p && CHART_IMAGES[getCleanSlug(p.name)];
+            if (!card || !urls) return;
+            const url = urls[lang];
+            const im = card.querySelector('.kt-res-img');
+            if (im) { im.src = cldOptimize(url, 400); im.dataset.full = url; }
+            const dl = card.querySelector('.kt-res-dl');
+            if (dl) dl.href = url.replace(/\.jpg$/, '.pdf');
+            card.querySelectorAll('.kt-lang button').forEach((b, i) => { b.classList.toggle('on', i === lang); b.setAttribute('aria-pressed', String(i === lang)); });
+        };
 
         window.openCategoryModal = (category, specificItemName = null) => {
             const grid = document.getElementById('modal-grid');
