@@ -261,3 +261,260 @@ def seo_category_desc(cat_name, intro, count, urdu=''):
     lead = intro or f"Wholesale {cat_name.lower()} for livestock farms."
     text = f"{count} products" + (f" ({urdu})" if urdu else "") + f". {lead}"
     return truncate_meta(text)
+
+
+# ── Chart text (Dec 2026) ────────────────────────────────────────────
+# The vaccine chart page was a picture with ~96 words Google could read,
+# so it ranked around position 36 for "vaccination schedule" searches. The
+# same facts as text, copied from the owner's English and Urdu charts
+# (images/charts/vaccine-chart-*.jpg) and nothing more: the chart gives no
+# PPR repeat interval, so neither does this.
+VACCINE_CHART_SLUG = "useful-information---cattle-vaccination-chart-and-dosage-schedule"
+VACCINE_SCHEDULE = [
+    # (disease, what it is, cow & buffalo, sheep & goat, when, extra, brands,
+    #  urdu disease, urdu what, urdu dose line, urdu when)
+    ("FMD", "Foot &amp; mouth disease", "2 ml", "1 ml", "Twice a year", "",
+     "Arriah FMD (Russia, 50 ml), Aftodoll Jel (Turkey, 50 ml)",
+     "منہ کھر", "ایف ایم ڈی", "گائے، بھینس: 2ml · بھیڑ، بکری: 1ml", "سال میں دو بار"),
+    ("HS", "Haemorrhagic septicaemia", "2 ml", "1 ml", "Every 6 to 12 months", "",
+     "Dilphes HS (Spain, 100 ml)",
+     "گل گھوٹو", "ایچ ایس", "گائے، بھینس: 2ml · بھیڑ، بکری: 1ml", "ہر 6 سے 12 ماہ بعد"),
+    ("Clostridial", "For several diseases like ETV (enterotoxemia), black quarter, sudden death and red water",
+     "4 to 5 ml (depends on brand)", "2 ml", "2nd dose after 28 days, then twice a year", "",
+     "Antox 9 (Russia, 100 ml), Cubolac 7 (Spain, 250 ml)",
+     "کلوسٹریڈیل", "ای ٹی وی، چوڑے مار، اچانک موت، ریڈ واٹر جیسی کئی بیماریوں کے لیے",
+     "گائے، بھینس: 4 سے 5ml، برانڈ کے مطابق · بھیڑ، بکری: 2ml", "28 دن بعد دوسری خوراک، پھر سال میں دو بار"),
+    ("LSD", "Lumpy skin disease", "2 ml (cow)", "", "Once a year", "use within 2 hours",
+     "LSD-NDoll (Turkey, 10 doses)",
+     "لمپی سکن", "ایل ایس ڈی", "گائے: 2ml", "سال میں ایک بار، ملانے کے 2 گھنٹے میں لگائیں"),
+    ("PPR", "For goats only", "", "1 ml (goat)", "", "use within 2 hours",
+     "Pest Doll-S (Turkey, 100 doses), Arriah PPR (Russia, 50 doses)",
+     "پی پی آر", "صرف بکریوں کے لیے", "بکری: 1ml", "ملانے کے 2 گھنٹے میں لگائیں"),
+]
+VACCINE_STORAGE_EN = ["Fridge, 2 to 8 °C. Never in the freezer.", "Keep in the dark, away from sunlight.",
+                      "Shake liquid vaccines well before use.", "Opened liquid vial: use within 6 to 8 hours."]
+VACCINE_STORAGE_UR = ["فریج میں رکھیں، 2 سے 8 ڈگری پر، فریزر میں نہیں۔", "اندھیرے میں رکھیں، دھوپ سے بچائیں۔",
+                      "مائع ویکسین لگانے سے پہلے خوب ہلائیں۔", "کھلی مائع شیشی 6 سے 8 گھنٹے میں ختم کریں۔"]
+
+def chart_text_html(slug):
+    """The chart's content as readable text (English, then Urdu), or ''."""
+    if slug in CHART_BLOCKS:
+        return _blocks_html(CHART_BLOCKS[slug])
+    if slug != VACCINE_CHART_SLUG:
+        return ""
+    en = []
+    for d, what, big, small, when, extra, brands, *_ in VACCINE_SCHEDULE:
+        rows = []
+        if big: rows.append(f"<li><strong>Cow &amp; buffalo:</strong> {big}</li>")
+        if small: rows.append(f"<li><strong>Sheep &amp; goat:</strong> {small}</li>")
+        if when: rows.append(f"<li><strong>When:</strong> {when}</li>")
+        if extra: rows.append(f"<li><strong>After mixing:</strong> {extra}</li>")
+        rows.append(f"<li><strong>Brands:</strong> {brands}</li>")
+        en.append(f'<div class="vt-row"><h3>{d} vaccine schedule <span>{what}</span></h3><ul>{"".join(rows)}</ul></div>')
+    ur = "".join(f'<div class="vt-row"><h3>{u_d} <span>{u_what}</span></h3><ul>{"".join(f"<li>{x}</li>" for x in u_dose.split(" · "))}<li>{u_when}</li></ul></div>'
+                 for *_, u_d, u_what, u_dose, u_when in VACCINE_SCHEDULE)
+    return ('<section class="vt"><h2>Vaccination schedule for cattle, buffalo, sheep and goats</h2>'
+            + "".join(en)
+            + '<div class="vt-row"><h3>How to store vaccines <span>Cold chain</span></h3><ul>'
+            + "".join(f"<li>{s}</li>" for s in VACCINE_STORAGE_EN) + '</ul></div>'
+            + '<p class="vt-note">Vaccinate on your vet&#39;s advice. Vaccines are supplied in Karachi only (cold chain).</p>'
+            + '<div class="vt-ur" lang="ur" dir="rtl"><h2>مویشیوں اور بکریوں کا ویکسین چارٹ</h2>' + ur
+            + '<div class="vt-row"><h3>ویکسین کیسے رکھیں</h3><ul>' + "".join(f"<li>{s}</li>" for s in VACCINE_STORAGE_UR) + '</ul></div>'
+            + '<p class="vt-note">ویکسین ڈاکٹر کے مشورے سے لگوائیں۔ ویکسین صرف کراچی میں دستیاب۔</p></div></section>')
+
+AI_CHART_SLUG = "useful-information---protocol-of-artificial-insemination-ai"
+FATTENING_CHART_SLUG = "useful-information-for-fattening-and-qurbani-animals"
+
+# The other charts as text, same rule: only what the owner's chart says.
+# Each: English h2, intro, rows (heading, sub line, list items), note; then
+# the Urdu version. Brand names stay in the English half only, so no line
+# mixes Urdu and English.
+CHART_BLOCKS = {
+    AI_CHART_SLUG: {
+        "h2": "OV Synch (Ovsynch) protocol: insemination without heat (estrus) detection",
+        "intro": "Heat synchronization for artificial insemination (A.I.) in cow, buffalo, sheep and goat.",
+        "rows": [
+            ("Day 0: β-Carotene + Vitamin E, then GnRH", "Same day", [
+                "<strong>β-Carotene + Vit. E:</strong> 3.5 to 7 ml per 100 kg body weight",
+                "<strong>Brand:</strong> Dalmavital (Italy)",
+                "<strong>GnRH, same day:</strong> cow &amp; buffalo 2 ml (Conceptal 2.5 ml), sheep &amp; goat 1 ml",
+                "<strong>GnRH brands:</strong> Dalmarelin (Italy, lecirelin), Conceptal (Star Laboratories, Pakistan, buserelin), Gonavet Veyx (Germany, gonadorelin)"]),
+            ("Day 7: PG (prostaglandin)", "7 days later", [
+                "<strong>Dose:</strong> cow &amp; buffalo 2 ml, sheep &amp; goat 1 ml",
+                "<strong>Brands:</strong> Dalmazin (Italy, D-cloprostenol), PGF Veyx (Germany, cloprostenol), Cyclomate (Star Laboratories, Pakistan, cloprostenol), Fertagyl (Mylab, Pakistan, cloprostenol)"]),
+            ("Day 9: GnRH", "2 days later", [
+                "<strong>Dose:</strong> cow &amp; buffalo 2 ml (Conceptal 2.5 ml), sheep &amp; goat 1 ml",
+                "<strong>Brands:</strong> same as Day 0"]),
+            ("Day 10: Perform A.I.", "12 to 20 hours later", [
+                "<strong>When:</strong> within 12 to 20 hours after the Day 9 injection"]),
+        ],
+        "note": "For information only. Consult a veterinary doctor before use.",
+        "ur": {
+            "h2": "اووسنک پروٹوکول: ہیٹ (ایسٹرس) معلوم کیے بغیر تخم ریزی",
+            "intro": "مصنوعی تخم ریزی (اے آئی) کے لیے: گائے، بھینس، بھیڑ، بکری",
+            "rows": [
+                ("دن 0: بیٹا کیروٹین + وٹامن ای", "پھر، اسی دن جی این آر ایچ", [
+                    "بیٹا کیروٹین + وٹامن ای: 3.5 سے 7 ملی لیٹر فی 100 کلو وزن",
+                    "جی این آر ایچ: گائے / بھینس 2 ملی لیٹر (کانسیپٹل 2.5 ملی لیٹر)",
+                    "بھیڑ / بکری 1 ملی لیٹر"]),
+                ("دن 7: پی جی (پراسٹاگلینڈن)", "7 دن بعد", [
+                    "گائے / بھینس 2 ملی لیٹر", "بھیڑ / بکری 1 ملی لیٹر"]),
+                ("دن 9: جی این آر ایچ", "2 دن بعد", [
+                    "گائے / بھینس 2 ملی لیٹر (کانسیپٹل 2.5 ملی لیٹر)", "بھیڑ / بکری 1 ملی لیٹر", "دن 0 والے برانڈ"]),
+                ("دن 10: تخم ریزی (اے آئی) کریں", "12 سے 20 گھنٹے بعد", [
+                    "دن 9 کے انجکشن کے 12 سے 20 گھنٹے کے اندر"]),
+            ],
+            "note": "نوٹ: صرف معلومات کے لیے۔ استعمال سے پہلے ویٹرنری ڈاکٹر سے مشورہ کریں۔",
+        },
+    },
+    FATTENING_CHART_SLUG: {
+        "h2": "7 basics for Qurbani and fattening animals",
+        "intro": "Your Qurbani animal eats a lot… but doesn&#39;t gain weight? Check these seven basics.",
+        "rows": [
+            ("1. Deworming", "Medicine for worms in the stomach, liver, lungs and intestines", [
+                "<strong>Effective drenches:</strong> NilzTong Drench (China), Cloxa Gold Drench (Pakistan), Tramazol (Albendazole) (Ireland), Atrizole Drench (Pakistan), Thunder Drench (Pakistan), Trifas Liquid (Pakistan)"]),
+            ("2. Skin injection", "For ticks on the skin and hair diseases", [
+                "<strong>Brands:</strong> any good company, such as Ivermectin (SG) (China), Ecomectin (UK), Unimec Plus (Hilton Pharma, Pakistan)"]),
+            ("3. Mineral + vitamin premix", "Strength powder to mix in ration and fodder", [
+                "<strong>Brands:</strong> Heavy Gold 5 in 1 (20 kg), Mega V Mix (Turkey, 20 kg), Power V Mix (5 kg)"]),
+            ("4. Buttery milk", "Full cream milk for weight gain and a shining coat", [
+                "<strong>Contains:</strong> 26–28% milk fat, 34% protein; 1 kg makes 10 L milk; 20 kg bag", "<strong>For:</strong> calves, goats and sheep"]),
+            ("5. Digestion and liver tonic", "Growth promoter that helps digest fodder and corrects liver function", [
+                "<strong>Brands:</strong> Hepta-Sef Liver Tonic Syrup, Life Gripe Water"]),
+            ("6. Toxin binder", "Clay based and yeast based. Binds toxins in fodder and protects against zehr-baad and stomach diseases", [
+                "<strong>Brands:</strong> Novasil Plus (BASF, USA), Mega-Tox Plus (Turkey), Mega-Tox Plain (Turkey)"]),
+            ("7. All vaccines", "Most important. Imported, cold chain maintained", [
+                "<strong>Vaccines:</strong> FMD, HS, enterotoxemia, black quarter, lumpy skin, PPR",
+                f'<a href="/s/{VACCINE_CHART_SLUG}.html">See the vaccination schedule &rarr;</a>']),
+        ],
+        "note": "General information only. Ask your veterinary doctor about dose and timing.",
+        "ur": {
+            "h2": "قربانی اور گوشت والے جانوروں کا وزن بڑھانے کے لیے 7 بنیادی چیزیں",
+            "intro": "قربانی کا جانور کھاتا تو بہت ہے… لیکن بنتا نہیں؟",
+            "rows": [
+                ("پیٹ کے کیڑوں کی دوائی", "", ["پیٹ، جگر، معدے، پھیپھڑوں اور آنتوں کے کیڑوں کے لیے"]),
+                ("اسکن والا انجکشن", "", ["چمڑے میں لگی چیچڑیوں اور بالوں کی بیماریوں کے لیے"]),
+                ("طاقت کا پاؤڈر", "منرل اور وٹامن پری مکس", ["راشن اور چارے میں مکس کرنے والا طاقت کا پاؤڈر"]),
+                ("بٹری ملک", "", ["وزن بڑھانے اور کھال میں چمک لانے کے لیے فُل کریم دودھ", "بچھڑوں، بکروں اور بھیڑوں کے لیے"]),
+                ("ہاضمے اور جگر کا ٹانک", "گروتھ پروموٹر", ["چارے کو ہضم کروانے اور جگر کے فعل کو درست کرنے کے لیے"]),
+                ("ٹاکسن بائنڈر", "مٹی والا اور ییسٹ والا", ["چارے کا زہریلا مواد باندھ کر زہر باد اور پیٹ کی بیماریوں سے بچاتا ہے"]),
+                ("ساری ویکسین", "سب سے ضروری", ["امپورٹڈ، کولڈ چین میں محفوظ", "منہ کھر، گل گھوٹو، انٹیروٹوکسیمیا، چوڑے مار، لمپی سکن، پی پی آر"]),
+            ],
+            "note": "یہ عمومی معلومات ہیں؛ مقدار اور وقت اپنے ویٹرنری ڈاکٹر سے پوچھیں۔",
+        },
+    },
+}
+
+
+def _block_rows(rows):
+    out = []
+    for h3, sub, items in rows:
+        span = f" <span>{sub}</span>" if sub else ""
+        out.append(f'<div class="vt-row"><h3>{h3}{span}</h3><ul>'
+                   + "".join(f"<li>{x}</li>" for x in items) + "</ul></div>")
+    return "".join(out)
+
+
+def _blocks_html(b):
+    u = b["ur"]
+    return ('<section class="vt">'
+            f'<h2>{b["h2"]}</h2><p class="vt-intro">{b["intro"]}</p>' + _block_rows(b["rows"])
+            + f'<p class="vt-note">{b["note"]}</p>'
+            + f'<div class="vt-ur" lang="ur" dir="rtl"><h2>{u["h2"]}</h2><p class="vt-intro">{u["intro"]}</p>'
+            + _block_rows(u["rows"]) + f'<p class="vt-note">{u["note"]}</p></div></section>')
+
+
+# Title / description for chart pages, in the words people search.
+RESOURCE_SEO = {
+    # slug: (<title>, meta description, visible H1, small line under the H1).
+    # The H1 stays short and clean; search words go in the line under it,
+    # the description and the chart text, so the page reads well to people.
+    VACCINE_CHART_SLUG: (
+        "Cattle & Goat Vaccination Chart: FMD, HS, LSD, PPR Schedule | Khyber Traders",
+        "Vaccine schedule for cows, buffaloes, sheep and goats: FMD, HS, clostridial (ETV), "
+        "LSD and PPR. Dose, how often, brands and storage. English and Urdu chart.",
+        "Cattle &amp; Goat Vaccination Chart",
+        "FMD, HS, LSD, PPR and ETV vaccine schedule with doses and brands, in English and Urdu"),
+    AI_CHART_SLUG: (
+        "OV Synch Protocol for A.I.: Heat Synchronization Chart | Khyber Traders",
+        "Ovsynch protocol for cow, buffalo, sheep and goat: Day 0 GnRH, Day 7 PG, Day 9 GnRH, "
+        "A.I. 12 to 20 hours later. Doses and brands. English and Urdu chart.",
+        "OV Synch Protocol for A.I.",
+        "Heat synchronization (Ovsynch) for cow, buffalo, sheep and goat: day-by-day doses and brands"),
+    FATTENING_CHART_SLUG: (
+        "7 Basics for Qurbani & Fattening Animals (Weight Gain) | Khyber Traders",
+        "Qurbani animal eats a lot but doesn't gain weight? Deworming, skin injection, mineral premix, "
+        "buttery milk, liver tonic, toxin binder and vaccines. English and Urdu.",
+        "7 Basics for Qurbani &amp; Fattening Animals",
+        "When your animal eats a lot but doesn&#39;t gain weight: what to check, with brands"),
+}
+
+FATTENING_LINK_CATEGORIES = {
+    "dewromer drenches", "ivomec & other skin inj.", "feed premix & minerals mixture",
+    "butter milk for fattening cattle", "liver tonic / growth promoter / digestive support",
+    "gripe water", "toxin binders",
+}
+
+
+def schedule_link_html(category, base_url, slug=None):
+    """A link from product/category pages to the matching chart page, or ''."""
+    cat = (category or '').strip().lower()
+    if cat == 'vaccines':
+        target, title, text = VACCINE_CHART_SLUG, 'Vaccination schedule', 'FMD, HS, LSD and PPR: doses and when to give them'
+    elif cat in FATTENING_LINK_CATEGORIES:
+        target, title, text = FATTENING_CHART_SLUG, 'Animal not gaining weight?', '7 basics for Qurbani and fattening animals'
+    else:
+        return ""
+    if target == slug:
+        return ""
+    return (f'<a class="vt-link" href="{base_url}/s/{target}.html">'
+            f'<strong>{title}</strong><span>{text}</span><b aria-hidden="true">&rarr;</b></a>')
+
+
+# ── Old product URLs that Google still knows (Dec 2026) ─────────────
+# GitHub Pages can't send a 301, so each old slug gets a tiny page with a
+# canonical tag and an instant refresh to the new one. Only clear renames
+# (checked in git history); anything unclear stays a 404.
+REDIRECTS = {
+    # renamed 8 Oct 2026; the old page's text was "DILPHES HS VACCINE SPAIN 100ML"
+    "hs-and-pasturella-vaccine": "dilphes-hs-vaccine-100ml-spain-",
+    # renamed 3 Jul 2026 (CMR added to the name)
+    "buttery-milk-powder-26-28-milk-fat-with-34-protein": "buttery-milk-powder-cmr-26-28-milk-fat-with-34-protein",
+    # renamed 14 Feb 2026 ("Useful Information - " added)
+    "protocol-of-artificial-insemination-ai": "useful-information---protocol-of-artificial-insemination-ai",
+}
+
+
+def redirect_page_html(target_url):
+    """A minimal redirect page: canonical + instant refresh + a plain link."""
+    return ('<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8">'
+            '<title>Moved | Khyber Traders</title>'
+            f'<link rel="canonical" href="{target_url}">'
+            f'<meta http-equiv="refresh" content="0; url={target_url}">'
+            f'<script>location.replace("{target_url}")</script>'
+            '</head><body>'
+            f'<p>This page has moved: <a href="{target_url}">{target_url}</a></p>'
+            '</body></html>\n')
+
+
+# Pages whose content changed without a product edit in the admin panel,
+# so the sitemap's lastmod can say so. Key "" is the homepage.
+CONTENT_UPDATED = {
+    "": "2026-12-17",
+    VACCINE_CHART_SLUG: "2026-12-17",
+    AI_CHART_SLUG: "2026-12-17",
+    FATTENING_CHART_SLUG: "2026-12-17",
+}
+
+
+def rotated_related(rows_in_cat, name, n=4):
+    """Pick n neighbours that follow this product in its category (wrapping
+    around), in-stock first. Each product then gets linked from about n
+    others, instead of the first few products getting every link."""
+    names = [r['name'] for r in rows_in_cat]
+    i = names.index(name) if name in names else -1
+    others = rows_in_cat[i + 1:] + rows_in_cat[:max(i, 0)] if i >= 0 else list(rows_in_cat)
+    others = [r for r in others if r['name'] != name]
+    ordered = [r for r in others if r.get('inStock', True) is not False] + \
+              [r for r in others if r.get('inStock', True) is False]
+    return ordered[:n]

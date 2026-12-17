@@ -2,6 +2,8 @@ import os, re, json, urllib.parse, tempfile, html as H
 from datetime import datetime, timezone
 from pagegen_helpers import get_clean_slug, parse_price_num, cat_title, truncate_meta, cld_optimize, icon_for, charts_html, CHARTS, wa_desc_html, fmt_price, strip_emoji, PACK_PHOTOS
 from pagegen_helpers import cat_urdu, price_text, seo_product_title, seo_product_desc, seo_category_title, seo_category_desc
+from pagegen_helpers import chart_text_html, RESOURCE_SEO, schedule_link_html
+from pagegen_helpers import REDIRECTS, redirect_page_html, CONTENT_UPDATED, rotated_related
 
 BASE_URL = "https://animalhealth.pk"
 TODAY = datetime.now(timezone.utc).strftime('%Y-%m-%d')
@@ -98,6 +100,28 @@ a { color: inherit; text-decoration: none; }
 .chart figcaption { font-family: 'Archivo', sans-serif; font-weight: 700; font-size: 15px; margin-bottom: 8px; }
 .chart img { width: 100%; height: auto; display: block; border: 1px solid #E7E3D8; border-radius: 8px; margin-bottom: 10px; }
 .chart .btn { width: 100%; justify-content: center; }
+.vt { border-top: 1px solid #E7E3D8; padding-top: 22px; margin: 8px 0 30px; }
+.vt h2 { font-family: 'Archivo', sans-serif; font-stretch: 78%; font-weight: 800; font-size: 26px; line-height: 1.15; margin-bottom: 14px; }
+.vt-row { background: #fff; border: 1px solid #E7E3D8; border-radius: 8px; padding: 14px 16px; margin-bottom: 10px; }
+.vt-row h3 { font-family: 'Archivo', sans-serif; font-stretch: 78%; font-weight: 800; font-size: 20px; margin-bottom: 6px; }
+.vt-row h3 span { display: block; font-family: 'Manrope', sans-serif; font-stretch: 100%; font-weight: 400; font-size: 15px; color: #4B5563; }
+.vt-row ul { list-style: none; font-size: 16px; line-height: 1.6; }
+.vt-note { font-size: 14px; color: #4B5563; margin: 6px 0 18px; }
+.vt-sub { font-size: 16px; color: #4B5563; margin: -4px 0 12px; line-height: 1.5; }
+.vt-intro { font-size: 16px; color: #4B5563; margin: -6px 0 14px; }
+.vt-row ul a { font-weight: 700; color: #131313; text-decoration: underline; text-underline-offset: 4px; }
+.vt-ur { font-stretch: 100%; font-family: 'KT Nastaliq', 'Noto Nastaliq Urdu', serif; text-align: right; margin-top: 18px; }
+.vt-ur h2 { font-stretch: 100%; font-family: 'KT Nastaliq', 'Noto Nastaliq Urdu', serif; font-weight: 400; font-size: 26px; line-height: 1.9; }
+.vt-ur .vt-row h3 { font-stretch: 100%; font-family: 'KT Nastaliq', 'Noto Nastaliq Urdu', serif; font-weight: 400; font-size: 22px; line-height: 1.9; }
+.vt-ur .vt-row h3 span, .vt-ur .vt-row ul, .vt-ur .vt-note, .vt-ur .vt-intro { font-family: 'KT Nastaliq', 'Noto Nastaliq Urdu', serif; font-size: 19px; line-height: 2.2; }
+.vt-ur .vt-row h3 span, .vt-ur .vt-note, .vt-ur .vt-intro { color: #302E29; }
+.vt-ur, .vt-ur * { letter-spacing: 0 !important; }
+.vt-ur h2 { margin-bottom: 14px; } .vt-ur .vt-intro { margin-top: 0; } .vt-ur .vt-row h3 { margin-bottom: 4px; }
+.vt-link { display: grid; grid-template-columns: 1fr auto; column-gap: 12px; align-items: center; background: #fff; border: 1px solid #E7E3D8; border-radius: 8px; padding: 12px 16px; margin: 0 0 18px; max-width: 460px; color: #131313; text-decoration: none; }
+.vt-link:hover { border-color: #131313; }
+.vt-link strong { font-weight: 700; font-size: 16px; }
+.vt-link span { grid-column: 1; font-size: 14px; color: #4B5563; }
+.vt-link b { grid-column: 2; grid-row: 1 / span 2; font-size: 20px; }
 .thumbs { display: flex; gap: 8px; margin-bottom: 20px; flex-wrap: wrap; }
 .thumbs img { width: 64px; height: 64px; object-fit: cover; background: #fff; border: 2px solid #E7E3D8; border-radius: 6px; cursor: pointer; transition: border-color 0.15s; }
 .thumbs img:hover { border-color: #FFF200; }
@@ -225,12 +249,11 @@ for r in rows:
         rows_by_cat.setdefault(r['category'], []).append(r)
 
 def related_html(p):
-    others = [r for r in rows_by_cat.get(p['category'], []) if r['name'] != p['name']]
-    others = [r for r in others if r.get('inStock', True) is not False] + [r for r in others if r.get('inStock', True) is False]
+    others = rotated_related(rows_by_cat.get(p['category'], []), p['name'])
     if not others:
         return ''
     cards = []
-    for r in others[:4]:
+    for r in others:
         packs = r.get('packSizes') or []
         if packs:
             price = f'{packs[0].get("size","")} {packs[0].get("price","")}{" +" if len(packs) > 1 else ""}'
@@ -275,6 +298,12 @@ for p in rows:
     short_desc = H.escape(seo_product_desc(disp, price_phrase, desc_line, urdu, p.get('isResource', False)))
     title_e = H.escape(seo_product_title(disp, p.get('isResource', False), p['category']))
     og_title_e = H.escape(f"{disp} — {price_phrase}" if price_phrase and not p.get('isResource', False) else disp)
+    if get_clean_slug(name) in RESOURCE_SEO:
+        _t, _d, h1_e, _sub = RESOURCE_SEO[get_clean_slug(name)]
+        title_e, short_desc, og_title_e = H.escape(_t), H.escape(_d), H.escape(_t.split(' | ')[0])
+        sub_html = f'<p class="vt-sub">{_sub}</p>'
+    else:
+        h1_e, sub_html = None, ''
     price_num = parse_price_num(p['priceDisplay'])
     availability = "https://schema.org/InStock" if p['inStock'] else "https://schema.org/OutOfStock"
     is_resource = p.get('isResource', False)
@@ -475,14 +504,17 @@ for p in rows:
     </div>
     <div class="crumb"><a href="{BASE_URL}/">Home</a> &rsaquo; <a href="{cat_link}">{cat_e}</a> &rsaquo; {name_e}</div>
     {charts_html(slug, BASE_URL) or f'<img class="product-img" id="main-img" src="{cld_optimize(img, 700)}" alt="{alt_e}" loading="lazy">' + thumbs_html}
-    <h1>{name_e}</h1>
+    <h1>{h1_e or name_e}</h1>
+    {sub_html}
     {f'<p class="ur" lang="ur" dir="rtl">{H.escape(urdu)}</p>' if urdu else ''}
     {price_html}
     {stock_html}
     <p class="desc">{desc_html}</p>
+    {schedule_link_html(p['category'], BASE_URL, slug)}
     <div class="cta">
     {cta_html}
     </div>
+    {chart_text_html(slug)}
     {'' if p.get('isResource') else related_html(p)}
     </div>
     {footer_html()}
@@ -658,7 +690,9 @@ CATEGORY_INTROS = {
 def make_category_page(cat, slug, products):
     cat_e = H.escape(cat_title(cat))
     page_url = f"{BASE_URL}/c/{slug}.html"
-    interactive_link = f"{BASE_URL}/?cat={slug}"
+    # "#cat=" rather than "?cat=": the button still opens the catalogue on this
+    # category, but Google doesn't treat a #-link as a separate page to index.
+    interactive_link = f"{BASE_URL}/#cat={slug}"
     og_image = f"{BASE_URL}/images/og/{slug}.png"
     cat_ur = cat_urdu(cat)
     short_desc = H.escape(seo_category_desc(cat_title(cat), CATEGORY_INTROS.get(cat.strip().lower(), ''), len(products), cat_ur))
@@ -746,6 +780,7 @@ def make_category_page(cat, slug, products):
     {f'<p class="ur" lang="ur" dir="rtl">{H.escape(cat_ur)}</p>' if cat_ur else ''}
     {f'<p class="desc">{H.escape(CATEGORY_INTROS[cat.strip().lower()])}</p>' if cat.strip().lower() in CATEGORY_INTROS else ''}
     <p class="desc" style="margin-bottom:6px">{len(products)} product{'s' if len(products) != 1 else ''} available for wholesale order.</p>
+    {schedule_link_html(cat, BASE_URL)}
     <div class="cta"><a class="btn btn-primary" href="{interactive_link}">Open in the catalogue <i class="fas fa-arrow-right"></i></a></div>
     <div class="grid">
     {''.join(cards)}
@@ -775,6 +810,13 @@ for folder, ext in (("c", ".html"), ("images/og", ".png")):
 
 print(f"Generated {len(live_slugs)} category pages.")
 
+# ── Redirect pages for old product URLs (not in the sitemap) ──
+_live_slugs = {get_clean_slug(p['name']) for p in rows}
+for _old, _new in REDIRECTS.items():
+    if _new in _live_slugs and _old not in _live_slugs:
+        with open(os.path.join('s', f'{_old}.html'), 'w', encoding='utf-8') as fh:
+            fh.write(redirect_page_html(f"{BASE_URL}/s/{_new}.html"))
+
 # ── Generate sitemap.xml and sitemap.html ──
 sm_urls = [f"{BASE_URL}/", f"{BASE_URL}/policy.html"]
 sm_urls += [f"{BASE_URL}/c/{get_clean_slug(c)}.html" for c in live_categories]
@@ -783,11 +825,11 @@ sm_urls += [f"{BASE_URL}/s/{get_clean_slug(p['name'])}.html" for p in rows]
 # (omitted when unknown, rather than claiming "today" on every sync).
 # Product photos are listed too, so they can appear in Google Images.
 def _xml(s): return H.escape(s, quote=True)
-_upd = {get_clean_slug(p['name']): p.get('updated', '') for p in rows}
+_upd = {get_clean_slug(p['name']): max(p.get('updated', '') or '', CONTENT_UPDATED.get(get_clean_slug(p['name']), '')) for p in rows}
 _cat_upd = {}
 for p in rows:
     if p.get('updated'): _cat_upd[p['category']] = max(_cat_upd.get(p['category'], ''), p['updated'])
-_site_upd = max([d for d in _upd.values() if d] or [''])
+_site_upd = max([d for d in _upd.values() if d] + [CONTENT_UPDATED.get('', '')] or [''])
 def _sm_url(loc, lastmod='', images=()):
     out = f'<url><loc>{_xml(loc)}</loc>' + (f'<lastmod>{lastmod}</lastmod>' if lastmod else '')
     out += ''.join(f'<image:image><image:loc>{_xml(i)}</image:loc></image:image>' for i in images if i and i.startswith('http'))
