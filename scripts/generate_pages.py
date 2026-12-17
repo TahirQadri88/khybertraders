@@ -3,6 +3,7 @@ from datetime import datetime, timezone
 from pagegen_helpers import get_clean_slug, parse_price_num, cat_title, truncate_meta, cld_optimize, icon_for, charts_html, CHARTS, wa_desc_html, fmt_price, strip_emoji, PACK_PHOTOS
 from pagegen_helpers import cat_urdu, price_text, seo_product_title, seo_product_desc, seo_category_title, seo_category_desc
 from pagegen_helpers import chart_text_html, RESOURCE_SEO, schedule_link_html
+from pagegen_helpers import REDIRECTS, redirect_page_html, CONTENT_UPDATED, rotated_related
 
 BASE_URL = "https://animalhealth.pk"
 TODAY = datetime.now(timezone.utc).strftime('%Y-%m-%d')
@@ -248,12 +249,11 @@ for r in rows:
         rows_by_cat.setdefault(r['category'], []).append(r)
 
 def related_html(p):
-    others = [r for r in rows_by_cat.get(p['category'], []) if r['name'] != p['name']]
-    others = [r for r in others if r.get('inStock', True) is not False] + [r for r in others if r.get('inStock', True) is False]
+    others = rotated_related(rows_by_cat.get(p['category'], []), p['name'])
     if not others:
         return ''
     cards = []
-    for r in others[:4]:
+    for r in others:
         packs = r.get('packSizes') or []
         if packs:
             price = f'{packs[0].get("size","")} {packs[0].get("price","")}{" +" if len(packs) > 1 else ""}'
@@ -690,7 +690,9 @@ CATEGORY_INTROS = {
 def make_category_page(cat, slug, products):
     cat_e = H.escape(cat_title(cat))
     page_url = f"{BASE_URL}/c/{slug}.html"
-    interactive_link = f"{BASE_URL}/?cat={slug}"
+    # "#cat=" rather than "?cat=": the button still opens the catalogue on this
+    # category, but Google doesn't treat a #-link as a separate page to index.
+    interactive_link = f"{BASE_URL}/#cat={slug}"
     og_image = f"{BASE_URL}/images/og/{slug}.png"
     cat_ur = cat_urdu(cat)
     short_desc = H.escape(seo_category_desc(cat_title(cat), CATEGORY_INTROS.get(cat.strip().lower(), ''), len(products), cat_ur))
@@ -808,6 +810,13 @@ for folder, ext in (("c", ".html"), ("images/og", ".png")):
 
 print(f"Generated {len(live_slugs)} category pages.")
 
+# ── Redirect pages for old product URLs (not in the sitemap) ──
+_live_slugs = {get_clean_slug(p['name']) for p in rows}
+for _old, _new in REDIRECTS.items():
+    if _new in _live_slugs and _old not in _live_slugs:
+        with open(os.path.join('s', f'{_old}.html'), 'w', encoding='utf-8') as fh:
+            fh.write(redirect_page_html(f"{BASE_URL}/s/{_new}.html"))
+
 # ── Generate sitemap.xml and sitemap.html ──
 sm_urls = [f"{BASE_URL}/", f"{BASE_URL}/policy.html"]
 sm_urls += [f"{BASE_URL}/c/{get_clean_slug(c)}.html" for c in live_categories]
@@ -816,11 +825,11 @@ sm_urls += [f"{BASE_URL}/s/{get_clean_slug(p['name'])}.html" for p in rows]
 # (omitted when unknown, rather than claiming "today" on every sync).
 # Product photos are listed too, so they can appear in Google Images.
 def _xml(s): return H.escape(s, quote=True)
-_upd = {get_clean_slug(p['name']): p.get('updated', '') for p in rows}
+_upd = {get_clean_slug(p['name']): max(p.get('updated', '') or '', CONTENT_UPDATED.get(get_clean_slug(p['name']), '')) for p in rows}
 _cat_upd = {}
 for p in rows:
     if p.get('updated'): _cat_upd[p['category']] = max(_cat_upd.get(p['category'], ''), p['updated'])
-_site_upd = max([d for d in _upd.values() if d] or [''])
+_site_upd = max([d for d in _upd.values() if d] + [CONTENT_UPDATED.get('', '')] or [''])
 def _sm_url(loc, lastmod='', images=()):
     out = f'<url><loc>{_xml(loc)}</loc>' + (f'<lastmod>{lastmod}</lastmod>' if lastmod else '')
     out += ''.join(f'<image:image><image:loc>{_xml(i)}</image:loc></image:image>' for i in images if i and i.startswith('http'))

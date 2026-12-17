@@ -29,3 +29,15 @@ def test_other_charts_have_text_and_titles():
         title, desc, h1, sub = RESOURCE_SEO[slug]
         assert len(h1) <= 50 and len(title) <= 80
         assert len(desc) <= 170
+
+
+def test_redirects_and_rotation():
+    from pagegen_helpers import REDIRECTS, redirect_page_html, rotated_related
+    assert REDIRECTS["hs-and-pasturella-vaccine"] == "dilphes-hs-vaccine-100ml-spain-"
+    html = redirect_page_html("https://animalhealth.pk/s/x.html")
+    assert 'rel="canonical" href="https://animalhealth.pk/s/x.html"' in html and "refresh" in html
+    rows = [{"name": c} for c in "ABCDEFG"]
+    picks = {r["name"]: [x["name"] for x in rotated_related(rows, r["name"])] for r in rows}
+    assert picks["A"] == list("BCDE") and picks["F"] == list("GABC")
+    linked = {n: sum(n in v for v in picks.values()) for n in "ABCDEFG"}
+    assert set(linked.values()) == {4}

@@ -469,3 +469,52 @@ def schedule_link_html(category, base_url, slug=None):
         return ""
     return (f'<a class="vt-link" href="{base_url}/s/{target}.html">'
             f'<strong>{title}</strong><span>{text}</span><b aria-hidden="true">&rarr;</b></a>')
+
+
+# ── Old product URLs that Google still knows (Dec 2026) ─────────────
+# GitHub Pages can't send a 301, so each old slug gets a tiny page with a
+# canonical tag and an instant refresh to the new one. Only clear renames
+# (checked in git history); anything unclear stays a 404.
+REDIRECTS = {
+    # renamed 8 Oct 2026; the old page's text was "DILPHES HS VACCINE SPAIN 100ML"
+    "hs-and-pasturella-vaccine": "dilphes-hs-vaccine-100ml-spain-",
+    # renamed 3 Jul 2026 (CMR added to the name)
+    "buttery-milk-powder-26-28-milk-fat-with-34-protein": "buttery-milk-powder-cmr-26-28-milk-fat-with-34-protein",
+    # renamed 14 Feb 2026 ("Useful Information - " added)
+    "protocol-of-artificial-insemination-ai": "useful-information---protocol-of-artificial-insemination-ai",
+}
+
+
+def redirect_page_html(target_url):
+    """A minimal redirect page: canonical + instant refresh + a plain link."""
+    return ('<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8">'
+            '<title>Moved | Khyber Traders</title>'
+            f'<link rel="canonical" href="{target_url}">'
+            f'<meta http-equiv="refresh" content="0; url={target_url}">'
+            f'<script>location.replace("{target_url}")</script>'
+            '</head><body>'
+            f'<p>This page has moved: <a href="{target_url}">{target_url}</a></p>'
+            '</body></html>\n')
+
+
+# Pages whose content changed without a product edit in the admin panel,
+# so the sitemap's lastmod can say so. Key "" is the homepage.
+CONTENT_UPDATED = {
+    "": "2026-12-17",
+    VACCINE_CHART_SLUG: "2026-12-17",
+    AI_CHART_SLUG: "2026-12-17",
+    FATTENING_CHART_SLUG: "2026-12-17",
+}
+
+
+def rotated_related(rows_in_cat, name, n=4):
+    """Pick n neighbours that follow this product in its category (wrapping
+    around), in-stock first. Each product then gets linked from about n
+    others, instead of the first few products getting every link."""
+    names = [r['name'] for r in rows_in_cat]
+    i = names.index(name) if name in names else -1
+    others = rows_in_cat[i + 1:] + rows_in_cat[:max(i, 0)] if i >= 0 else list(rows_in_cat)
+    others = [r for r in others if r['name'] != name]
+    ordered = [r for r in others if r.get('inStock', True) is not False] + \
+              [r for r in others if r.get('inStock', True) is False]
+    return ordered[:n]

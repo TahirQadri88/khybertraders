@@ -742,7 +742,7 @@
 
         async function fetchProducts() {
             const urlParams = new URLSearchParams(window.location.search);
-            if (urlParams.get('item') || urlParams.get('cat')) document.getElementById('link-loader').style.display = 'flex';
+            if (urlParams.get('item') || urlParams.get('cat') || /^#cat=/.test(location.hash)) document.getElementById('link-loader').style.display = 'flex';
             try {
                 const snapshot = await db.collection('products').get();
                 allProducts = [];
@@ -1042,7 +1042,8 @@
         function checkForDirectLink() {
             const params = new URLSearchParams(window.location.search);
             const item = params.get('item');
-            const cat = params.get('cat');
+            // ?cat= (old links) or #cat= (category pages' "Open in the catalogue")
+            const cat = params.get('cat') || (location.hash.match(/^#cat=([a-z0-9-]+)$/) || [])[1];
 
             if (item) {
                 const target = item.toLowerCase().replace(/[^a-z0-9]/g, '');
