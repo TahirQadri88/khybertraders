@@ -2,6 +2,7 @@ import os, re, json, urllib.parse, tempfile, html as H
 from datetime import datetime, timezone
 from pagegen_helpers import get_clean_slug, parse_price_num, cat_title, truncate_meta, cld_optimize, icon_for, charts_html, CHARTS, wa_desc_html, fmt_price, strip_emoji, PACK_PHOTOS
 from pagegen_helpers import cat_urdu, price_text, seo_product_title, seo_product_desc, seo_category_title, seo_category_desc
+from pagegen_helpers import chart_text_html, RESOURCE_SEO, schedule_link_html
 
 BASE_URL = "https://animalhealth.pk"
 TODAY = datetime.now(timezone.utc).strftime('%Y-%m-%d')
@@ -98,6 +99,18 @@ a { color: inherit; text-decoration: none; }
 .chart figcaption { font-family: 'Archivo', sans-serif; font-weight: 700; font-size: 15px; margin-bottom: 8px; }
 .chart img { width: 100%; height: auto; display: block; border: 1px solid #E7E3D8; border-radius: 8px; margin-bottom: 10px; }
 .chart .btn { width: 100%; justify-content: center; }
+.vt { border-top: 1px solid #E7E3D8; padding-top: 22px; margin: 8px 0 30px; }
+.vt h2 { font-family: 'Archivo', sans-serif; font-stretch: 78%; font-weight: 800; font-size: 26px; line-height: 1.15; margin-bottom: 14px; }
+.vt-row { background: #fff; border: 1px solid #E7E3D8; border-radius: 8px; padding: 14px 16px; margin-bottom: 10px; }
+.vt-row h3 { font-family: 'Archivo', sans-serif; font-stretch: 78%; font-weight: 800; font-size: 20px; margin-bottom: 6px; }
+.vt-row h3 span { display: block; font-family: 'Manrope', sans-serif; font-stretch: 100%; font-weight: 400; font-size: 15px; color: #4B5563; }
+.vt-row ul { list-style: none; font-size: 16px; line-height: 1.6; }
+.vt-note { font-size: 14px; color: #4B5563; margin: 6px 0 18px; }
+.vt-ur { font-family: 'KT Nastaliq', 'Noto Nastaliq Urdu', serif; text-align: right; margin-top: 18px; }
+.vt-ur h2 { font-family: 'KT Nastaliq', 'Noto Nastaliq Urdu', serif; font-weight: 400; font-size: 26px; line-height: 1.9; }
+.vt-ur .vt-row h3 { font-family: 'KT Nastaliq', 'Noto Nastaliq Urdu', serif; font-weight: 400; font-size: 22px; line-height: 1.9; }
+.vt-ur .vt-row h3 span, .vt-ur .vt-row ul, .vt-ur .vt-note { font-family: 'KT Nastaliq', 'Noto Nastaliq Urdu', serif; font-size: 19px; line-height: 2; }
+.vt-link { margin: -6px 0 18px; } .vt-link a { font-weight: 700; color: #131313; text-decoration: underline; text-underline-offset: 4px; }
 .thumbs { display: flex; gap: 8px; margin-bottom: 20px; flex-wrap: wrap; }
 .thumbs img { width: 64px; height: 64px; object-fit: cover; background: #fff; border: 2px solid #E7E3D8; border-radius: 6px; cursor: pointer; transition: border-color 0.15s; }
 .thumbs img:hover { border-color: #FFF200; }
@@ -275,6 +288,9 @@ for p in rows:
     short_desc = H.escape(seo_product_desc(disp, price_phrase, desc_line, urdu, p.get('isResource', False)))
     title_e = H.escape(seo_product_title(disp, p.get('isResource', False), p['category']))
     og_title_e = H.escape(f"{disp} — {price_phrase}" if price_phrase and not p.get('isResource', False) else disp)
+    if get_clean_slug(name) in RESOURCE_SEO:
+        _t, _d = RESOURCE_SEO[get_clean_slug(name)]
+        title_e, short_desc, og_title_e = H.escape(_t), H.escape(_d), H.escape(_t.split(' | ')[0])
     price_num = parse_price_num(p['priceDisplay'])
     availability = "https://schema.org/InStock" if p['inStock'] else "https://schema.org/OutOfStock"
     is_resource = p.get('isResource', False)
@@ -480,9 +496,11 @@ for p in rows:
     {price_html}
     {stock_html}
     <p class="desc">{desc_html}</p>
+    {schedule_link_html(p['category'], BASE_URL)}
     <div class="cta">
     {cta_html}
     </div>
+    {chart_text_html(slug)}
     {'' if p.get('isResource') else related_html(p)}
     </div>
     {footer_html()}
@@ -746,6 +764,7 @@ def make_category_page(cat, slug, products):
     {f'<p class="ur" lang="ur" dir="rtl">{H.escape(cat_ur)}</p>' if cat_ur else ''}
     {f'<p class="desc">{H.escape(CATEGORY_INTROS[cat.strip().lower()])}</p>' if cat.strip().lower() in CATEGORY_INTROS else ''}
     <p class="desc" style="margin-bottom:6px">{len(products)} product{'s' if len(products) != 1 else ''} available for wholesale order.</p>
+    {schedule_link_html(cat, BASE_URL)}
     <div class="cta"><a class="btn btn-primary" href="{interactive_link}">Open in the catalogue <i class="fas fa-arrow-right"></i></a></div>
     <div class="grid">
     {''.join(cards)}

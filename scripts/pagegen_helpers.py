@@ -261,3 +261,76 @@ def seo_category_desc(cat_name, intro, count, urdu=''):
     lead = intro or f"Wholesale {cat_name.lower()} for livestock farms."
     text = f"{count} products" + (f" ({urdu})" if urdu else "") + f". {lead}"
     return truncate_meta(text)
+
+
+# ── Chart text (Dec 2026) ────────────────────────────────────────────
+# The vaccine chart page was a picture with ~96 words Google could read,
+# so it ranked around position 36 for "vaccination schedule" searches. The
+# same facts as text, copied from the owner's English and Urdu charts
+# (images/charts/vaccine-chart-*.jpg) and nothing more: the chart gives no
+# PPR repeat interval, so neither does this.
+VACCINE_CHART_SLUG = "useful-information---cattle-vaccination-chart-and-dosage-schedule"
+VACCINE_SCHEDULE = [
+    # (disease, what it is, cow & buffalo, sheep & goat, when, extra, brands,
+    #  urdu disease, urdu what, urdu dose line, urdu when)
+    ("FMD", "Foot &amp; Mouth Disease", "2 ml", "1 ml", "Twice a year", "",
+     "Arriah FMD (Russia, 50 ml), Aftodoll Jel (Turkey, 50 ml)",
+     "منہ کھر", "ایف ایم ڈی", "گائے، بھینس: 2ml · بھیڑ، بکری: 1ml", "سال میں دو بار"),
+    ("HS", "Haemorrhagic Septicaemia", "2 ml", "1 ml", "Every 6 to 12 months", "",
+     "Dilphes HS (Spain, 100 ml)",
+     "گل گھوٹو", "ایچ ایس", "گائے، بھینس: 2ml · بھیڑ، بکری: 1ml", "ہر 6 سے 12 ماہ بعد"),
+    ("Clostridial", "For several diseases like ETV (enterotoxemia), black quarter, sudden death, red water",
+     "4 to 5 ml (depends on brand)", "2 ml", "2nd dose after 28 days, then twice a year", "",
+     "Antox 9 (Russia, 100 ml), Cubolac 7 (Spain, 250 ml)",
+     "کلوسٹریڈیل", "ای ٹی وی، چوڑے مار، اچانک موت، ریڈ واٹر جیسی کئی بیماریوں کے لیے",
+     "گائے، بھینس: 4 سے 5ml، برانڈ کے مطابق · بھیڑ، بکری: 2ml", "28 دن بعد دوسری خوراک، پھر سال میں دو بار"),
+    ("LSD", "Lumpy Skin Disease", "2 ml (cow)", "", "Once a year", "Use within 2 hours of mixing",
+     "LSD-NDoll (Turkey, 10 doses)",
+     "لمپی سکن", "ایل ایس ڈی", "گائے: 2ml", "سال میں ایک بار، ملانے کے 2 گھنٹے میں لگائیں"),
+    ("PPR", "For goats only", "", "1 ml (goat)", "", "Use within 2 hours of mixing",
+     "Pest Doll-S (Turkey, 100 doses), Arriah PPR (Russia, 50 doses)",
+     "پی پی آر", "صرف بکریوں کے لیے", "بکری: 1ml", "ملانے کے 2 گھنٹے میں لگائیں"),
+]
+VACCINE_STORAGE_EN = ["Fridge, 2 to 8 °C. Never in the freezer.", "Keep in the dark, away from sunlight.",
+                      "Shake liquid vaccines well before use.", "Opened liquid vial: use within 6 to 8 hours."]
+VACCINE_STORAGE_UR = ["فریج میں رکھیں، 2 سے 8 ڈگری پر، فریزر میں نہیں۔", "اندھیرے میں رکھیں، دھوپ سے بچائیں۔",
+                      "مائع ویکسین لگانے سے پہلے خوب ہلائیں۔", "کھلی مائع شیشی 6 سے 8 گھنٹے میں ختم کریں۔"]
+
+def chart_text_html(slug):
+    """The chart's schedule as readable text (English, then Urdu), or ''."""
+    if slug != VACCINE_CHART_SLUG:
+        return ""
+    en = []
+    for d, what, big, small, when, extra, brands, *_ in VACCINE_SCHEDULE:
+        rows = []
+        if big: rows.append(f"<li><strong>Cow &amp; buffalo:</strong> {big}</li>")
+        if small: rows.append(f"<li><strong>Sheep &amp; goat:</strong> {small}</li>")
+        if when: rows.append(f"<li><strong>When:</strong> {when}</li>")
+        if extra: rows.append(f"<li>{extra}</li>")
+        rows.append(f"<li><strong>Brands:</strong> {brands}</li>")
+        en.append(f'<div class="vt-row"><h3>{d} vaccine schedule <span>{what}</span></h3><ul>{"".join(rows)}</ul></div>')
+    ur = "".join(f'<div class="vt-row"><h3>{u_d} <span>{u_what}</span></h3><ul>{"".join(f"<li>{x}</li>" for x in u_dose.split(" · "))}<li>{u_when}</li></ul></div>'
+                 for *_, u_d, u_what, u_dose, u_when in VACCINE_SCHEDULE)
+    return ('<section class="vt"><h2>Vaccination schedule for cattle, buffalo, sheep and goats</h2>'
+            + "".join(en)
+            + '<div class="vt-row"><h3>How to store vaccines <span>cold chain</span></h3><ul>'
+            + "".join(f"<li>{s}</li>" for s in VACCINE_STORAGE_EN) + '</ul></div>'
+            + '<p class="vt-note">Vaccinate on your vet&#39;s advice. Vaccines are supplied in Karachi only (cold chain).</p>'
+            + '<div class="vt-ur" lang="ur" dir="rtl"><h2>مویشیوں اور بکریوں کا ویکسین چارٹ</h2>' + ur
+            + '<div class="vt-row"><h3>ویکسین کیسے رکھیں</h3><ul>' + "".join(f"<li>{s}</li>" for s in VACCINE_STORAGE_UR) + '</ul></div>'
+            + '<p class="vt-note">ویکسین ڈاکٹر کے مشورے سے لگوائیں۔ ویکسین صرف کراچی میں دستیاب۔</p></div></section>')
+
+# Title / description for chart pages, in the words people search.
+RESOURCE_SEO = {
+    VACCINE_CHART_SLUG: (
+        "FMD Vaccine Schedule & Cattle Vaccination Chart (FMD, HS, LSD, PPR) | Khyber Traders",
+        "FMD vaccine schedule: cow and buffalo 2 ml, sheep and goat 1 ml, twice a year. "
+        "HS, clostridial (ETV), LSD and PPR doses, brands and storage. English and Urdu chart."),
+}
+
+def schedule_link_html(category, base_url):
+    """A link to the vaccination schedule from vaccine pages, or ''."""
+    if (category or '').strip().lower() != 'vaccines':
+        return ""
+    return (f'<p class="vt-link"><a href="{base_url}/s/{VACCINE_CHART_SLUG}.html">'
+            'Vaccination schedule: FMD, HS, LSD, PPR doses and when to give them &rarr;</a></p>')

@@ -1,0 +1,19 @@
+from pagegen_helpers import chart_text_html, schedule_link_html, RESOURCE_SEO, VACCINE_CHART_SLUG
+
+
+def test_schedule_text_only_on_vaccine_chart():
+    html = chart_text_html(VACCINE_CHART_SLUG)
+    for word in ("FMD vaccine schedule", "Twice a year", "منہ کھر", "lang=\"ur\""):
+        assert word in html
+    assert chart_text_html("some-other-product") == ""
+
+
+def test_schedule_link_only_for_vaccines():
+    assert VACCINE_CHART_SLUG in schedule_link_html("Vaccines", "https://x")
+    assert schedule_link_html("Toxin Binders", "https://x") == ""
+
+
+def test_vaccine_seo_title_fits():
+    title, desc = RESOURCE_SEO[VACCINE_CHART_SLUG]
+    assert title.startswith("FMD Vaccine Schedule")
+    assert len(desc) <= 170
