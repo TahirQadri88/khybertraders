@@ -16,8 +16,8 @@ def test_schedule_link_only_for_vaccines():
 
 
 def test_vaccine_seo_title_fits():
-    title, desc = RESOURCE_SEO[VACCINE_CHART_SLUG]
-    for d in ("FMD", "HS", "LSD", "PPR", "ETV"):
+    title, desc, h1, sub = RESOURCE_SEO[VACCINE_CHART_SLUG]
+    for d in ("FMD", "HS", "LSD", "PPR"):
         assert d in title
     assert len(desc) <= 170
 
@@ -26,5 +26,6 @@ def test_other_charts_have_text_and_titles():
     for slug in (AI_CHART_SLUG, FATTENING_CHART_SLUG):
         html = chart_text_html(slug)
         assert 'lang="ur"' in html and html.count("vt-row") >= 8
-        title, desc = RESOURCE_SEO[slug]
+        title, desc, h1, sub = RESOURCE_SEO[slug]
+        assert len(h1) <= 50 and len(title) <= 80
         assert len(desc) <= 170

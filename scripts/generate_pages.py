@@ -106,6 +106,7 @@ a { color: inherit; text-decoration: none; }
 .vt-row h3 span { display: block; font-family: 'Manrope', sans-serif; font-stretch: 100%; font-weight: 400; font-size: 15px; color: #4B5563; }
 .vt-row ul { list-style: none; font-size: 16px; line-height: 1.6; }
 .vt-note { font-size: 14px; color: #4B5563; margin: 6px 0 18px; }
+.vt-sub { font-size: 16px; color: #4B5563; margin: -4px 0 12px; line-height: 1.5; }
 .vt-intro { font-size: 16px; color: #4B5563; margin: -6px 0 14px; }
 .vt-row ul a { font-weight: 700; color: #131313; text-decoration: underline; text-underline-offset: 4px; }
 .vt-ur { font-family: 'KT Nastaliq', 'Noto Nastaliq Urdu', serif; text-align: right; margin-top: 18px; }
@@ -291,11 +292,11 @@ for p in rows:
     title_e = H.escape(seo_product_title(disp, p.get('isResource', False), p['category']))
     og_title_e = H.escape(f"{disp} — {price_phrase}" if price_phrase and not p.get('isResource', False) else disp)
     if get_clean_slug(name) in RESOURCE_SEO:
-        _t, _d = RESOURCE_SEO[get_clean_slug(name)]
+        _t, _d, h1_e, _sub = RESOURCE_SEO[get_clean_slug(name)]
         title_e, short_desc, og_title_e = H.escape(_t), H.escape(_d), H.escape(_t.split(' | ')[0])
-        h1_e = og_title_e
+        sub_html = f'<p class="vt-sub">{_sub}</p>'
     else:
-        h1_e = None
+        h1_e, sub_html = None, ''
     price_num = parse_price_num(p['priceDisplay'])
     availability = "https://schema.org/InStock" if p['inStock'] else "https://schema.org/OutOfStock"
     is_resource = p.get('isResource', False)
@@ -497,6 +498,7 @@ for p in rows:
     <div class="crumb"><a href="{BASE_URL}/">Home</a> &rsaquo; <a href="{cat_link}">{cat_e}</a> &rsaquo; {name_e}</div>
     {charts_html(slug, BASE_URL) or f'<img class="product-img" id="main-img" src="{cld_optimize(img, 700)}" alt="{alt_e}" loading="lazy">' + thumbs_html}
     <h1>{h1_e or name_e}</h1>
+    {sub_html}
     {f'<p class="ur" lang="ur" dir="rtl">{H.escape(urdu)}</p>' if urdu else ''}
     {price_html}
     {stock_html}

@@ -425,18 +425,27 @@ def _blocks_html(b):
 
 # Title / description for chart pages, in the words people search.
 RESOURCE_SEO = {
+    # slug: (<title>, meta description, visible H1, small line under the H1).
+    # The H1 stays short and clean; search words go in the line under it,
+    # the description and the chart text, so the page reads well to people.
     VACCINE_CHART_SLUG: (
-        "Cattle & Goat Vaccination Schedule: FMD, HS, LSD, PPR, ETV | Khyber Traders",
+        "Cattle & Goat Vaccination Chart: FMD, HS, LSD, PPR Schedule | Khyber Traders",
         "Vaccine schedule for cows, buffaloes, sheep and goats: FMD, HS, clostridial (ETV), "
-        "LSD and PPR. Dose, how often, brands and storage. English and Urdu chart."),
+        "LSD and PPR. Dose, how often, brands and storage. English and Urdu chart.",
+        "Cattle &amp; Goat Vaccination Chart",
+        "FMD, HS, LSD, PPR and ETV vaccine schedule with doses and brands, in English and Urdu"),
     AI_CHART_SLUG: (
-        "OV Synch (Ovsynch) Protocol: Heat Synchronization for AI in Cow & Buffalo | Khyber Traders",
+        "OV Synch Protocol for A.I.: Heat Synchronization Chart | Khyber Traders",
         "Ovsynch protocol for cow, buffalo, sheep and goat: Day 0 GnRH, Day 7 PG, Day 9 GnRH, "
-        "A.I. 12 to 20 hours later. Doses and brands. English and Urdu chart."),
+        "A.I. 12 to 20 hours later. Doses and brands. English and Urdu chart.",
+        "OV Synch Protocol for A.I.",
+        "Heat synchronization (Ovsynch) for cow, buffalo, sheep and goat: day-by-day doses and brands"),
     FATTENING_CHART_SLUG: (
-        "Animal Not Gaining Weight? 7 Basics for Qurbani & Fattening Animals | Khyber Traders",
+        "7 Basics for Qurbani & Fattening Animals (Weight Gain) | Khyber Traders",
         "Qurbani animal eats a lot but doesn't gain weight? Deworming, skin injection, mineral premix, "
-        "buttery milk, liver tonic, toxin binder and vaccines. English and Urdu."),
+        "buttery milk, liver tonic, toxin binder and vaccines. English and Urdu.",
+        "7 Basics for Qurbani &amp; Fattening Animals",
+        "When your animal eats a lot but doesn&#39;t gain weight: what to check, with brands"),
 }
 
 FATTENING_LINK_CATEGORIES = {

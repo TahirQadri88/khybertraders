@@ -916,9 +916,10 @@
                     </div>
                     <div class="p-4 flex flex-col flex-grow">
                         <span class="inline-block bg-brand-gold text-brand-dark text-sm font-bold px-2 py-0.5 rounded mb-2 self-start">Free download</span>
-                        <h3 class="kt-h text-xl mb-1">${stripEmoji(p.name).replace('Useful Information - ', '')}</h3>
+                        <h3 class="kt-h text-xl mb-1"><a href="/s/${getCleanSlug(p.name)}.html" class="hover:underline">${stripEmoji(p.name).replace('Useful Information - ', '')}</a></h3>
                         <p class="text-sm text-gray-600 mb-3 line-clamp-2 leading-relaxed">${plainDesc || 'Free downloadable reference chart.'}</p>
                         <div class="grid grid-cols-2 gap-2 mt-auto">
+                            <a href="/s/${getCleanSlug(p.name)}.html" class="kt-btn kt-btn-yellow kt-btn-sm" style="grid-column:1/-1"><i class="fas fa-book-open"></i> Read full chart</a>
                             ${img
                                 ? `<a href="${bilingual ? img.replace(/\.jpg$/, '.pdf') : img}" download target="_blank" class="kt-res-dl kt-btn kt-btn-dark kt-btn-sm"><i class="fas fa-download"></i> ${bilingual ? 'Download PDF' : 'Download'}</a>`
                                 : `<button disabled class="kt-btn kt-btn-line kt-btn-sm opacity-50 cursor-not-allowed">Unavailable</button>`}
