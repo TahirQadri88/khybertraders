@@ -47,10 +47,12 @@ a { color: inherit; text-decoration: none; }
 .vt-row h3 span { display: block; font-family: 'Manrope', sans-serif; font-stretch: 100%; font-weight: 400; font-size: 15px; color: #4B5563; }
 .vt-row ul { list-style: none; font-size: 16px; line-height: 1.6; }
 .vt-note { font-size: 14px; color: #4B5563; margin: 6px 0 18px; }
+.vt-intro { font-size: 16px; color: #4B5563; margin: -6px 0 14px; }
+.vt-row ul a { font-weight: 700; color: #131313; text-decoration: underline; text-underline-offset: 4px; }
 .vt-ur { font-family: 'KT Nastaliq', 'Noto Nastaliq Urdu', serif; text-align: right; margin-top: 18px; }
 .vt-ur h2 { font-family: 'KT Nastaliq', 'Noto Nastaliq Urdu', serif; font-weight: 400; font-size: 26px; line-height: 1.9; }
 .vt-ur .vt-row h3 { font-family: 'KT Nastaliq', 'Noto Nastaliq Urdu', serif; font-weight: 400; font-size: 22px; line-height: 1.9; }
-.vt-ur .vt-row h3 span, .vt-ur .vt-row ul, .vt-ur .vt-note { font-family: 'KT Nastaliq', 'Noto Nastaliq Urdu', serif; font-size: 19px; line-height: 2; }
+.vt-ur .vt-row h3 span, .vt-ur .vt-row ul, .vt-ur .vt-note, .vt-ur .vt-intro { font-family: 'KT Nastaliq', 'Noto Nastaliq Urdu', serif; font-size: 19px; line-height: 2; }
 .vt-link { margin: -6px 0 18px; } .vt-link a { font-weight: 700; color: #131313; text-decoration: underline; text-underline-offset: 4px; }
 .thumbs { display: flex; gap: 8px; margin-bottom: 20px; flex-wrap: wrap; }
 .thumbs img { width: 64px; height: 64px; object-fit: cover; background: #fff; border: 2px solid #E7E3D8; border-radius: 6px; cursor: pointer; transition: border-color 0.15s; }
@@ -131,7 +133,7 @@ h2.smcat a { font-family:'Archivo',sans-serif; font-size: 20px; color: #131313; 
     <span class="stock-in">In stock</span>
     <p class="desc">1 kg makes 10 Liters of Milk
 CMR (26-28% Milk Fat with 34% Protein)</p>
-    
+    <p class="vt-link"><a href="https://animalhealth.pk/s/useful-information-for-fattening-and-qurbani-animals.html">Animal not gaining weight? 7 basics for Qurbani and fattening animals &rarr;</a></p>
     <div class="cta">
     <button type="button" class="btn btn-primary" onclick="window.addToCart(&quot;Buttery Milk Powder (CMR) (26-28% Milk Fat with 34% Protein)&quot;, window.__SELECTED_PACK__)"><i class="fas fa-plus"></i> Add to order</button><button type="button" class="btn btn-wa" onclick="window.checkoutProduct(&quot;Buttery Milk Powder (CMR) (26-28% Milk Fat with 34% Protein)&quot;, window.__SELECTED_PACK__)"><i class="fab fa-whatsapp"></i> Order now on WhatsApp</button><button type="button" class="btn btn-outline" onclick="window.inquireProduct(&quot;Buttery Milk Powder (CMR) (26-28% Milk Fat with 34% Protein)&quot;,&quot;butter milk for fattening cattle&quot;,&quot;https://animalhealth.pk/s/buttery-milk-powder-cmr-26-28-milk-fat-with-34-protein.html&quot;)"><i class="fas fa-circle-question"></i> Ask a question</button><button type="button" class="btn btn-outline" onclick="shareProductNative(event,&quot;Buttery Milk Powder (CMR) (26-28% Milk Fat with 34% Protein)&quot;)"><i class="fas fa-share-nodes"></i> Share</button>
     </div>
@@ -152,7 +154,7 @@ CMR (26-28% Milk Fat with 34% Protein)</p>
     <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore-compat.js"></script>
     <script src="https://animalhealth.pk/assets/cart.js"></script>
     <script>
-    window.__PRODUCT__ = {"name": "Buttery Milk Powder (CMR) (26-28% Milk Fat with 34% Protein)", "category": "butter milk for fattening cattle", "desc": "1 kg makes 10 Liters of Milk\nCMR (26-28% Milk Fat with 34% Protein)", "packSizes": [{"size": "5 kg bag", "price": "Rs. 11,500"}, {"size": "20kg bag", "price": "Rs. 40,500"}], "priceDisplay": "", "images": ["https://animalhealth.pk/images/packs/buttery-milk-powder-cmr-26-28-milk-fat-with-34-protein.jpg", "https://res.cloudinary.com/dkay9chpe/image/upload/v1782774236/khybertraders/products/ysycluzkieuasdwr5fyb.jpg", "https://animalhealth.pk/images/BUTTER.jpeg"], "inStock": true, "minQty": 1, "isResource": false};
+    window.__PRODUCT__ = {"name": "Buttery Milk Powder (CMR) (26-28% Milk Fat with 34% Protein)", "category": "butter milk for fattening cattle", "desc": "1 kg makes 10 Liters of Milk\nCMR (26-28% Milk Fat with 34% Protein)", "packSizes": [{"price": "Rs. 11,500", "size": "5 kg bag"}, {"price": "Rs. 40,500", "size": "20kg bag"}], "priceDisplay": "", "images": ["https://animalhealth.pk/images/packs/buttery-milk-powder-cmr-26-28-milk-fat-with-34-protein.jpg", "https://res.cloudinary.com/dkay9chpe/image/upload/v1782774236/khybertraders/products/ysycluzkieuasdwr5fyb.jpg", "https://animalhealth.pk/images/BUTTER.jpeg"], "inStock": true, "minQty": 1, "isResource": false};
     window.__SELECTED_PACK__ = (window.__PRODUCT__.packSizes && window.__PRODUCT__.packSizes.length === 1) ? window.__PRODUCT__.packSizes[0] : null;  // several sizes: the customer picks one
     function selectOrderPack(idx) {
         window.__SELECTED_PACK__ = window.__PRODUCT__.packSizes[idx];
