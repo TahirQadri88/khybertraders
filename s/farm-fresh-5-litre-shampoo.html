@@ -47,6 +47,7 @@ a { color: inherit; text-decoration: none; }
 .vt-row h3 span { display: block; font-family: 'Manrope', sans-serif; font-stretch: 100%; font-weight: 400; font-size: 15px; color: #4B5563; }
 .vt-row ul { list-style: none; font-size: 16px; line-height: 1.6; }
 .vt-note { font-size: 14px; color: #4B5563; margin: 6px 0 18px; }
+.vt-sub { font-size: 16px; color: #4B5563; margin: -4px 0 12px; line-height: 1.5; }
 .vt-intro { font-size: 16px; color: #4B5563; margin: -6px 0 14px; }
 .vt-row ul a { font-weight: 700; color: #131313; text-decoration: underline; text-underline-offset: 4px; }
 .vt-ur { font-family: 'KT Nastaliq', 'Noto Nastaliq Urdu', serif; text-align: right; margin-top: 18px; }
@@ -128,6 +129,7 @@ h2.smcat a { font-family:'Archivo',sans-serif; font-size: 20px; color: #131313; 
     <div class="crumb"><a href="https://animalhealth.pk/">Home</a> &rsaquo; <a href="https://animalhealth.pk/c/anti-lice-shampoo-for-cattle.html">Anti-Lice Shampoo for Cattle</a> &rsaquo; Farm Fresh 5 Litre Shampoo</div>
     <img class="product-img" id="main-img" src="https://res.cloudinary.com/dkay9chpe/image/upload/w_700,q_auto,f_auto,c_limit/v1783175334/khybertraders/products/rq7hf8fkytwj0otmjvqr.jpg" alt="Farm Fresh 5 Litre Shampoo — Anti-Lice Shampoo for Cattle | Khyber Traders" loading="lazy"><div class="thumbs"><img src="https://res.cloudinary.com/dkay9chpe/image/upload/w_150,q_auto,f_auto,c_limit/v1783175334/khybertraders/products/rq7hf8fkytwj0otmjvqr.jpg" data-full="https://res.cloudinary.com/dkay9chpe/image/upload/w_700,q_auto,f_auto,c_limit/v1783175334/khybertraders/products/rq7hf8fkytwj0otmjvqr.jpg" alt="Farm Fresh 5 Litre Shampoo — Anti-Lice Shampoo for Cattle | Khyber Traders" loading="lazy" onclick="document.getElementById('main-img').src=this.dataset.full"><img src="https://animalhealth.pk/images/farmfresh1.jpeg" data-full="https://animalhealth.pk/images/farmfresh1.jpeg" alt="Farm Fresh 5 Litre Shampoo — Anti-Lice Shampoo for Cattle | Khyber Traders" loading="lazy" onclick="document.getElementById('main-img').src=this.dataset.full"><img src="https://res.cloudinary.com/dkay9chpe/image/upload/w_150,q_auto,f_auto,c_limit/v1783094544/khybertraders/products/gwnkoso9b82ihsymom8y.jpg" data-full="https://res.cloudinary.com/dkay9chpe/image/upload/w_700,q_auto,f_auto,c_limit/v1783094544/khybertraders/products/gwnkoso9b82ihsymom8y.jpg" alt="Farm Fresh 5 Litre Shampoo — Anti-Lice Shampoo for Cattle | Khyber Traders" loading="lazy" onclick="document.getElementById('main-img').src=this.dataset.full"></div>
     <h1>Farm Fresh 5 Litre Shampoo</h1>
+    
     <p class="ur" lang="ur" dir="rtl">مویشیوں کے لیے جوئیں مار شیمپو</p>
     <div class="packs" id="pack-selector"><button type="button" class="pack-btn" data-idx="0" onclick="selectOrderPack(0)">Blue 5 Litre — Rs. 3,000</button><button type="button" class="pack-btn" data-idx="1" onclick="selectOrderPack(1)">Green 5 Litre — Rs. 3,000</button></div>
     <span class="stock-in">In stock</span>
@@ -153,7 +155,7 @@ h2.smcat a { font-family:'Archivo',sans-serif; font-size: 20px; color: #131313; 
     <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore-compat.js"></script>
     <script src="https://animalhealth.pk/assets/cart.js"></script>
     <script>
-    window.__PRODUCT__ = {"name": "Farm Fresh 5 Litre Shampoo", "category": "anti-lice shampoo for cattle", "desc": "", "packSizes": [{"price": "Rs. 3,000", "size": "Blue 5 Litre"}, {"price": "Rs. 3,000", "size": "Green 5 Litre"}], "priceDisplay": "", "images": ["https://res.cloudinary.com/dkay9chpe/image/upload/v1783175334/khybertraders/products/rq7hf8fkytwj0otmjvqr.jpg", "https://animalhealth.pk/images/farmfresh1.jpeg", "https://res.cloudinary.com/dkay9chpe/image/upload/v1783094544/khybertraders/products/gwnkoso9b82ihsymom8y.jpg"], "inStock": true, "minQty": 3, "isResource": false};
+    window.__PRODUCT__ = {"name": "Farm Fresh 5 Litre Shampoo", "category": "anti-lice shampoo for cattle", "desc": "", "packSizes": [{"size": "Blue 5 Litre", "price": "Rs. 3,000"}, {"size": "Green 5 Litre", "price": "Rs. 3,000"}], "priceDisplay": "", "images": ["https://res.cloudinary.com/dkay9chpe/image/upload/v1783175334/khybertraders/products/rq7hf8fkytwj0otmjvqr.jpg", "https://animalhealth.pk/images/farmfresh1.jpeg", "https://res.cloudinary.com/dkay9chpe/image/upload/v1783094544/khybertraders/products/gwnkoso9b82ihsymom8y.jpg"], "inStock": true, "minQty": 3, "isResource": false};
     window.__SELECTED_PACK__ = (window.__PRODUCT__.packSizes && window.__PRODUCT__.packSizes.length === 1) ? window.__PRODUCT__.packSizes[0] : null;  // several sizes: the customer picks one
     function selectOrderPack(idx) {
         window.__SELECTED_PACK__ = window.__PRODUCT__.packSizes[idx];
