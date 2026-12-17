@@ -40,6 +40,18 @@ a { color: inherit; text-decoration: none; }
 .chart figcaption { font-family: 'Archivo', sans-serif; font-weight: 700; font-size: 15px; margin-bottom: 8px; }
 .chart img { width: 100%; height: auto; display: block; border: 1px solid #E7E3D8; border-radius: 8px; margin-bottom: 10px; }
 .chart .btn { width: 100%; justify-content: center; }
+.vt { border-top: 1px solid #E7E3D8; padding-top: 22px; margin: 8px 0 30px; }
+.vt h2 { font-family: 'Archivo', sans-serif; font-stretch: 78%; font-weight: 800; font-size: 26px; line-height: 1.15; margin-bottom: 14px; }
+.vt-row { background: #fff; border: 1px solid #E7E3D8; border-radius: 8px; padding: 14px 16px; margin-bottom: 10px; }
+.vt-row h3 { font-family: 'Archivo', sans-serif; font-stretch: 78%; font-weight: 800; font-size: 20px; margin-bottom: 6px; }
+.vt-row h3 span { display: block; font-family: 'Manrope', sans-serif; font-stretch: 100%; font-weight: 400; font-size: 15px; color: #4B5563; }
+.vt-row ul { list-style: none; font-size: 16px; line-height: 1.6; }
+.vt-note { font-size: 14px; color: #4B5563; margin: 6px 0 18px; }
+.vt-ur { font-family: 'KT Nastaliq', 'Noto Nastaliq Urdu', serif; text-align: right; margin-top: 18px; }
+.vt-ur h2 { font-family: 'KT Nastaliq', 'Noto Nastaliq Urdu', serif; font-weight: 400; font-size: 26px; line-height: 1.9; }
+.vt-ur .vt-row h3 { font-family: 'KT Nastaliq', 'Noto Nastaliq Urdu', serif; font-weight: 400; font-size: 22px; line-height: 1.9; }
+.vt-ur .vt-row h3 span, .vt-ur .vt-row ul, .vt-ur .vt-note { font-family: 'KT Nastaliq', 'Noto Nastaliq Urdu', serif; font-size: 19px; line-height: 2; }
+.vt-link { margin: -6px 0 18px; } .vt-link a { font-weight: 700; color: #131313; text-decoration: underline; text-underline-offset: 4px; }
 .thumbs { display: flex; gap: 8px; margin-bottom: 20px; flex-wrap: wrap; }
 .thumbs img { width: 64px; height: 64px; object-fit: cover; background: #fff; border: 2px solid #E7E3D8; border-radius: 6px; cursor: pointer; transition: border-color 0.15s; }
 .thumbs img:hover { border-color: #FFF200; }
@@ -118,9 +130,11 @@ h2.smcat a { font-family:'Archivo',sans-serif; font-size: 20px; color: #131313; 
     <div class="packs" id="pack-selector"><button type="button" class="pack-btn" data-idx="0" onclick="selectOrderPack(0)">1 Litre — Rs. 750</button><button type="button" class="pack-btn" data-idx="1" onclick="selectOrderPack(1)">2.5 Litre — Rs. 1,200</button></div>
     <span class="stock-in">In stock</span>
     <p class="desc">Feeder for Calves, Sheep &amp; Goats with Nipples for Feeding</p>
+    
     <div class="cta">
     <button type="button" class="btn btn-primary" onclick="window.addToCart(&quot;Feeder&quot;, window.__SELECTED_PACK__)"><i class="fas fa-plus"></i> Add to order</button><button type="button" class="btn btn-wa" onclick="window.checkoutProduct(&quot;Feeder&quot;, window.__SELECTED_PACK__)"><i class="fab fa-whatsapp"></i> Order now on WhatsApp</button><button type="button" class="btn btn-outline" onclick="window.inquireProduct(&quot;Feeder&quot;,&quot;feeders and nipples&quot;,&quot;https://animalhealth.pk/s/feeder.html&quot;)"><i class="fas fa-circle-question"></i> Ask a question</button><button type="button" class="btn btn-outline" onclick="shareProductNative(event,&quot;Feeder&quot;)"><i class="fas fa-share-nodes"></i> Share</button>
     </div>
+    
     <section class="related"><h2>More in Feeders and Nipples</h2><div class="rel-grid"><a class="card" href="https://animalhealth.pk/s/nipples-for-calves-universal-fits-in-most-bottles.html"><img src="https://res.cloudinary.com/dkay9chpe/image/upload/w_300,q_auto,f_auto,c_limit/v1789114982/khybertraders/products/cu8bucfbiplkoeleqont.jpg" alt="Nipples for Calves Universal (Fits in most bottles)" loading="lazy"><h3>Nipples for Calves Universal (Fits in most bottles)</h3><div class="cprice">Rs. 85</div></a><a class="card" href="https://animalhealth.pk/s/calf-feeding-nipples--for-feeders.html"><img src="https://res.cloudinary.com/dkay9chpe/image/upload/w_300,q_auto,f_auto,c_limit/v1789115075/khybertraders/products/mcihqyrla8vkz7aw8nki.jpg" alt="Calf Feeding Nipples — For Feeders" loading="lazy"><h3>Calf Feeding Nipples — For Feeders</h3><div class="cprice">Rs. 130</div></a><a class="card" href="https://animalhealth.pk/s/baby-goat-nipples-with-cap.html"><img src="https://res.cloudinary.com/dkay9chpe/image/upload/w_300,q_auto,f_auto,c_limit/v1789115326/khybertraders/products/n4sdj29xrr4tamfba4pf.jpg" alt="BABY GOAT NIPPLES with CAP" loading="lazy"><h3>BABY GOAT NIPPLES with CAP</h3><div class="cprice">Rs. 85</div></a></div><a class="rel-all" href="https://animalhealth.pk/c/feeders-and-nipples.html">See all 4 in Feeders and Nipples &rarr;</a></section>
     </div>
     <div class="footer">
@@ -137,7 +151,7 @@ h2.smcat a { font-family:'Archivo',sans-serif; font-size: 20px; color: #131313; 
     <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore-compat.js"></script>
     <script src="https://animalhealth.pk/assets/cart.js"></script>
     <script>
-    window.__PRODUCT__ = {"name": "Feeder", "category": "feeders and nipples", "desc": "Feeder for Calves, Sheep & Goats with Nipples for Feeding", "packSizes": [{"size": "1 Litre", "price": "Rs. 750"}, {"price": "Rs. 1,200", "size": "2.5 Litre"}], "priceDisplay": "", "images": ["https://res.cloudinary.com/dkay9chpe/image/upload/v1789114792/khybertraders/products/rgwmpzumkfhabhorhhzx.jpg", "https://res.cloudinary.com/dkay9chpe/image/upload/v1789114791/khybertraders/products/tdzqedmuodvqzkinbiy5.jpg"], "inStock": true, "minQty": 3, "isResource": false};
+    window.__PRODUCT__ = {"name": "Feeder", "category": "feeders and nipples", "desc": "Feeder for Calves, Sheep & Goats with Nipples for Feeding", "packSizes": [{"size": "1 Litre", "price": "Rs. 750"}, {"size": "2.5 Litre", "price": "Rs. 1,200"}], "priceDisplay": "", "images": ["https://res.cloudinary.com/dkay9chpe/image/upload/v1789114792/khybertraders/products/rgwmpzumkfhabhorhhzx.jpg", "https://res.cloudinary.com/dkay9chpe/image/upload/v1789114791/khybertraders/products/tdzqedmuodvqzkinbiy5.jpg"], "inStock": true, "minQty": 3, "isResource": false};
     window.__SELECTED_PACK__ = (window.__PRODUCT__.packSizes && window.__PRODUCT__.packSizes.length === 1) ? window.__PRODUCT__.packSizes[0] : null;  // several sizes: the customer picks one
     function selectOrderPack(idx) {
         window.__SELECTED_PACK__ = window.__PRODUCT__.packSizes[idx];
