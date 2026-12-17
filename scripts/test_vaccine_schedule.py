@@ -1,4 +1,5 @@
-from pagegen_helpers import chart_text_html, schedule_link_html, RESOURCE_SEO, VACCINE_CHART_SLUG
+from pagegen_helpers import (chart_text_html, schedule_link_html, RESOURCE_SEO, VACCINE_CHART_SLUG,
+                             AI_CHART_SLUG, FATTENING_CHART_SLUG)
 
 
 def test_schedule_text_only_on_vaccine_chart():
@@ -10,7 +11,8 @@ def test_schedule_text_only_on_vaccine_chart():
 
 def test_schedule_link_only_for_vaccines():
     assert VACCINE_CHART_SLUG in schedule_link_html("Vaccines", "https://x")
-    assert schedule_link_html("Toxin Binders", "https://x") == ""
+    assert FATTENING_CHART_SLUG in schedule_link_html("Toxin Binders", "https://x")
+    assert schedule_link_html("Ear Tags for Cattle & Goats", "https://x") == ""
 
 
 def test_vaccine_seo_title_fits():
@@ -18,3 +20,11 @@ def test_vaccine_seo_title_fits():
     for d in ("FMD", "HS", "LSD", "PPR", "ETV"):
         assert d in title
     assert len(desc) <= 170
+
+
+def test_other_charts_have_text_and_titles():
+    for slug in (AI_CHART_SLUG, FATTENING_CHART_SLUG):
+        html = chart_text_html(slug)
+        assert 'lang="ur"' in html and html.count("vt-row") >= 8
+        title, desc = RESOURCE_SEO[slug]
+        assert len(desc) <= 170

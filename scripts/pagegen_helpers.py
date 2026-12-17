@@ -297,7 +297,9 @@ VACCINE_STORAGE_UR = ["فریج میں رکھیں، 2 سے 8 ڈگری پر، ف�
                       "مائع ویکسین لگانے سے پہلے خوب ہلائیں۔", "کھلی مائع شیشی 6 سے 8 گھنٹے میں ختم کریں۔"]
 
 def chart_text_html(slug):
-    """The chart's schedule as readable text (English, then Urdu), or ''."""
+    """The chart's content as readable text (English, then Urdu), or ''."""
+    if slug in CHART_BLOCKS:
+        return _blocks_html(CHART_BLOCKS[slug])
     if slug != VACCINE_CHART_SLUG:
         return ""
     en = []
@@ -320,17 +322,139 @@ def chart_text_html(slug):
             + '<div class="vt-row"><h3>ویکسین کیسے رکھیں</h3><ul>' + "".join(f"<li>{s}</li>" for s in VACCINE_STORAGE_UR) + '</ul></div>'
             + '<p class="vt-note">ویکسین ڈاکٹر کے مشورے سے لگوائیں۔ ویکسین صرف کراچی میں دستیاب۔</p></div></section>')
 
+AI_CHART_SLUG = "useful-information---protocol-of-artificial-insemination-ai"
+FATTENING_CHART_SLUG = "useful-information-for-fattening-and-qurbani-animals"
+
+# The other charts as text, same rule: only what the owner's chart says.
+# Each: English h2, intro, rows (heading, sub line, list items), note; then
+# the Urdu version. Brand names stay in the English half only, so no line
+# mixes Urdu and English.
+CHART_BLOCKS = {
+    AI_CHART_SLUG: {
+        "h2": "OV Synch (Ovsynch) protocol: insemination without heat (estrus) detection",
+        "intro": "Heat synchronization for artificial insemination (A.I.) in cow, buffalo, sheep and goat.",
+        "rows": [
+            ("Day 0: β-Carotene + Vitamin E, then GnRH", "same day", [
+                "<strong>β-Carotene + Vit. E:</strong> 3.5 to 7 ml per 100 kg body weight. Brand: Dalmavital (Italy)",
+                "<strong>Then, same day, GnRH:</strong> cow &amp; buffalo 2 ml (Conceptal 2.5 ml), sheep &amp; goat 1 ml",
+                "<strong>GnRH brands:</strong> Dalmarelin (Italy, lecirelin), Conceptal (Star Laboratories, Pakistan, buserelin), Gonavet Veyx (Germany, gonadorelin)"]),
+            ("Day 7: PG (prostaglandin)", "7 days later", [
+                "<strong>Dose:</strong> cow &amp; buffalo 2 ml, sheep &amp; goat 1 ml",
+                "<strong>Brands:</strong> Dalmazin (Italy, D-cloprostenol), PGF Veyx (Germany, cloprostenol), Cyclomate (Star Laboratories, Pakistan, cloprostenol), Fertagyl (Mylab, Pakistan, cloprostenol)"]),
+            ("Day 9: GnRH", "2 days later", [
+                "<strong>Dose:</strong> cow &amp; buffalo 2 ml (Conceptal 2.5 ml), sheep &amp; goat 1 ml",
+                "Same brands as Day 0"]),
+            ("Day 10: Perform A.I.", "12 to 20 hours later", [
+                "Within 12 to 20 hours after the Day 9 injection"]),
+        ],
+        "note": "Note: for information only. Consult a veterinary doctor before use.",
+        "ur": {
+            "h2": "اووسنک پروٹوکول: ہیٹ (ایسٹرس) معلوم کیے بغیر تخم ریزی",
+            "intro": "مصنوعی تخم ریزی (اے آئی) کے لیے: گائے، بھینس، بھیڑ، بکری",
+            "rows": [
+                ("دن 0: بیٹا کیروٹین + وٹامن ای", "پھر، اسی دن جی این آر ایچ", [
+                    "بیٹا کیروٹین + وٹامن ای: 3.5 سے 7 ملی لیٹر فی 100 کلو وزن",
+                    "جی این آر ایچ: گائے / بھینس 2 ملی لیٹر (کانسیپٹل 2.5 ملی لیٹر)",
+                    "بھیڑ / بکری 1 ملی لیٹر"]),
+                ("دن 7: پی جی (پراسٹاگلینڈن)", "7 دن بعد", [
+                    "گائے / بھینس 2 ملی لیٹر", "بھیڑ / بکری 1 ملی لیٹر"]),
+                ("دن 9: جی این آر ایچ", "2 دن بعد", [
+                    "گائے / بھینس 2 ملی لیٹر (کانسیپٹل 2.5 ملی لیٹر)", "بھیڑ / بکری 1 ملی لیٹر", "دن 0 والے برانڈ"]),
+                ("دن 10: تخم ریزی (اے آئی) کریں", "12 سے 20 گھنٹے بعد", [
+                    "دن 9 کے انجکشن کے 12 سے 20 گھنٹے کے اندر"]),
+            ],
+            "note": "نوٹ: صرف معلومات کے لیے۔ استعمال سے پہلے ویٹرنری ڈاکٹر سے مشورہ کریں۔",
+        },
+    },
+    FATTENING_CHART_SLUG: {
+        "h2": "7 basics for Qurbani and fattening animals",
+        "intro": "Your Qurbani animal eats a lot… but doesn&#39;t gain weight? Check these seven basics.",
+        "rows": [
+            ("1. Deworming", "Medicine for worms in the stomach, liver, lungs and intestines", [
+                "<strong>Effective drenches:</strong> NilzTong Drench (China), Cloxa Gold Drench (Pakistan), Tramazol (Albendazole) (Ireland), Atrizole Drench (Pakistan), Thunder Drench (Pakistan), Trifas Liquid (Pakistan)"]),
+            ("2. Skin injection", "For ticks on the skin and hair diseases", [
+                "<strong>Any good company, such as:</strong> Ivermectin (SG) (China), Ecomectin (UK), Unimec Plus (Hilton Pharma, Pakistan)"]),
+            ("3. Mineral + vitamin premix", "Strength powder to mix in ration and fodder", [
+                "<strong>Brands:</strong> Heavy Gold 5 in 1 (20 kg), Mega V Mix (Turkey, 20 kg), Power V Mix (5 kg)"]),
+            ("4. Buttery milk", "Full cream milk for weight gain and a shining coat", [
+                "26–28% milk fat, 34% protein, 1 kg = 10 L milk, 20 kg bag", "For calves, goats and sheep"]),
+            ("5. Digestion and liver tonic", "Growth promoter: helps digest fodder and corrects liver function", [
+                "<strong>Brands:</strong> Hepta-Sef Liver Tonic Syrup, Life Gripe Water"]),
+            ("6. Toxin binder", "Clay based and yeast based: binds toxins in fodder, protects against zehr-baad and stomach diseases", [
+                "<strong>Brands:</strong> Novasil Plus (BASF, USA), Mega-Tox Plus (Turkey), Mega-Tox Plain (Turkey)"]),
+            ("7. All vaccines", "Most important: imported, cold chain maintained", [
+                "FMD, HS, Enterotoxemia, Black quarter, Lumpy skin, PPR",
+                f'<a href="/s/{VACCINE_CHART_SLUG}.html">See the vaccination schedule &rarr;</a>']),
+        ],
+        "note": "General information only. Ask your veterinary doctor about dose and timing.",
+        "ur": {
+            "h2": "قربانی اور گوشت والے جانوروں کا وزن بڑھانے کے لیے 7 بنیادی چیزیں",
+            "intro": "قربانی کا جانور کھاتا تو بہت ہے… لیکن بنتا نہیں؟",
+            "rows": [
+                ("پیٹ کے کیڑوں کی دوائی", "", ["پیٹ، جگر، معدے، پھیپھڑوں اور آنتوں کے کیڑوں کے لیے"]),
+                ("اسکن والا انجکشن", "", ["چمڑے میں لگی چیچڑیوں اور بالوں کی بیماریوں کے لیے"]),
+                ("طاقت کا پاؤڈر", "منرل اور وٹامن پری مکس", ["راشن اور چارے میں مکس کرنے والا طاقت کا پاؤڈر"]),
+                ("بٹری ملک", "", ["وزن بڑھانے اور کھال میں چمک لانے کے لیے فُل کریم دودھ", "بچھڑوں، بکروں اور بھیڑوں کے لیے"]),
+                ("ہاضمے اور جگر کا ٹانک", "گروتھ پروموٹر", ["چارے کو ہضم کروانے اور جگر کے فعل کو درست کرنے کے لیے"]),
+                ("ٹاکسن بائنڈر", "مٹی والا اور ییسٹ والا", ["چارے کا زہریلا مواد باندھ کر زہر باد اور پیٹ کی بیماریوں سے بچاتا ہے"]),
+                ("ساری ویکسین", "سب سے ضروری", ["امپورٹڈ، کولڈ چین میں محفوظ", "منہ کھر، گل گھوٹو، انٹیروٹوکسیمیا، چوڑے مار، لمپی سکن، پی پی آر"]),
+            ],
+            "note": "یہ عمومی معلومات ہیں؛ مقدار اور وقت اپنے ویٹرنری ڈاکٹر سے پوچھیں۔",
+        },
+    },
+}
+
+
+def _block_rows(rows):
+    out = []
+    for h3, sub, items in rows:
+        span = f" <span>{sub}</span>" if sub else ""
+        out.append(f'<div class="vt-row"><h3>{h3}{span}</h3><ul>'
+                   + "".join(f"<li>{x}</li>" for x in items) + "</ul></div>")
+    return "".join(out)
+
+
+def _blocks_html(b):
+    u = b["ur"]
+    return ('<section class="vt">'
+            f'<h2>{b["h2"]}</h2><p class="vt-intro">{b["intro"]}</p>' + _block_rows(b["rows"])
+            + f'<p class="vt-note">{b["note"]}</p>'
+            + f'<div class="vt-ur" lang="ur" dir="rtl"><h2>{u["h2"]}</h2><p class="vt-intro">{u["intro"]}</p>'
+            + _block_rows(u["rows"]) + f'<p class="vt-note">{u["note"]}</p></div></section>')
+
+
 # Title / description for chart pages, in the words people search.
 RESOURCE_SEO = {
     VACCINE_CHART_SLUG: (
         "Cattle & Goat Vaccination Schedule: FMD, HS, LSD, PPR, ETV | Khyber Traders",
         "Vaccine schedule for cows, buffaloes, sheep and goats: FMD, HS, clostridial (ETV), "
         "LSD and PPR. Dose, how often, brands and storage. English and Urdu chart."),
+    AI_CHART_SLUG: (
+        "OV Synch (Ovsynch) Protocol: Heat Synchronization for AI in Cow & Buffalo | Khyber Traders",
+        "Ovsynch protocol for cow, buffalo, sheep and goat: Day 0 GnRH, Day 7 PG, Day 9 GnRH, "
+        "A.I. 12 to 20 hours later. Doses and brands. English and Urdu chart."),
+    FATTENING_CHART_SLUG: (
+        "Animal Not Gaining Weight? 7 Basics for Qurbani & Fattening Animals | Khyber Traders",
+        "Qurbani animal eats a lot but doesn't gain weight? Deworming, skin injection, mineral premix, "
+        "buttery milk, liver tonic, toxin binder and vaccines. English and Urdu."),
 }
 
-def schedule_link_html(category, base_url):
-    """A link to the vaccination schedule from vaccine pages, or ''."""
-    if (category or '').strip().lower() != 'vaccines':
+FATTENING_LINK_CATEGORIES = {
+    "dewromer drenches", "ivomec & other skin inj.", "feed premix & minerals mixture",
+    "butter milk for fattening cattle", "liver tonic / growth promoter / digestive support",
+    "gripe water", "toxin binders",
+}
+
+
+def schedule_link_html(category, base_url, slug=None):
+    """A link from product/category pages to the matching chart page, or ''."""
+    cat = (category or '').strip().lower()
+    if cat == 'vaccines':
+        target, text = VACCINE_CHART_SLUG, 'Vaccination schedule: FMD, HS, LSD, PPR doses and when to give them'
+    elif cat in FATTENING_LINK_CATEGORIES:
+        target, text = FATTENING_CHART_SLUG, 'Animal not gaining weight? 7 basics for Qurbani and fattening animals'
+    else:
         return ""
-    return (f'<p class="vt-link"><a href="{base_url}/s/{VACCINE_CHART_SLUG}.html">'
-            'Vaccination schedule: FMD, HS, LSD, PPR doses and when to give them &rarr;</a></p>')
+    if target == slug:
+        return ""
+    return f'<p class="vt-link"><a href="{base_url}/s/{target}.html">{text} &rarr;</a></p>'
