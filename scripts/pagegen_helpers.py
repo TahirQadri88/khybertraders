@@ -323,9 +323,9 @@ def chart_text_html(slug):
 # Title / description for chart pages, in the words people search.
 RESOURCE_SEO = {
     VACCINE_CHART_SLUG: (
-        "FMD Vaccine Schedule & Cattle Vaccination Chart (FMD, HS, LSD, PPR) | Khyber Traders",
-        "FMD vaccine schedule: cow and buffalo 2 ml, sheep and goat 1 ml, twice a year. "
-        "HS, clostridial (ETV), LSD and PPR doses, brands and storage. English and Urdu chart."),
+        "Cattle & Goat Vaccination Schedule: FMD, HS, LSD, PPR, ETV | Khyber Traders",
+        "Vaccine schedule for cows, buffaloes, sheep and goats: FMD, HS, clostridial (ETV), "
+        "LSD and PPR. Dose, how often, brands and storage. English and Urdu chart."),
 }
 
 def schedule_link_html(category, base_url):

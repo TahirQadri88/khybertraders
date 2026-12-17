@@ -15,5 +15,6 @@ def test_schedule_link_only_for_vaccines():
 
 def test_vaccine_seo_title_fits():
     title, desc = RESOURCE_SEO[VACCINE_CHART_SLUG]
-    assert title.startswith("FMD Vaccine Schedule")
+    for d in ("FMD", "HS", "LSD", "PPR", "ETV"):
+        assert d in title
     assert len(desc) <= 170
