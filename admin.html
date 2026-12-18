@@ -512,7 +512,7 @@ auth.onAuthStateChanged(user => {
         document.getElementById('login-screen').classList.add('hidden');
         document.getElementById('dashboard').classList.remove('hidden');
         document.getElementById('admin-email').textContent = user.email;
-        loadProducts();
+        loadProducts().then(openDraftFromLink);
     } else {
         document.getElementById('login-screen').classList.remove('hidden');
         document.getElementById('dashboard').classList.add('hidden');
@@ -874,6 +874,37 @@ function openDrawer(productId) {
     document.getElementById('drawer').classList.add('open');
     document.getElementById('drawer-overlay').classList.remove('hidden');
     setTimeout(() => { drawerSnapshot = drawerState(); }, 0);
+}
+
+// A link like admin.html?draft=calsol opens "Add product" already filled in
+// from drafts/new-products.json (prepared from the owner's posters), so on a
+// phone he only checks it and taps Save. Nothing is saved until he does.
+async function openDraftFromLink() {
+    const key = new URLSearchParams(location.search).get('draft');
+    if (!key) return;
+    try {
+        const drafts = await (await fetch('drafts/new-products.json?v=' + Date.now())).json();
+        const d = drafts[key];
+        if (!d) { showToast('Draft "' + key + '" not found', 'red'); return; }
+        if (allProductsCache.some(p => getCleanSlug(p.name || '') === getCleanSlug(d.name))) {
+            showToast(d.name + ' is already added ✓', 'green'); return;
+        }
+        openDrawer();
+        document.getElementById('drawer-title').textContent = 'Add product (ready to save)';
+        document.getElementById('f-category').value = d.category || '';
+        document.getElementById('f-name').value     = d.name || '';
+        document.getElementById('f-desc').value     = d.desc || '';
+        document.getElementById('f-min-qty').value  = d.minQty || 1;
+        setStock(d.inStock !== false);
+        currentImages = [...(d.images || [])];
+        renderImagePreviews();
+        currentPackSizes = (d.packSizes || []).map(ps => ({ ...ps }));
+        renderPackSizes();
+        if (typeof updateSlugPreview === 'function') updateSlugPreview();
+        suggestNextSortOrder(); checkCategory(); checkSinglePrice();
+    } catch (e) {
+        showToast('Could not open the draft: ' + e.message, 'red');
+    }
 }
 
 function suggestNextSortOrder() {

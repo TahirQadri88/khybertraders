@@ -1,0 +1,38 @@
+{
+ "calsol": {
+  "category": "calcium & vitamin supplements",
+  "name": "Calsol-D 1 Litre (Vetsol)",
+  "desc": "*Calsol-D Liquid (Vetsol Pharmaceutical), 1 Litre*\nTricalcium phosphate with vitamins A, D3, E, B1 and B3, for milking cows, buffaloes and goats.\n\n• Helps prevent milk fever\n• Helps the afterbirth (jer) drop after calving\n• Helps milk yield\n• Helps conception\n• Instant calcium and strength\n\n*Dose (by mouth, morning and evening):*\nCow / buffalo: 200 ml, from 4 days before to 4 days after calving\nGoat: 60–70 ml, from 3 days before to 3 days after calving\nBefore getting a cow pregnant: 4–5 doses of 200 ml\n\nStore in a cool, dry place, away from sunlight. For veterinary use only.\n\nدودھ دینے والی گائے، بھینس اور بکری کے لیے۔\nملک فیور سے بچاؤ میں مددگار۔ بیانے کے بعد جیر گرانے میں مددگار۔\nدودھ بڑھانے اور گابھن ہونے میں مددگار۔ فوری کیلشیم اور طاقت۔\nگائے، بھینس: 200 ملی لیٹر صبح شام، بیانے سے 4 دن پہلے سے بیانے کے 4 دن بعد تک۔\nبکری: 60 سے 70 ملی لیٹر صبح شام، بیانے سے 3 دن پہلے سے بیانے کے 3 دن بعد تک۔\nگائے کو گابھن کرانے سے پہلے 200 ملی لیٹر کی 4 سے 5 ڈوز۔\nٹھنڈی سوکھی جگہ پر، دھوپ سے بچا کر رکھیں۔",
+  "packSizes": [
+   {
+    "size": "1 Litre",
+    "price": "Rs 2200"
+   }
+  ],
+  "inStock": true,
+  "minQty": 1,
+  "images": [
+   "https://animalhealth.pk/images/packs/calsol-d-1-litre-vetsol.jpg",
+   "https://animalhealth.pk/images/products/calsol-d-benefits.jpg",
+   "https://animalhealth.pk/images/products/calsol-d-dose.jpg"
+  ]
+ },
+ "growvite": {
+  "category": "calcium & vitamin supplements",
+  "name": "Growvite Plus (Univet Ireland)",
+  "desc": "*Growvite Plus (Univet, Ireland)*\nMultivitamin liquid with vitamins, trace elements, minerals and amino acids, for poultry, calves, sheep, goats and cattle. Imported by Orient Animal Health (Pvt) Ltd.\n\n*Uses in livestock:*\n• Maximum weight gain in beef animals\n• Builds immunity after vaccination, infection, high temperature and humidity\n• Increases milk production in dairy animals\n• Helps prevent reproductive problems in adult animals (puberty)\n\n*Uses in poultry:*\n• Maximum weight in broiler chicks\n• Stress after vaccination, disease and high humidity\n• High production in broilers and layers\n\n*Dose (shake well before use):*\nLarge animals: 40–60 ml\nSmall animals: 15–30 ml\nRuminants: 1 ml per 6–8 kg body weight\nPoultry: 1 ml per 4 litres of drinking water\n\n*Contents per litre:* Vitamin A 4,000,000 IU, Vitamin D3 400,000 IU, Vitamin E 8,000 IU, Vitamin B1 1,800 mg, Vitamin B2 1,000 mg, Vitamin B6 800 mg, Vitamin B12 4 mg, Nicotinamide 2,000 mg, D-Panthenol 1,000 mg, Biotin 2.5 mg, Folic acid 800 mg, Vitamin C 10,000 mg, Vitamin K3 400 mg, Lysine 1,500 mg, Methionine 3,500 mg, Selenium 300 mg, Zinc sulphate 3,400 mg, Manganese sulphate 2,000 mg, Ferric ammonium citrate 15,000 mg, Cobalt sulphate 1,500 mg.\n\nPack: 2.5 Litre. Store below 25 °C, away from light. Keep out of reach of children. For veterinary use only. Pak. Reg. No. 049539.\n\nملٹی وٹامنز، منرلز اور امائنو ایسڈز کا متوازن فارمولا۔\nجانوروں کا وزن بڑھانے کے لیے۔\nویکسینیشن اور متعدی بیماریوں کے خلاف قوتِ مدافعت بڑھانے کے لیے۔\nدودھ کی پیداوار بڑھانے کے لیے، عملِ تولید کو بہتر کرنے کے لیے۔\nبڑے جانوروں میں 40 سے 60 ملی لیٹر، چھوٹے جانوروں میں 15 سے 30 ملی لیٹر۔\nمرغیوں میں ایک ملی لیٹر 4 لیٹر پانی میں۔\nاستعمال سے پہلے اچھی طرح ہلائیں۔ خشک اور ٹھنڈی جگہ پر رکھیں، دھوپ سے بچائیں۔",
+  "packSizes": [
+   {
+    "size": "2.5 Litre",
+    "price": "Rs 7500"
+   }
+  ],
+  "inStock": true,
+  "minQty": 1,
+  "images": [
+   "https://animalhealth.pk/images/packs/growvite-plus-univet-ireland.jpg",
+   "https://animalhealth.pk/images/products/growvite-plus-benefits.jpg",
+   "https://animalhealth.pk/images/products/growvite-plus-dose.jpg"
+  ]
+ }
+}
