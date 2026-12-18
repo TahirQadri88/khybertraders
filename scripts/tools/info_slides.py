@@ -23,10 +23,12 @@ for f in ['Archivo-Variable.ttf','Manrope.ttf','mehr-nastaliq-web-urdu.woff2','F
 shutil.copy(REPO/'images/KT_Logo_Icon_Black.png', Path(D)/'logo.png')
 P={
  'calsol':dict(name='CALSOL-D',sub='Calcium + Vitamins · 1 Litre',accent='#B0175F',deep='#4A0D2A',tint='#FBEFF4',pack='calsol-pack.jpg',
-  chips=['Tricalcium 9000 mg / 100 ml','Vitamins A · D3 · E · B1 · B3'],
-  benefits=[('f3ed','Helps prevent milk fever','ملک فیور سے بچاؤ'),('f043','Helps milk yield','دودھ بڑھانے میں مددگار'),('f4d8','Helps conception','گابھن ہونے میں مددگار'),('f058','Helps the afterbirth drop after calving','بیانے کے بعد جیر گرانے میں مددگار'),('f021','Before and after calving','بیانے سے پہلے اور بعد')],
-  dose_note=('By mouth, once a day','روزانہ ایک بار، منہ کے ذریعے'),
-  doses=[('Cow · Buffalo','گائے، بھینس','60–100','ml'),('Sheep · Goat','بھیڑ، بکری','10–20','ml'),('Calf · Heifer','بچھڑا، بچھیا','40–60','ml')],
+  chips=['Contains tricalcium phosphate','Vitamins A · D3 · E · B1 · B3'],
+  benefits=[('f3ed','Helps prevent milk fever','ملک فیور سے بچاؤ میں مددگار'),('f058','Helps the afterbirth drop after calving','بیانے کے بعد جیر گرانے میں مددگار'),('f043','Helps milk yield','دودھ بڑھانے میں مددگار'),('f4d8','Helps conception','گابھن ہونے میں مددگار'),('e4c4','Instant calcium and strength','فوری کیلشیم اور طاقت')],
+  dose_note=('By mouth, morning and evening','صبح شام، منہ کے ذریعے پلائیں'),
+  doses=[('Cow · Buffalo','گائے، بھینس','200','ml','From 4 days before to 4 days after calving','بیانے سے 4 دن پہلے سے بیانے کے 4 دن بعد تک'),
+         ('Goat','بکری','60–70','ml','From 3 days before to 3 days after calving','بیانے سے 3 دن پہلے سے بیانے کے 3 دن بعد تک')],
+  band=('Before getting a cow pregnant','گائے کو گابھن کرانے سے پہلے','4–5 doses of 200 ml','200 ملی لیٹر کی 4 سے 5 ڈوز'),
   store=('Store in a cool, dry place, away from sunlight.','ٹھنڈی سوکھی جگہ پر، دھوپ سے بچا کر رکھیں۔')),
  'growvite':dict(name='GROWVITE PLUS',sub='Multivitamin · Univet, Ireland',accent='#1B6B2F',deep='#0F3A1A',tint='#F1F7EC',pack='growvite-pack.jpg',
   chips=['Vitamins A · D3 · E · B-complex','Amino acids · Trace elements'],
@@ -80,19 +82,28 @@ def benefits(p):
     body=f'<div class="ttl"><h2>BENEFITS</h2><div class="ur">اہم فوائد</div></div><div class="list">{rows}</div><img class="pk" src="{p["pack"]}"><div class="cbar">{chips}</div>'
     return page(p,body,extra)
 def dose(p):
-    n=len(p['doses']); cols=2 if n==4 else 3
-    cards=''.join(f'''<div class="card"><div class="tab"><div>{html.escape(en)}</div><div class="ur">{ur}</div></div><div class="v"><b>{v}</b> <i>{html.escape(u) if u=="ml" else ""}</i></div>{"" if u=="ml" else f'<div class="per">{html.escape(u)}</div>'}</div>''' for en,ur,v,u in p['doses'])
+    n=len(p['doses']); cols=2 if n in (2,4) else 3
+    def card(t):
+        en,ur,v,u=t[:4]; ne,nu=(t[4],t[5]) if len(t)>5 else ('','')
+        notes=(f'<div class="per">{html.escape(ne)}</div><div class="ur nu">{nu}</div>' if ne else '')
+        return f'''<div class="card"><div class="tab"><div>{html.escape(en)}</div><div class="ur">{ur}</div></div><div class="v"><b>{v}</b> <i>{html.escape(u) if u=="ml" else ""}</i></div>{"" if u=="ml" else f'<div class="per">{html.escape(u)}</div>'}{notes}</div>'''
+    cards=''.join(card(t) for t in p['doses'])
+    b=p.get('band')
+    band=(f'<div class="band"><div><div class="be">{html.escape(b[0])}</div><div class="bv">{html.escape(b[2])}</div></div><div class="ur bu">{b[1]}<br>{b[3]}</div></div>' if b else '')
     extra=f'''.col{{position:absolute;left:40px;right:40px;top:290px;bottom:84px;display:flex;flex-direction:column;justify-content:space-evenly}}
 .grid{{display:grid;grid-template-columns:repeat({cols},1fr);gap:18px}}
 .card{{background:var(--t);border-radius:16px;overflow:hidden;text-align:center;padding-bottom:{26 if cols==3 else 16}px}}
 .tab{{background:var(--a);color:#fff;font:800 26px Arch;font-stretch:85%;padding:10px 8px 2px}}.tab .ur{{font-size:31px;line-height:1.75;font-weight:400}}
 .v{{margin-top:12px}}.v b{{font:800 {84 if cols==3 else 66}px Arch;font-stretch:78%;color:var(--d)}}.v i{{font:700 28px Man;font-style:normal;color:var(--d)}}
 .per{{font:600 19px Man;color:#4B5563;padding:2px 12px 0}}
+.nu{{font-size:22px;line-height:1.8;color:#302E29;padding:0 12px}}
+.band{{display:flex;justify-content:space-between;align-items:center;background:var(--a);color:#fff;border-radius:16px;padding:12px 24px}}
+.be{{font:700 22px Man}}.bv{{font:800 40px Arch;font-stretch:78%}}.bu{{font-size:26px;line-height:1.8;text-align:right}}
 .note{{display:flex;justify-content:space-between;align-items:center;border-top:2px dashed #BDB8A9;padding-top:14px}}
 .note .en{{font:700 24px Man}}.note .ur{{font-size:30px;line-height:1.7}}
 .st{{display:flex;justify-content:space-between;align-items:center;gap:20px}}
 .st .en{{font:600 18px Man;color:#4B5563;max-width:440px}}.st .ur{{font-size:24px;line-height:1.7;color:#302E29}}'''
-    body=f'''<div class="ttl"><h2>DOSE</h2><div class="ur">خوراک</div></div><div class="col"><div class="grid">{cards}</div>
+    body=f'''<div class="ttl"><h2>DOSE</h2><div class="ur">خوراک</div></div><div class="col"><div class="grid">{cards}</div>{band}
 <div class="note"><div class="en">{html.escape(p["dose_note"][0])}</div><div class="ur">{p["dose_note"][1]}</div></div>
 <div class="st"><div class="en">{html.escape(p["store"][0])}</div><div class="ur">{p["store"][1]}</div></div></div>'''
     return page(p,body,extra)
