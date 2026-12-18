@@ -489,6 +489,10 @@ const firebaseConfig = {
 firebase.initializeApp(firebaseConfig);
 const auth = firebase.auth();
 const db   = firebase.firestore();
+// Long polling instead of the streaming channel: browsers with tracker
+// blocking (Brave Shields, some phone ad-blockers) can silently stall the
+// stream, so saves never reach the database and no error appears.
+try { db.settings({ experimentalForceLongPolling: true, experimentalAutoDetectLongPolling: false, merge: true }); } catch (e) {}
 
 // ── Cloudinary Config (image hosting — free, no billing required) ──
 const CLOUDINARY_CLOUD  = 'dkay9chpe';
@@ -1211,11 +1215,15 @@ async function saveProduct() {
 
     try {
         const id = document.getElementById('f-id').value;
+        // If the save hasn't reached the database in 20 s, say so instead of
+        // spinning forever: usually the browser is blocking the connection.
+        const stalled = new Promise((_, reject) => setTimeout(() => reject(new Error(
+            'Not saved: no reply from the database in 20 seconds. If you use Brave, tap the lion icon and turn Shields off for animalhealth.pk (or use Safari/Chrome), check the internet, then save again.')), 20000));
         if (id) {
-            await db.collection('products').doc(id).update(data);
+            await Promise.race([db.collection('products').doc(id).update(data), stalled]);
             showToast('Product updated ✓', 'green');
         } else {
-            await db.collection('products').add(data);
+            await Promise.race([db.collection('products').add(data), stalled]);
             showToast('Product added ✓', 'green');
         }
         closeDrawer(true);
@@ -1327,7 +1335,8 @@ function showToast(msg, color) {
     t.className = `toast ${color === 'green' ? 'bg-green-600 text-white' : 'bg-red-600 text-white'}`;
     t.classList.remove('hidden');
     clearTimeout(toastTimer);
-    toastTimer = setTimeout(() => t.classList.add('hidden'), 3000);
+    // Errors stay up longer so they can be read (and screenshotted) on a phone.
+    toastTimer = setTimeout(() => t.classList.add('hidden'), color === 'green' ? 3000 : 12000);
 }
 
 // Escape key closes modals/drawer
