@@ -35,6 +35,20 @@
     "priceDisplay": ""
   },
   {
+    "category": "calcium & vitamin supplements",
+    "name": "Calsol-D 1 Litre (Vetsol)",
+    "slug": "calsol-d-1-litre-vetsol",
+    "inStock": true,
+    "priceDisplay": ""
+  },
+  {
+    "category": "calcium & vitamin supplements",
+    "name": "Growvite Plus (Univet Ireland)",
+    "slug": "growvite-plus-univet-ireland",
+    "inStock": true,
+    "priceDisplay": ""
+  },
+  {
     "category": "dewromer drenches",
     "name": "Proven Drench 1000ml Mylab",
     "slug": "proven-drench-1000ml-mylab",
