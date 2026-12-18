@@ -72,7 +72,12 @@ def wa_desc_html(text):
     # Escape first, then turn *text* into <strong> and drop stray asterisks,
     # so pages don't show literal asterisks. Mirrors waDescHtml() in cart.js.
     escaped = html.escape(text or '')
-    return re.sub(r'\*([^*\n]+)\*', r'<strong>\1</strong>', escaped).replace('*', '')
+    out = re.sub(r'\*([^*\n]+)\*', r'<strong>\1</strong>', escaped).replace('*', '')
+    # Lines written in Urdu (Urdu script, no English letters) read right to
+    # left in the Nastaliq font instead of running left to right.
+    return '\n'.join(f'<span class="ur-line" lang="ur" dir="rtl">{l}</span>'
+                     if re.search(r'[\u0600-\u06FF]', l) and not re.search(r'[A-Za-z]', re.sub(r'<[^>]+>', '', l)) else l
+                     for l in out.split('\n'))
 
 # Exact-match icon overrides, kept in sync with CATEGORY_ICON_OVERRIDES in
 # index.html's homepage tile grid so a category's OG share thumbnail always
@@ -85,6 +90,7 @@ ICON_OVERRIDES = {
     'ear tags for cattle & goats': 'tags',
     'feed premix & minerals mixture': 'wheat-awn',
     'gripe water': 'prescription-bottle-medical',
+    'calcium & vitamin supplements': 'bottle-droplet',
     'ivomec & other skin inj.': 'syringe',
     'liver tonic / growth promoter / digestive support': 'flask',
     'protocol of artificial insemination (ai)': 'dna',
@@ -132,6 +138,8 @@ PACK_PHOTOS = {
     'ivomec-merialboehringer-brazil-500-ml': 'packs/ivomec-merialboehringer-brazil-500-ml.jpg',
     'power-v-mix-5kg': 'packs/power-v-mix-5kg.jpg',
     'life-gripe-water-1-and-5-litre': 'packs/life-gripe-water-1-and-5-litre.jpg',
+    'calsol-d-1-litre-vetsol': 'packs/calsol-d-1-litre-vetsol.jpg',
+    'growvite-plus-univet-ireland': 'packs/growvite-plus-univet-ireland.jpg',
     'heptasef-liver-tonic-1-and-5-litre': 'packs/heptasef-liver-tonic-1-and-5-litre.jpg',
     'buttery-milk-powder-cmr-26-28-milk-fat-with-34-protein': 'packs/buttery-milk-powder-cmr-26-28-milk-fat-with-34-protein.jpg',
 }
@@ -185,6 +193,7 @@ CATEGORY_URDU = {
     'feed premix & minerals mixture': 'ونڈا، منرل اور وٹامن مکسچر',
     'feeders and nipples': 'بچھڑوں کے فیڈر اور نپل',
     'gripe water': 'جانوروں کا گرائپ واٹر',
+    'calcium & vitamin supplements': 'کیلشیم اور وٹامن',
     'ivomec & other skin inj.': 'آئیوومیک اور دیگر انجیکشن',
     'liver tonic / growth promoter / digestive support': 'جگر کا ٹانک اور ہاضمے کی دوا',
     'steel needles and reusable injectors for vet use': 'جانوروں کی سوئیاں اور انجیکٹر',
@@ -221,6 +230,7 @@ CATEGORY_SEO_TITLE = {
     'dewromer drenches': 'Dewormer Drench (Deworming Medicine) Price in Pakistan',
     'butter milk for fattening cattle': 'Calf Milk Replacer (Buttery Milk) Price in Pakistan',
     'liver tonic / growth promoter / digestive support': 'Liver Tonic & Growth Promoter Price in Pakistan',
+    'calcium & vitamin supplements': 'Calcium Supplement for Cows & Buffaloes Price in Pakistan',
 }
 # Added to a product's title when its name doesn't already contain it.
 CATEGORY_PRODUCT_WORD = {
@@ -230,13 +240,20 @@ CATEGORY_PRODUCT_WORD = {
     'toxin binders': 'Toxin Binder',
     'dewromer drenches': 'Dewormer',
     'liver tonic / growth promoter / digestive support': 'Liver Tonic',
+    'calcium & vitamin supplements': 'Supplement',
+}
+
+# Per-product word when the category word would be wrong for it.
+PRODUCT_WORD = {
+    'calsol-d-1-litre-vetsol': 'Calcium Liquid',
+    'growvite-plus-univet-ireland': 'Multivitamin',
 }
 
 def seo_product_title(name, is_resource=False, category=''):
     # Pakistanis search "<product> price in Pakistan"; lead with that.
     if is_resource:
         return f"{name} | Free Download | Khyber Traders"
-    word = CATEGORY_PRODUCT_WORD.get((category or '').strip().lower(), '')
+    word = PRODUCT_WORD.get(get_clean_slug(name)) or CATEGORY_PRODUCT_WORD.get((category or '').strip().lower(), '')
     if word and word.lower() not in name.lower() and not (word == 'Dewormer' and 'drench' in name.lower()):
         name = f"{name} {word}"
     return f"{name} Price in Pakistan | Khyber Traders"

@@ -123,7 +123,9 @@ function waDescPlain(s) {
 }
 function waDescHtml(s) {
     const escaped = String(s || '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#x27;' }[c]));
-    return escaped.replace(/\*([^*\n]+)\*/g, '<strong>$1</strong>').replace(/\*/g, '');
+    const out = escaped.replace(/\*([^*\n]+)\*/g, '<strong>$1</strong>').replace(/\*/g, '');
+    // Urdu-only lines read right to left in Nastaliq (mirrors wa_desc_html).
+    return out.split('\n').map(l => /[\u0600-\u06FF]/.test(l) && !/[A-Za-z]/.test(l.replace(/<[^>]+>/g, '')) ? `<span class="ur-line" lang="ur" dir="rtl">${l}</span>` : l).join('\n');
 }
 
 async function fetchSettings() {
@@ -761,6 +763,7 @@ updateCartBadge();
     [['sui','sooi','suee','needle','syringe','injector','سوئی','سرنج'],['steel needles and reusable injectors for vet use','drench guns and drencher syringes']],
     [['khurak','khoraak','wanda','wanda','vanda','mineral','vitamin','premix','خوراک','ونڈا','منرل','وٹامن'],['feed premix & minerals mixture']],
     [['doodh','dudh','mota','motapa','fattening','wazan','qurbani','دودھ','موٹا','وزن','قربانی'],['butter milk for fattening cattle','feed premix & minerals mixture']],
+    [['calcium','kalsium','kelsium','calsium','milk fever','doodh bukhar','multivitamin','multi vitamin','vitamin','growvite','کیلشیم','ملک فیور','جیر','دودھ','ملٹی وٹامن','وٹامن'],['calcium & vitamin supplements']],
     [['jigar','hazma','hazmay','bhook','liver','tonic','جگر','ہاضمہ','بھوک'],['liver tonic / growth promoter / digestive support']],
     [['afara','aphara','pait dard','gripe','اپھارہ','پیٹ'],['gripe water','liver tonic / growth promoter / digestive support']],
     [['nipple','nipal','feeder','bachra','bachray','bachhra','نپل','فیڈر','بچھڑا','بچھڑے'],['feeders and nipples']],

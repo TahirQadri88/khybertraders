@@ -56,6 +56,7 @@ TITLE_FIXTURES = [
     # token. Fixed in cart.js's catTitle; this fixture prevents it recurring.
     "anti-lice shampoo for cattle",
     "butter milk for fattening cattle",
+    "calcium & vitamin supplements",
     "dewromer drenches",
     "drench guns and drencher syringes",
     "ear tags for cattle & goats",
@@ -158,6 +159,7 @@ DESC_FIXTURES = [
     "\U0001F404 *Qurbani / Fattening Animals \u2014 Basics*\nLine two",
     "Farmer's choice <b>\"strong\"</b> & more",
     "#Vaccinate_Your_Herd",
+    "*Dose:* 2 ml\nدودھ دینے والی گائے کے لیے۔\nگائے 60 ml\n*منہ کھر*",
     "",
 ]
 
