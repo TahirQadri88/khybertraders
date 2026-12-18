@@ -65,3 +65,33 @@ blocked by this sandbox's network proxy — `firestore.googleapis.com` REST call
   blocked-host images/CDNs are expected sandbox noise, not bugs).
 - After pushing, do a final `git show origin/<branch>:<path>` spot-check against the actual
   deployed commit — don't just trust that what you tested locally is what got committed.
+
+## Product photos (owner-approved standard, Dec 2026)
+
+Every new product gets three images, uploaded by the owner in the admin panel
+(products live in Firestore; writes need his login), in this order:
+
+1. **Main photo** (1000x1000): `scripts/tools/product_photo.py`. Clean pack on white,
+   product name at the foot in the pack's own label colour, and a faint diagonal pattern of
+   **KHYBER TRADERS** (bold) · **animalhealth.pk** (thin), with a dot between them.
+   - Never put the KT logo next to the web address: the owner said it read as
+     "KTanimalhealth.pk".
+   - The main photo has nothing else on it: no benefit text, badges or corner logo blocks.
+   - Rejected along the way: a single faint centred mark, a solid logo under the pack, and the
+     TopBrand-style header with corner logo. The seal and corner-ribbon variants were shown
+     and not chosen.
+   - Also save it as `images/packs/<slug>.jpg` and add the slug to `PACK_PHOTOS` in
+     `scripts/pagegen_helpers.py` and `index.html` (a parity test checks they match), so the
+     site shows it first.
+2. **Benefits slide** and 3. **Dose slide** (secondary only): `scripts/tools/info_slides.py`.
+   Urdu and English on separate lines, every fact from the label or the owner.
+
+How to make the clean pack photo:
+- Prefer the owner's own studio shot on white.
+- Otherwise cut the pack out of his poster with rembg (`silueta`; try `isnet-general-use` for
+  white packs on busy grounds, then rebuild a solid mask), and put it on white.
+- Whiten near-white backdrops and feather the edges so no grey box shows.
+- Check at 200% zoom for halos and seams before using it.
+
+Before deploying, look at the result on phone and laptop: no overlaps, label readable, name not
+cut off.
