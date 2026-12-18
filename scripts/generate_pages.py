@@ -680,7 +680,7 @@ CATEGORY_INTROS = {
     "feed premix & minerals mixture": "Vitamin and mineral premix powders added to cattle feed to support general nutrition, growth, and condition, including combinations of vitamins, minerals, DCP, yeast, and toxin binders.",
     "gripe water": "A supportive product for digestive discomfort in young calves, goats, and fattening cattle, mixed with water and dosed according to animal size.",
     "ivomec & other skin inj.": "Injectable ivermectin-based products used for the control of internal and external parasites in cattle, buffalo, sheep, and goats, sourced from established manufacturers.",
-    "calcium & vitamin supplements": "Oral calcium and vitamin supplements for milking cows, buffaloes, sheep and goats.",
+    "calcium & vitamin supplements": "Calcium and multivitamin supplements for cows, buffaloes, sheep, goats and poultry.",
     "liver tonic / growth promoter / digestive support": "Tonics formulated to support liver function, digestion, and overall growth in cattle as part of routine herd health management.",
     "protocol of artificial insemination (ai)": "A reference guide to artificial insemination protocols for cattle breeding programmes, including Ov-Synch scheduling, for farm and veterinary use.",
     "steel needles and reusable injectors for vet use": "Durable steel needles and reusable injectors for veterinary use on farms, available in multiple gauges and volumes for routine injections.",

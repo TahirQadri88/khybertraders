@@ -139,6 +139,7 @@ PACK_PHOTOS = {
     'power-v-mix-5kg': 'packs/power-v-mix-5kg.jpg',
     'life-gripe-water-1-and-5-litre': 'packs/life-gripe-water-1-and-5-litre.jpg',
     'calsol-d-1-litre-vetsol': 'packs/calsol-d-1-litre-vetsol.jpg',
+    'growvite-plus-univet-ireland': 'packs/growvite-plus-univet-ireland.jpg',
     'heptasef-liver-tonic-1-and-5-litre': 'packs/heptasef-liver-tonic-1-and-5-litre.jpg',
     'buttery-milk-powder-cmr-26-28-milk-fat-with-34-protein': 'packs/buttery-milk-powder-cmr-26-28-milk-fat-with-34-protein.jpg',
 }
@@ -239,14 +240,20 @@ CATEGORY_PRODUCT_WORD = {
     'toxin binders': 'Toxin Binder',
     'dewromer drenches': 'Dewormer',
     'liver tonic / growth promoter / digestive support': 'Liver Tonic',
-    'calcium & vitamin supplements': 'Calcium Liquid',
+    'calcium & vitamin supplements': 'Supplement',
+}
+
+# Per-product word when the category word would be wrong for it.
+PRODUCT_WORD = {
+    'calsol-d-1-litre-vetsol': 'Calcium Liquid',
+    'growvite-plus-univet-ireland': 'Multivitamin',
 }
 
 def seo_product_title(name, is_resource=False, category=''):
     # Pakistanis search "<product> price in Pakistan"; lead with that.
     if is_resource:
         return f"{name} | Free Download | Khyber Traders"
-    word = CATEGORY_PRODUCT_WORD.get((category or '').strip().lower(), '')
+    word = PRODUCT_WORD.get(get_clean_slug(name)) or CATEGORY_PRODUCT_WORD.get((category or '').strip().lower(), '')
     if word and word.lower() not in name.lower() and not (word == 'Dewormer' and 'drench' in name.lower()):
         name = f"{name} {word}"
     return f"{name} Price in Pakistan | Khyber Traders"
