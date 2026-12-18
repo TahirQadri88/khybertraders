@@ -269,6 +269,7 @@
            never covers the hero or the trust strip (the top bar and menu carry WhatsApp there). */
         @media (max-width: 767px) { #whatsapp-float { transition: opacity .25s, transform .25s; } #whatsapp-float.kt-float-wait { opacity: 0; transform: translateY(16px); pointer-events: none; } }
         body:has(#kt-order-bar.show) #back-to-top { bottom: 168px; }
+        .ur-line { display: inline-block; width: 100%; text-align: right; font-family: 'KT Nastaliq', 'Noto Nastaliq Urdu', serif; font-size: 1.15em; line-height: 2.1; }
         .kt-lang { display: flex; gap: 6px; padding: 10px 12px 0; }
         .kt-lang button { flex: 1; min-height: 40px; border: 1px solid #131313; border-radius: 999px; background: #fff; color: #131313; font: 700 15px/1 'Manrope', sans-serif; }
         .kt-lang button .kt-ur { font-size: 19px; line-height: 1; }
@@ -729,6 +730,7 @@
             ['ivomec-merialboehringer-brazil-500-ml', 'packs/ivomec-merialboehringer-brazil-500-ml.jpg'],
             ['power-v-mix-5kg', 'packs/power-v-mix-5kg.jpg'],
             ['life-gripe-water-1-and-5-litre', 'packs/life-gripe-water-1-and-5-litre.jpg'],
+            ['calsol-d-1-litre-vetsol', 'packs/calsol-d-1-litre-vetsol.jpg'],
             ['heptasef-liver-tonic-1-and-5-litre', 'packs/heptasef-liver-tonic-1-and-5-litre.jpg'],
             ['buttery-milk-powder-cmr-26-28-milk-fat-with-34-protein', 'packs/buttery-milk-powder-cmr-26-28-milk-fat-with-34-protein.jpg']
         ].map(([slug, file]) => [slug, `https://animalhealth.pk/images/${file}`]));
@@ -806,6 +808,7 @@
             'ear tags for cattle & goats': 'fa-tags',
             'feed premix & minerals mixture': 'fa-wheat-awn',
             'gripe water': 'fa-prescription-bottle-medical',
+            'calcium & vitamin supplements': 'fa-bottle-droplet',
             'ivomec & other skin inj.': 'fa-syringe',
             'liver tonic / growth promoter / digestive support': 'fa-flask',
             'protocol of artificial insemination (ai)': 'fa-dna',
