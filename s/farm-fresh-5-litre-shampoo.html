@@ -92,7 +92,8 @@ ul.smlist li { padding: 8px 0; border-bottom: 1px solid #E7E3D8; font-size: 15px
 ul.smlist li a:hover { color: #131313; }
 h2.smcat a { font-family:'Archivo',sans-serif; font-size: 20px; color: #131313; }
 @font-face { font-family: 'KT Nastaliq'; src: url('/assets/fonts/mehr-nastaliq-web-urdu.woff2') format('woff2'); font-display: swap; unicode-range: U+0600-06FF, U+0750-077F, U+FB50-FDFF, U+FE70-FEFF, U+200C-200F; }
-.ur { font-family: 'KT Nastaliq', 'Noto Nastaliq Urdu', serif; font-size: 22px; line-height: 1.9; color: #302E29; text-align: right; margin: -4px 0 12px; }
+.ur { font-family: 'KT Nastaliq', 'Noto Nastaliq Urdu', serif; font-size: 22px; line-height: 2.1; color: #302E29; text-align: right; margin: 6px 0 12px; }
+.ur-line { display: inline-block; width: 100%; text-align: right; font-family: 'KT Nastaliq', 'Noto Nastaliq Urdu', serif; font-size: 18px; line-height: 2.1; color: #302E29; }
 .related { border-top: 1px solid #E7E3D8; padding-top: 22px; margin-bottom: 30px; }
 .related h2 { font-family: 'Archivo', sans-serif; font-stretch: 78%; font-weight: 800; font-size: 24px; color: #131313; margin-bottom: 12px; }
 .rel-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
@@ -162,7 +163,7 @@ h2.smcat a { font-family:'Archivo',sans-serif; font-size: 20px; color: #131313; 
     <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore-compat.js"></script>
     <script src="https://animalhealth.pk/assets/cart.js"></script>
     <script>
-    window.__PRODUCT__ = {"name": "Farm Fresh 5 Litre Shampoo", "category": "anti-lice shampoo for cattle", "desc": "", "packSizes": [{"size": "Blue 5 Litre", "price": "Rs. 3,000"}, {"size": "Green 5 Litre", "price": "Rs. 3,000"}], "priceDisplay": "", "images": ["https://res.cloudinary.com/dkay9chpe/image/upload/v1783175334/khybertraders/products/rq7hf8fkytwj0otmjvqr.jpg", "https://animalhealth.pk/images/farmfresh1.jpeg", "https://res.cloudinary.com/dkay9chpe/image/upload/v1783094544/khybertraders/products/gwnkoso9b82ihsymom8y.jpg"], "inStock": true, "minQty": 3, "isResource": false};
+    window.__PRODUCT__ = {"name": "Farm Fresh 5 Litre Shampoo", "category": "anti-lice shampoo for cattle", "desc": "", "packSizes": [{"price": "Rs. 3,000", "size": "Blue 5 Litre"}, {"price": "Rs. 3,000", "size": "Green 5 Litre"}], "priceDisplay": "", "images": ["https://res.cloudinary.com/dkay9chpe/image/upload/v1783175334/khybertraders/products/rq7hf8fkytwj0otmjvqr.jpg", "https://animalhealth.pk/images/farmfresh1.jpeg", "https://res.cloudinary.com/dkay9chpe/image/upload/v1783094544/khybertraders/products/gwnkoso9b82ihsymom8y.jpg"], "inStock": true, "minQty": 3, "isResource": false};
     window.__SELECTED_PACK__ = (window.__PRODUCT__.packSizes && window.__PRODUCT__.packSizes.length === 1) ? window.__PRODUCT__.packSizes[0] : null;  // several sizes: the customer picks one
     function selectOrderPack(idx) {
         window.__SELECTED_PACK__ = window.__PRODUCT__.packSizes[idx];
