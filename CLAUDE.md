@@ -95,3 +95,55 @@ How to make the clean pack photo:
 
 Before deploying, look at the result on phone and laptop: no overlaps, label readable, name not
 cut off.
+
+## New products: the ready-to-save link
+
+The owner adds products on his phone, where long forms are hard. So for a new product:
+
+1. Make the three photos (main photo and info slides, above).
+2. Put the slides in `images/products/` and the main photo in `images/packs/<slug>.jpg`.
+3. Add an entry to `drafts/new-products.json`: category, name, description, pack sizes, `inStock`,
+   `minQty`, and image URLs on animalhealth.pk.
+4. Push, then give him `https://animalhealth.pk/admin.html?draft=<key>`. It opens "Add product
+   (ready to save)" filled in; he checks it and taps Save. If the product already exists, the
+   link only says so.
+5. After he saves, check Firestore over REST (the product count goes up, and the name is found),
+   run `sync_products.yml`, and send the live `/s/<slug>.html` link.
+
+If the owner says he saved but Firestore has nothing, the save failed on his phone.
+- He uses the Brave browser, whose Shields can stall Firestore writes. `admin.html` now forces
+  long polling and shows a red message after 20 s.
+- In Firestore v10 compat, `experimentalForceLongPolling` must be paired with
+  `experimentalAutoDetectLongPolling: false`, or `settings()` throws.
+
+## Micro-interactions (named, Dec 2026)
+
+AI tools do not add small craft details unless they are asked for by name. The owner asked for
+this vocabulary to be used.
+
+**On the site** (`assets/cart.js`, "Motion" block): ask for these names and keep them.
+- **Skeleton handoff:** grey card outlines while products load, then the cards fade in.
+- **Checkmark draw:** on "Add", the tick draws itself next to "Added".
+- **Number odometer:** the order-bar counts roll to the new number.
+- **Toast stack:** at most three messages, newest at the bottom.
+- **Delete collapse:** a removed cart row shrinks away.
+
+**Proposed next, not built yet:**
+- **Tap pill glide:** category chips and the chart English/اردو switch.
+- **Button to progress:** "Send order on WhatsApp" and the admin photo upload.
+- **Hold to confirm:** admin "Delete product".
+- **Drag lift:** admin "Reorder".
+
+**Judged not useful here** (decoration, or desktop-mouse only; most visitors are on phones):
+dark mode wipe, text decode, avatar fan-out, carousel depth, magnetic button, velocity tilt,
+liquid heart, origin-aware menu, toggle squash.
+
+**Rules for any motion here:**
+- Plain CSS and a few lines of JS, no animation library.
+- Animate transform and opacity only, and keep each under about 0.3 s.
+- Never delay adding to the order or sending it.
+- Every animation stops under `prefers-reduced-motion: reduce`, and the result must still be
+  correct.
+- Test in Chromium at 390 px and laptop width, with reduced motion on and off.
+- Check what the page shows after each step (for example, the order-bar count after a cart row is
+  removed), not only that the animation ran.
