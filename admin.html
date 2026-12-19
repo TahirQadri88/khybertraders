@@ -948,6 +948,16 @@ async function openDraftFromLink() {
         const drafts = await (await fetch('drafts/new-products.json?v=' + Date.now())).json();
         const d = drafts[key];
         if (!d) { showToast('Draft "' + key + '" not found', 'red'); return; }
+        if (d.update) {
+            // Suggested new text for an existing product: open it for editing with
+            // the new description filled in. Nothing changes until Save.
+            const p = allProductsCache.find(x => getCleanSlug(x.name || '') === getCleanSlug(d.match || d.name || ''));
+            if (!p) { showToast('Product for "' + key + '" not found', 'red'); return; }
+            openDrawer(p.id);
+            document.getElementById('drawer-title').textContent = 'Edit product (suggested text: check and save)';
+            if (d.desc) document.getElementById('f-desc').value = d.desc;
+            return;
+        }
         if (allProductsCache.some(p => getCleanSlug(p.name || '') === getCleanSlug(d.name))) {
             showToast(d.name + ' is already added ✓', 'green'); return;
         }
