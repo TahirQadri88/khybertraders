@@ -213,8 +213,8 @@
     "category": "ivomec & other skin inj.",
     "name": "IVOMEC (Merial/Boehringer, Brazil) 50 ML",
     "slug": "ivomec-merialboehringer-brazil-50-ml",
-    "inStock": false,
-    "priceDisplay": "Rs. 8,000"
+    "inStock": true,
+    "priceDisplay": "Rs. 8,500"
   },
   {
     "category": "ivomec & other skin inj.",
