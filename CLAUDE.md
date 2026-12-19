@@ -112,9 +112,9 @@ The owner adds products on his phone, where long forms are hard. So for a new pr
 
 The same link can suggest new text for an existing product: an entry with `"update": true`,
 `"match": "<exact product name>"` and `"desc"` opens that product for editing with the new
-description filled in. Nothing changes until he taps Save. Use it for any change to product or
-medical text, which he must approve first. The keys in use are `lsd-turkey`, `lsd-russia`,
-`ivomec-50` and `ivomec-500`.
+description (and `"images"`, if given) filled in. Nothing changes until he taps Save. Use it for
+any change to product or medical text, which he must approve first. The keys in use are
+`lsd-turkey`, `lsd-russia`, `ivomec-50`, `ivomec-500` and `utrosan-label`.
 
 If the owner says he saved but Firestore has nothing, the save failed on his phone.
 - He uses the Brave browser, whose Shields can stall Firestore writes. `admin.html` now forces

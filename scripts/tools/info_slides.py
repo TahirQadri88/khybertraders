@@ -40,7 +40,14 @@ P={
  # Benefits from the owner's two posters (Dec 2026). Label dose not readable yet, so no dose slide.
  'utrosan':dict(name='UTROSAN',sub='Liquid · U.M. Enterprises',accent='#C9651B',deep='#4A2410',tint='#FDF4E6',pack='utrosan-pack.jpg',
   chips=['1 Litre','Complementary feed'],
-  benefits=[('f058','Helps expel the afterbirth (jer) on time after calving','بچے کی پیدائش کے بعد جیر بروقت نکالنے میں مددگار'),('f21e','Uterine tonic','بچہ دانی کا ٹانک'),('f043','Helps maintain milk yield','دودھ کی پیداوار برقرار رکھنے میں مددگار'),('f3ed','Helps maintain immunity and resistance','قوتِ مدافعت برقرار رکھنے میں مددگار'),('f4d8','Helps maintain reproductive performance','گابھن ہونے کی صلاحیت برقرار رکھنے میں مددگار')]),
+  benefits=[('f058','Helps expel the afterbirth (jer) on time after calving','بچے کی پیدائش کے بعد جیر بروقت نکالنے میں مددگار'),('f21e','Uterine tonic','بچہ دانی کا ٹانک'),('f043','Helps maintain milk yield','دودھ کی پیداوار برقرار رکھنے میں مددگار'),('f3ed','Helps maintain immunity and resistance','قوتِ مدافعت برقرار رکھنے میں مددگار'),('f4d8','Helps maintain reproductive performance','گابھن ہونے کی صلاحیت برقرار رکھنے میں مددگار')],
+  # Dose from the back label (owner's photo, Dec 2026). The label names no species for the
+  # first two lines; "Small animal" is the third. Given with feed, by mouth.
+  dose_note=('With feed, by mouth. Shake well.','چارے کے ساتھ منہ سے دیں، پہلے خوب ہلائیں'),
+  doses=[('Afterbirth (jer)','جیر نکالنے کے لیے','450','ml','Then 450 ml after 6 hours','پھر 6 گھنٹے بعد دوبارہ 450 ملی لیٹر'),
+         ('Bring into heat early','جلد ہیٹ میں لانے کے لیے','150','ml','Daily, 6–12 days, from day 54 after calving','بیانے کے 54 دن بعد، روزانہ 6 سے 12 دن'),
+         ('Small animals','چھوٹے جانور','75','ml','Daily, 6 days','روزانہ 6 دن')],
+  store=('Keep tightly closed in a cool, dry place. Or as directed by your vet.','ٹھنڈی سوکھی جگہ پر بند کر کے رکھیں۔')),
 }
 CSS='''
 @font-face{font-family:Arch;src:url(Archivo-Variable.ttf);font-weight:100 900;font-stretch:62% 125%}
