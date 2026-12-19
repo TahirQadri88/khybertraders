@@ -361,9 +361,45 @@ const ktReduceMotion = () => !!(window.matchMedia && window.matchMedia('(prefers
 #kt-toasts .kt-toast{position:static;left:auto;right:auto;bottom:auto;margin:0;width:100%}
 @media(max-width:767px){#kt-toasts{bottom:120px}}
 .kt-cart-row.kt-collapse{overflow:hidden;opacity:0;transition:height .22s ease,padding .22s ease,margin .22s ease,opacity .16s ease}
-@media (prefers-reduced-motion: reduce){.kt-skel i,.kt-check,.kt-roll>span,#kt-home-catalogue.kt-fresh .kt-card{animation:none!important}.kt-check{stroke-dashoffset:0}.kt-cart-row.kt-collapse{transition:none}}`;
+#kt-category-strip{position:relative;z-index:0}
+#kt-category-strip .kt-cat{position:relative;background:transparent!important;border-color:#131313}
+#kt-category-strip .kt-cat::before{content:'';position:absolute;inset:-1px;border-radius:999px;background:#131313;z-index:-1}
+#kt-category-strip .kt-cat>span{position:relative;z-index:2}
+#kt-category-strip .kt-cat.active{border-color:#FFF200}
+.kt-glide{position:absolute;left:0;top:0;z-index:1;border-radius:999px;background:#FFF200;pointer-events:none;opacity:0;transition:transform .26s cubic-bezier(.3,.7,.2,1),width .26s cubic-bezier(.3,.7,.2,1)}
+.kt-glide.kt-glide-now{transition:none}
+.kt-check-lg{width:34px;height:34px;margin:0;stroke-width:2.6}
+@media (prefers-reduced-motion: reduce){.kt-glide{transition:none}.kt-skel i,.kt-check,.kt-roll>span,#kt-home-catalogue.kt-fresh .kt-card{animation:none!important}.kt-check{stroke-dashoffset:0}.kt-cart-row.kt-collapse{transition:none}}`;
     (document.head || document.documentElement).appendChild(s);
 })();
+// Tap pill glide: one highlight pill slides to the chosen option.
+function ktGlide(box, activeSel, instant) {
+    const g = box && box.querySelector(':scope > .kt-glide');
+    const a = box && box.querySelector(activeSel);
+    if (!g) return;
+    if (!a || !a.offsetWidth) { if (!a) g.style.opacity = '0'; return; }   // not laid out yet
+    box.classList.add('kt-glide-ready');
+    if (instant || ktReduceMotion()) g.classList.add('kt-glide-now');
+    g.style.opacity = '1';
+    g.style.width = a.offsetWidth + 'px';
+    g.style.height = a.offsetHeight + 'px';
+    g.style.transform = 'translate(' + a.offsetLeft + 'px,' + a.offsetTop + 'px)';
+    box._ktGlidePos = { x: a.offsetLeft, y: a.offsetTop, w: a.offsetWidth, h: a.offsetHeight };
+    if (instant || ktReduceMotion()) { void g.offsetWidth; g.classList.remove('kt-glide-now'); }
+}
+window.ktGlide = ktGlide;
+// After a list of options is rebuilt, start the pill where it was, then glide.
+function ktGlideFromLast(box, activeSel) {
+    const g = box && box.querySelector(':scope > .kt-glide'), last = box && box._ktGlidePos;
+    if (!g || !last || ktReduceMotion()) { ktGlide(box, activeSel, true); return; }
+    g.classList.add('kt-glide-now');
+    Object.assign(g.style, { opacity: '1', width: last.w + 'px', height: last.h + 'px', transform: 'translate(' + last.x + 'px,' + last.y + 'px)' });
+    box.classList.add('kt-glide-ready');
+    void g.offsetWidth;
+    g.classList.remove('kt-glide-now');
+    requestAnimationFrame(() => ktGlide(box, activeSel));
+}
+window.addEventListener('resize', () => { const s = document.getElementById('kt-category-strip'); if (s) ktGlide(s, '.kt-cat.active', true); });
 function ktSkeleton(n) {
     const card = '<div class="kt-skel"><i class="im"></i><i class="l1"></i><i class="l2"></i><i class="l3"></i></div>';
     return '<div class="kt-grid" aria-hidden="true">' + card.repeat(n || 6) + '</div><span class="kt-sr" role="status">Loading products…</span>';
@@ -710,7 +746,7 @@ function checkoutViaWhatsApp() {
     const foot = body && body.nextElementSibling;
     if (foot) foot.remove();
     if (body) body.innerHTML = `<div class="max-w-lg mx-auto px-4 py-10 text-center">
-        <div class="w-16 h-16 mx-auto rounded-full bg-[#FFF200] flex items-center justify-center text-3xl text-brand-dark"><i class="fas fa-check"></i></div>
+        <div class="w-16 h-16 mx-auto rounded-full bg-[#FFF200] flex items-center justify-center text-brand-dark"><svg class="kt-check kt-check-lg" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg></div>
         <h2 class="kt-co-h mt-5" style="font-size:30px">Your order is ready in WhatsApp</h2>
         <p class="text-base text-gray-700 mt-2">Press <strong>Send</strong> in WhatsApp to place it. We will confirm the delivery and payment there.</p>
         <p class="kt-ur mt-3" lang="ur" dir="rtl" style="font-size:20px;line-height:1.9;color:#302E29">واٹس ایپ میں بھیجیں کا بٹن دبا کر آرڈر بھیج دیں</p>
@@ -830,10 +866,10 @@ updateCartBadge();
 `;document.head.appendChild(s);}
   function ensureControls(){const search=document.getElementById('product-search');if(!search)return;if(!search.dataset.ktBound){search.dataset.ktBound='1';search.removeAttribute('oninput');search.setAttribute('aria-label','Search wholesale products');search.addEventListener('input',()=>{state.query=search.value.trim().toLowerCase();render();});}const source=document.getElementById('tiles-container');if(!document.getElementById('kt-catalogue-wrap')){const wrap=document.createElement('div');wrap.id='kt-catalogue-wrap';wrap.innerHTML='<div id="kt-catalogue-controls"><div style="display:flex;align-items:center;justify-content:space-between;gap:8px"><span style="font:700 12px Manrope,sans-serif;text-transform:uppercase;letter-spacing:.12em;color:#4b5563;padding:2px 0 3px">Browse categories</span><button type="button" id="kt-share-category" class="kt-share-cat" hidden>Share category</button></div></div><div id="kt-category-nav"><button type="button" class="kt-cat-arrow" id="kt-cat-prev" aria-label="Previous categories">‹</button><div id="kt-category-strip" role="tablist" aria-label="Product categories"></div><button type="button" class="kt-cat-arrow" id="kt-cat-next" aria-label="Next categories">›</button></div><div id="kt-cold-chain-note"><i class="fas fa-snowflake" aria-hidden="true"></i><span>Cold Chain Items — not delivered outside Karachi due to cold storage maintenance requirements.</span></div><div id="kt-home-catalogue" aria-label="Wholesale product catalogue"></div>';search.closest('.mb-4')?.insertAdjacentElement('afterend',wrap);}if(source)source.classList.add('kt-source-hidden');const oldHeading=document.querySelector('#products h2');if(oldHeading)oldHeading.textContent='Wholesale Catalogue';const oldEyebrow=oldHeading?.previousElementSibling;if(oldEyebrow)oldEyebrow.textContent='Products';if(!document.getElementById('kt-order-bar')){const bar=document.createElement('div');bar.id='kt-order-bar';bar.innerHTML='<div><strong id="kt-order-products">0 products</strong><span> · </span><span id="kt-order-units">0 units</span></div><button type="button" class="kt-review">Review order →</button>';document.body.appendChild(bar);bar.querySelector('.kt-review').addEventListener('click',()=>openCart());}}
   function currentActiveCat(){return state.category!=='All'?state.category:(state.activeSection||'All');}
-  function refreshActivePill(){const activeCat=currentActiveCat();const strip=document.getElementById('kt-category-strip');if(!strip)return;strip.querySelectorAll('.kt-cat').forEach(b=>{const isActive=b.dataset.cat.toLowerCase()===activeCat.toLowerCase();if(b.classList.contains('active')!==isActive){b.classList.toggle('active',isActive);if(isActive)b.scrollIntoView({behavior:'smooth',inline:'center',block:'nearest'});}});const coldNote=document.getElementById('kt-cold-chain-note');if(coldNote)coldNote.classList.toggle('show',activeCat.toLowerCase()==='vaccines');}
+  function refreshActivePill(){const activeCat=currentActiveCat();const strip=document.getElementById('kt-category-strip');if(!strip)return;requestAnimationFrame(()=>ktGlide(strip,'.kt-cat.active'));strip.querySelectorAll('.kt-cat').forEach(b=>{const isActive=b.dataset.cat.toLowerCase()===activeCat.toLowerCase();if(b.classList.contains('active')!==isActive){b.classList.toggle('active',isActive);if(isActive)b.scrollIntoView({behavior:'smooth',inline:'center',block:'nearest'});}});const coldNote=document.getElementById('kt-cold-chain-note');if(coldNote)coldNote.classList.toggle('show',activeCat.toLowerCase()==='vaccines');}
   function computeActiveSection(){if(state.category!=='All'){if(state.activeSection!==null){state.activeSection=null;}refreshActivePill();return;}const root=document.getElementById('kt-home-catalogue');if(!root)return;const dividers=[...root.querySelectorAll('.kt-cat-divider')];if(!dividers.length)return;const nav=document.getElementById('kt-category-nav');const offset=(nav?nav.getBoundingClientRect().bottom:0)+6;let current='All';for(const d of dividers){if(d.getBoundingClientRect().top<=offset)current=d.dataset.cat;else break;}if(current!==state.activeSection){state.activeSection=current;refreshActivePill();}}
   function syncStickyOffset(){const nav=document.querySelector('nav.sticky');const catNav=document.getElementById('kt-category-nav');if(!catNav)return;catNav.style.top=(nav?Math.ceil(nav.getBoundingClientRect().height):0)+'px';}
-  function categories(ps){const list=[...new Set(ps.map(cat))].sort((a,b)=>a.localeCompare(b));const strip=document.getElementById('kt-category-strip');if(!strip)return;const activeCat=currentActiveCat();strip.innerHTML=['All',...list].map(c=>`<button type="button" class="kt-cat ${activeCat.toLowerCase()===c.toLowerCase()?'active':''}" data-cat="${esc(c)}">${esc(catTitle(c))}</button>`).join('');strip.querySelectorAll('.kt-cat').forEach(b=>b.addEventListener('click',()=>{state.category=b.dataset.cat;state.activeSection=b.dataset.cat==='All'?'All':null;render();}));const shareBtn=document.getElementById('kt-share-category');if(shareBtn){if(state.category==='All'){shareBtn.hidden=true;}else{shareBtn.hidden=false;shareBtn.textContent='Share "'+catTitle(state.category)+'"';shareBtn.dataset.cat=state.category;}if(!shareBtn.dataset.bound){shareBtn.dataset.bound='1';shareBtn.addEventListener('click',(ev)=>{if(typeof shareCategory==='function'&&shareBtn.dataset.cat)shareCategory(ev,shareBtn.dataset.cat);});}}const coldNote=document.getElementById('kt-cold-chain-note');if(coldNote)coldNote.classList.toggle('show',activeCat.toLowerCase()==='vaccines');const prev=document.getElementById('kt-cat-prev'),next=document.getElementById('kt-cat-next');const sync=()=>{const overflow=strip.scrollWidth>strip.clientWidth+2;if(prev)prev.hidden=!overflow;if(next)next.hidden=!overflow;if(overflow){if(prev)prev.disabled=strip.scrollLeft<=2;if(next)next.disabled=strip.scrollLeft+strip.clientWidth>=strip.scrollWidth-2;}};if(prev&&!prev.dataset.bound){prev.dataset.bound='1';prev.addEventListener('click',()=>strip.scrollBy({left:-Math.max(180,strip.clientWidth*.65),behavior:'smooth'}));}if(next&&!next.dataset.bound){next.dataset.bound='1';next.addEventListener('click',()=>strip.scrollBy({left:Math.max(180,strip.clientWidth*.65),behavior:'smooth'}));}if(!strip.dataset.arrowBound){strip.dataset.arrowBound='1';strip.addEventListener('scroll',sync,{passive:true});window.addEventListener('resize',sync);}requestAnimationFrame(sync);}
+  function categories(ps){const list=[...new Set(ps.map(cat))].sort((a,b)=>a.localeCompare(b));const strip=document.getElementById('kt-category-strip');if(!strip)return;const activeCat=currentActiveCat();strip.innerHTML=['All',...list].map(c=>`<button type="button" class="kt-cat ${activeCat.toLowerCase()===c.toLowerCase()?'active':''}" data-cat="${esc(c)}"><span>${esc(catTitle(c))}</span></button>`).join('')+'<span class="kt-glide" aria-hidden="true"></span>';ktGlideFromLast(strip,'.kt-cat.active');strip.querySelectorAll('.kt-cat').forEach(b=>b.addEventListener('click',()=>{state.category=b.dataset.cat;state.activeSection=b.dataset.cat==='All'?'All':null;render();}));const shareBtn=document.getElementById('kt-share-category');if(shareBtn){if(state.category==='All'){shareBtn.hidden=true;}else{shareBtn.hidden=false;shareBtn.textContent='Share "'+catTitle(state.category)+'"';shareBtn.dataset.cat=state.category;}if(!shareBtn.dataset.bound){shareBtn.dataset.bound='1';shareBtn.addEventListener('click',(ev)=>{if(typeof shareCategory==='function'&&shareBtn.dataset.cat)shareCategory(ev,shareBtn.dataset.cat);});}}const coldNote=document.getElementById('kt-cold-chain-note');if(coldNote)coldNote.classList.toggle('show',activeCat.toLowerCase()==='vaccines');const prev=document.getElementById('kt-cat-prev'),next=document.getElementById('kt-cat-next');const sync=()=>{const overflow=strip.scrollWidth>strip.clientWidth+2;if(prev)prev.hidden=!overflow;if(next)next.hidden=!overflow;if(overflow){if(prev)prev.disabled=strip.scrollLeft<=2;if(next)next.disabled=strip.scrollLeft+strip.clientWidth>=strip.scrollWidth-2;}};if(prev&&!prev.dataset.bound){prev.dataset.bound='1';prev.addEventListener('click',()=>strip.scrollBy({left:-Math.max(180,strip.clientWidth*.65),behavior:'smooth'}));}if(next&&!next.dataset.bound){next.dataset.bound='1';next.addEventListener('click',()=>strip.scrollBy({left:Math.max(180,strip.clientWidth*.65),behavior:'smooth'}));}if(!strip.dataset.arrowBound){strip.dataset.arrowBound='1';strip.addEventListener('scroll',sync,{passive:true});window.addEventListener('resize',sync);}requestAnimationFrame(sync);}
   // Farmers search the way they speak: Roman Urdu ("keeray ki dawai") or Urdu
   // ("ٹیکہ"). Each group maps those words to the catalogue categories that
   // answer them; the typed text is still matched against names as before.
