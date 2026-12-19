@@ -34,5 +34,25 @@
    "https://animalhealth.pk/images/products/growvite-plus-benefits.jpg",
    "https://animalhealth.pk/images/products/growvite-plus-dose.jpg"
   ]
+ },
+ "lsd-turkey": {
+  "update": true,
+  "match": "LSD (lumpy skin disease) Vaccine 10 dose Turkey",
+  "desc": "*LSD-NDoll (Turkey): Lumpy Skin Disease vaccine for cows*\n20 ml vial, 10 doses.\n\n*Dose:* 2 ml per cow, once a year.\nUse within 2 hours of mixing.\n\nCold chain: keep in the fridge at 2 to 8 °C, never in the freezer, away from sunlight. Vaccines are supplied in Karachi only. Vaccinate on your vet's advice.\n\nگائے کے لیے لمپی سکن (ایل ایس ڈی) کی ویکسین، 10 ڈوز۔\nہر گائے کو 2 ملی لیٹر، سال میں ایک بار۔\nملانے کے 2 گھنٹے میں لگائیں۔\nفریج میں 2 سے 8 ڈگری پر رکھیں، فریزر میں نہیں، دھوپ سے بچائیں۔ ویکسین صرف کراچی میں دستیاب۔ ویکسین ڈاکٹر کے مشورے سے لگوائیں۔"
+ },
+ "lsd-russia": {
+  "update": true,
+  "match": "LSD (lumpy skin disease) Vaccine 50 dose Russia",
+  "desc": "*LSD vaccine (Russia): Lumpy Skin Disease vaccine for cows*\n50 ml vial, 50 doses.\n\nCold chain: keep in the fridge at 2 to 8 °C, never in the freezer, away from sunlight. Vaccines are supplied in Karachi only. Vaccinate on your vet's advice.\n\nگائے کے لیے لمپی سکن (ایل ایس ڈی) کی ویکسین، روس، 50 ڈوز۔\nفریج میں 2 سے 8 ڈگری پر رکھیں، فریزر میں نہیں، دھوپ سے بچائیں۔ ویکسین صرف کراچی میں دستیاب۔ ویکسین ڈاکٹر کے مشورے سے لگوائیں۔"
+ },
+ "ivomec-50": {
+  "update": true,
+  "match": "IVOMEC (Merial/Boehringer, Brazil) 50 ML",
+  "desc": "*IVOMEC injection (Merial / Boehringer Ingelheim, Brazil)*\nIvermectin 1%, 50 ml bottle.\n\nآئیوومیک انجیکشن، برازیل۔\nآئیورمیکٹن 1٪، 50 ملی لیٹر کی بوتل۔"
+ },
+ "ivomec-500": {
+  "update": true,
+  "match": "IVOMEC (Merial/Boehringer, Brazil) 500 ML",
+  "desc": "*IVOMEC injection (Merial / Boehringer Ingelheim, Brazil)*\nIvermectin 1%, 500 ml bottle.\n\nآئیوومیک انجیکشن، برازیل۔\nآئیورمیکٹن 1٪، 500 ملی لیٹر کی بوتل۔"
  }
 }

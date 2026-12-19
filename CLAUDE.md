@@ -110,6 +110,12 @@ The owner adds products on his phone, where long forms are hard. So for a new pr
 5. After he saves, check Firestore over REST (the product count goes up, and the name is found),
    run `sync_products.yml`, and send the live `/s/<slug>.html` link.
 
+The same link can suggest new text for an existing product: an entry with `"update": true`,
+`"match": "<exact product name>"` and `"desc"` opens that product for editing with the new
+description filled in. Nothing changes until he taps Save. Use it for any change to product or
+medical text, which he must approve first. The keys in use are `lsd-turkey`, `lsd-russia`,
+`ivomec-50` and `ivomec-500`.
+
 If the owner says he saved but Firestore has nothing, the save failed on his phone.
 - He uses the Brave browser, whose Shields can stall Firestore writes. `admin.html` now forces
   long polling and shows a red message after 20 s.

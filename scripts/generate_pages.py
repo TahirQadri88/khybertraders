@@ -683,7 +683,7 @@ CATEGORY_INTROS = {
     "calcium & vitamin supplements": "Calcium and multivitamin supplements for cows, buffaloes, sheep, goats and poultry.",
     "liver tonic / growth promoter / digestive support": "Tonics formulated to support liver function, digestion, and overall growth in cattle as part of routine herd health management.",
     "protocol of artificial insemination (ai)": "A reference guide to artificial insemination protocols for cattle breeding programmes, including Ov-Synch scheduling, for farm and veterinary use.",
-    "steel needles and reusable injectors for vet use": "Durable steel needles and reusable injectors for veterinary use on farms, available in multiple gauges and volumes for routine injections.",
+    "steel needles and reusable injectors for vet use": "Royal Caina original steel needles in 16G, 17G and 18G, 3/4 inch, for intramuscular injection (144 needles per gross), and durable reusable injectors in 3, 5, 10, 20, 30 and 50 ml, for vets and farms.",
     "toxin binders": "Feed additives formulated to bind mycotoxins that can occur in contaminated feed, intended to support animal health and feed safety as part of a herd nutrition programme.",
     "vaccine chart and dosage schedule": "A reference chart summarizing common cattle vaccination timing and dosage schedules, intended as a general guide for farm and veterinary planning.",
     "vaccines": "Vaccines for common cattle and small-ruminant diseases including FMD (Foot & Mouth Disease), LSD (Lumpy Skin Disease), PPR, HS/Pasteurella, and clostridial diseases, sourced from manufacturers in Russia, Turkey, and Spain.",
