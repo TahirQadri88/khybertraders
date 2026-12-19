@@ -881,6 +881,7 @@ updateCartBadge();
     [['khurak','khoraak','wanda','wanda','vanda','mineral','vitamin','premix','خوراک','ونڈا','منرل','وٹامن'],['feed premix & minerals mixture']],
     [['doodh','dudh','mota','motapa','fattening','wazan','qurbani','دودھ','موٹا','وزن','قربانی'],['butter milk for fattening cattle','feed premix & minerals mixture']],
     [['calcium','kalsium','kelsium','calsium','milk fever','doodh bukhar','multivitamin','multi vitamin','vitamin','growvite','کیلشیم','ملک فیور','جیر','دودھ','ملٹی وٹامن','وٹامن'],['calcium & vitamin supplements']],
+    [['jer','jair','afterbirth','placenta','utrosan','جیر','بیانے'],['calving & fertility care']],
     [['jigar','hazma','hazmay','bhook','liver','tonic','جگر','ہاضمہ','بھوک'],['liver tonic / growth promoter / digestive support']],
     [['afara','aphara','pait dard','gripe','اپھارہ','پیٹ'],['gripe water','liver tonic / growth promoter / digestive support']],
     [['nipple','nipal','feeder','bachra','bachray','bachhra','نپل','فیڈر','بچھڑا','بچھڑے'],['feeders and nipples']],

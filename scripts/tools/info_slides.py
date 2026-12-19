@@ -7,6 +7,7 @@ AnimalHealth.PK and both phones.
 Slide 3 DOSE: one card per animal (English + Urdu name, dose in big numbers),
 then how to give and storage, English left / Urdu right.
 Every line must come from the label or the owner. Add a product to P below.
+A product with no 'doses' gets no dose slide (no dose until it is read off the label).
 
 Usage:
   python3 scripts/tools/info_slides.py OUTDIR     # writes HTML + assets
@@ -36,6 +37,10 @@ P={
   dose_note=('Shake well before use','استعمال سے پہلے اچھی طرح ہلائیں'),
   doses=[('Large animals','بڑے جانور','40–60','ml'),('Small animals','چھوٹے جانور','15–30','ml'),('Ruminants','جگالی کرنے والے جانور','1 ml','per 6–8 kg body weight'),('Poultry','مرغیاں','1 ml','per 4 litres of drinking water')],
   store=('Store below 25 °C, away from light. For veterinary use only.','خشک اور ٹھنڈی جگہ پر رکھیں، دھوپ سے بچائیں۔')),
+ # Benefits from the owner's two posters (Dec 2026). Label dose not readable yet, so no dose slide.
+ 'utrosan':dict(name='UTROSAN',sub='Liquid · U.M. Enterprises',accent='#C9651B',deep='#4A2410',tint='#FDF4E6',pack='utrosan-pack.jpg',
+  chips=['1 Litre','Complementary feed'],
+  benefits=[('f058','Helps expel the afterbirth (jer) on time after calving','بچے کی پیدائش کے بعد جیر بروقت نکالنے میں مددگار'),('f21e','Uterine tonic','بچہ دانی کا ٹانک'),('f043','Helps maintain milk yield','دودھ کی پیداوار برقرار رکھنے میں مددگار'),('f3ed','Helps maintain immunity and resistance','قوتِ مدافعت برقرار رکھنے میں مددگار'),('f4d8','Helps maintain reproductive performance','گابھن ہونے کی صلاحیت برقرار رکھنے میں مددگار')]),
 }
 CSS='''
 @font-face{font-family:Arch;src:url(Archivo-Variable.ttf);font-weight:100 900;font-stretch:62% 125%}
@@ -108,4 +113,5 @@ def dose(p):
 <div class="st"><div class="en">{html.escape(p["store"][0])}</div><div class="ur">{p["store"][1]}</div></div></div>'''
     return page(p,body,extra)
 for k,p in P.items():
-    open(f'{D}/{k}-benefits.html','w').write(benefits(p)); open(f'{D}/{k}-dose.html','w').write(dose(p))
+    open(f'{D}/{k}-benefits.html','w').write(benefits(p))
+    if p.get('doses'): open(f'{D}/{k}-dose.html','w').write(dose(p))

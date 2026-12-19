@@ -57,6 +57,7 @@ TITLE_FIXTURES = [
     "anti-lice shampoo for cattle",
     "butter milk for fattening cattle",
     "calcium & vitamin supplements",
+    "calving & fertility care",
     "dewromer drenches",
     "drench guns and drencher syringes",
     "ear tags for cattle & goats",

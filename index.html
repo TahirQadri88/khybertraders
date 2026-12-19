@@ -741,7 +741,8 @@
             ['calsol-d-1-litre-vetsol', 'packs/calsol-d-1-litre-vetsol.jpg'],
             ['growvite-plus-univet-ireland', 'packs/growvite-plus-univet-ireland.jpg'],
             ['heptasef-liver-tonic-1-and-5-litre', 'packs/heptasef-liver-tonic-1-and-5-litre.jpg'],
-            ['buttery-milk-powder-cmr-26-28-milk-fat-with-34-protein', 'packs/buttery-milk-powder-cmr-26-28-milk-fat-with-34-protein.jpg']
+            ['buttery-milk-powder-cmr-26-28-milk-fat-with-34-protein', 'packs/buttery-milk-powder-cmr-26-28-milk-fat-with-34-protein.jpg'],
+            ['utrosan-liquid-1-litre', 'packs/utrosan-liquid-1-litre.jpg']
         ].map(([slug, file]) => [slug, `https://animalhealth.pk/images/${file}`]));
         const withPackPhoto = (slug, imgs) => PACK_PHOTOS[slug] ? [PACK_PHOTOS[slug], ...imgs.filter(u => u !== PACK_PHOTOS[slug])] : imgs;
 
@@ -818,6 +819,7 @@
             'feed premix & minerals mixture': 'fa-wheat-awn',
             'gripe water': 'fa-prescription-bottle-medical',
             'calcium & vitamin supplements': 'fa-bottle-droplet',
+            'calving & fertility care': 'fa-heart-pulse',
             'ivomec & other skin inj.': 'fa-syringe',
             'liver tonic / growth promoter / digestive support': 'fa-flask',
             'protocol of artificial insemination (ai)': 'fa-dna',

@@ -560,7 +560,7 @@ ICON_CODEPOINTS = {
     "wheat-awn": "e2cd", "prescription-bottle-medical": "f486", "dna": "f471",
     "filter": "f0b0", "calendar-days": "f073", "shield-virus": "e06c", "syringe": "f48e",
     "flask": "f0c3", "clipboard-list": "f46d", "box-open": "f49e", "glass-water": "e4f4",
-    "screwdriver-wrench": "f7d9", "toolbox": "f552", "globe": "f0ac",
+    "screwdriver-wrench": "f7d9", "toolbox": "f552", "globe": "f0ac", "heart-pulse": "f21e",
 }
 # GOLD is the dominant field (matches the homepage tile cards), DARK is the
 # icon circle / heading / border, MUTED is the de-emphasized subtitle line.
@@ -681,6 +681,7 @@ CATEGORY_INTROS = {
     "gripe water": "A supportive product for digestive discomfort in young calves, goats, and fattening cattle, mixed with water and dosed according to animal size.",
     "ivomec & other skin inj.": "Injectable ivermectin-based products used for the control of internal and external parasites in cattle, buffalo, sheep, and goats, sourced from established manufacturers.",
     "calcium & vitamin supplements": "Calcium and multivitamin supplements for cows, buffaloes, sheep, goats and poultry.",
+    "calving & fertility care": "Products for cows and buffaloes around calving and for fertility.",
     "liver tonic / growth promoter / digestive support": "Tonics formulated to support liver function, digestion, and overall growth in cattle as part of routine herd health management.",
     "protocol of artificial insemination (ai)": "A reference guide to artificial insemination protocols for cattle breeding programmes, including Ov-Synch scheduling, for farm and veterinary use.",
     "steel needles and reusable injectors for vet use": "Royal Caina original steel needles in 16G, 17G and 18G, 3/4 inch, for intramuscular injection (144 needles per gross), and durable reusable injectors in 3, 5, 10, 20, 30 and 50 ml, for vets and farms.",
