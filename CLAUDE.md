@@ -85,6 +85,8 @@ Every new product gets three images, uploaded by the owner in the admin panel
      site shows it first.
 2. **Benefits slide** and 3. **Dose slide** (secondary only): `scripts/tools/info_slides.py`.
    Urdu and English on separate lines, every fact from the label or the owner.
+   The pack picture on the benefits slide carries the same faint diagonal KHYBER TRADERS ·
+   animalhealth.pk mark (owner, Dec 2026), so a cropped-out bottle still shows the name.
 
 How to make the clean pack photo:
 - Prefer the owner's own studio shot on white.

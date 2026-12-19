@@ -80,6 +80,11 @@ FOOT='<div class="foot"><div>AnimalHealth.PK</div><span>0335 2999006 · 0310-299
 def page(p,body,extra=''):
     return f'''<!doctype html><html><head><meta charset="utf-8"><style>{CSS}{extra}</style></head><body style="--a:{p["accent"]};--d:{p["deep"]};--t:{p["tint"]}">{head(p)}{body}{FOOT}
 <script>const h=document.getElementById('pn');let s=80;while(h.getBoundingClientRect().left<430&&s>40){{s-=2;h.style.fontSize=s+'px'}}</script></body></html>'''
+# Faint diagonal mark over the pack picture (owner, Dec 2026): a cropped-out bottle still
+# carries KHYBER TRADERS · animalhealth.pk, as on the main photo.
+WM_UNIT='KHYBER TRADERS<i>·</i>animalhealth.pk<i>·</i>'
+WM_LINES=''.join(f'<p style="margin-left:{(n%2)*-120}px">{WM_UNIT*4}</p>' for n in range(16))
+
 def benefits(p):
     rows=''.join(f'''<div class="row"><div class="ic">&#x{c};</div><div class="tx"><div class="ur">{u}</div><div class="en">{html.escape(e)}</div></div></div>''' for c,e,u in p['benefits'])
     chips=''.join(f'<div class="chip">{html.escape(c)}</div>' for c in p['chips'])
@@ -87,11 +92,15 @@ def benefits(p):
 .row{display:flex;align-items:center;gap:18px;background:var(--t);border-radius:14px;padding:10px 18px}
 .tx{flex:1;text-align:right}.tx .ur{font-size:30px;line-height:1.75;color:#131313}.tx .en{font:600 18px Man;color:#4B5563;margin-top:-4px}
 .pk{position:absolute;right:28px;top:300px;width:330px;height:540px;object-fit:contain}
+.pkwm{position:absolute;right:28px;top:300px;width:330px;height:540px;overflow:hidden;pointer-events:none}
+.pkwm>div{position:absolute;left:-60%;top:-40%;width:220%;height:180%;transform:rotate(-30deg);display:flex;flex-direction:column;justify-content:space-between}
+.pkwm p{white-space:nowrap;color:rgba(90,90,90,.20);font:800 17px Arch;font-stretch:78%;letter-spacing:.02em}
+.pkwm p i{font:400 15px Man;font-style:normal;margin:0 6px}
 .chips{position:absolute;right:40px;top:840px;width:300px;display:none}
 .chip{font:700 17px Man;background:#fff;border:2px solid var(--a);color:var(--a);border-radius:999px;padding:6px 12px;margin-top:8px;text-align:center}
 .cbar{position:absolute;left:40px;right:40px;top:852px;display:flex;gap:12px}
 .cbar .chip{flex:1;margin:0}'''
-    body=f'<div class="ttl"><h2>BENEFITS</h2><div class="ur">اہم فوائد</div></div><div class="list">{rows}</div><img class="pk" src="{p["pack"]}"><div class="cbar">{chips}</div>'
+    body=f'<div class="ttl"><h2>BENEFITS</h2><div class="ur">اہم فوائد</div></div><div class="list">{rows}</div><img class="pk" src="{p["pack"]}"><div class="pkwm" aria-hidden="true"><div>{WM_LINES}</div></div><div class="cbar">{chips}</div>'
     return page(p,body,extra)
 def dose(p):
     n=len(p['doses']); cols=2 if n in (2,4) else 3
