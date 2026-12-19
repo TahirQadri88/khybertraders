@@ -107,6 +107,24 @@
             z-index: 9999; padding: 10px 20px; border-radius: 4px; font-size: 13px;
             font-weight: 600; transition: opacity 0.4s;
         }
+        /* ── Motion (Dec 2026): button to progress, hold to confirm, drag lift ── */
+        #drop-zone { position: relative; overflow: hidden; }
+        #drop-zone.kt-busy { pointer-events: none; border-style: solid; border-color: #131313; }
+        #drop-zone.kt-busy > *:not(.kt-busy-label) { visibility: hidden; }
+        #drop-zone .kt-busy-label { display: none; }
+        #drop-zone.kt-busy .kt-busy-label { display: flex; position: absolute; inset: 0; z-index: 1; align-items: center; justify-content: center; font: 700 14px Manrope, sans-serif; color: #131313; }
+        #drop-zone.kt-busy::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: var(--kt-pct, 0%); background: #FFF200; transition: width .2s ease; }
+        .kt-hold { position: relative; overflow: hidden; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; touch-action: manipulation; background: #FEF3F2 !important; color: #B42318 !important; border: 1px solid #B42318 !important; }
+        .kt-hold .kt-hold-fill { position: absolute; inset: 0; background: rgba(180,35,24,.28); transform: scaleX(0); transform-origin: left; transition: transform .2s ease; }
+        .kt-hold.holding .kt-hold-fill { transform: scaleX(1); transition: transform 1s linear; }
+        .kt-hold .kt-hold-label { position: relative; }
+        .kt-drag { cursor: grab; touch-action: none; color: #9CA3AF; padding: 4px 6px; display: flex; align-items: center; }
+        .kt-lifted { position: relative; z-index: 5; background: #fff !important; box-shadow: 0 10px 24px rgba(0,0,0,.18); cursor: grabbing; }
+        @media (prefers-reduced-motion: reduce) {
+            #drop-zone.kt-busy::before, .kt-hold .kt-hold-fill, .kt-hold.holding .kt-hold-fill { transition: none; }
+            .kt-hold .kt-hold-fill { display: none; }
+            .kt-lifted { box-shadow: 0 0 0 2px #131313; }
+        }
     </style>
 </head>
 <body class="bg-gray-100 min-h-screen text-gray-800">
@@ -243,7 +261,7 @@
                 </select>
             </div>
             <div>
-                <p class="text-[10px] text-gray-400 mb-2">Use arrows to arrange the display order of products in this category.</p>
+                <p class="text-[10px] text-gray-400 mb-2">Drag the grip, or use the arrows, to set the display order in this category.</p>
                 <div id="ro-product-list" class="space-y-1 max-h-72 overflow-y-auto"></div>
             </div>
         </div>
@@ -450,11 +468,12 @@
 <div id="delete-modal" class="hidden fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-4">
     <div class="bg-white max-w-sm w-full p-6 shadow-xl">
         <h3 class="font-bold text-brand-dark mb-2">Delete product?</h3>
-        <p id="delete-msg" class="text-sm text-gray-500 mb-5"></p>
+        <p id="delete-msg" class="text-sm text-gray-500 mb-2"></p>
+        <p id="hold-hint" class="text-xs text-gray-500 mb-5">Press and hold the red button for 1 second to delete.</p>
         <div class="flex gap-3">
-            <button id="confirm-delete-btn" onclick="confirmDelete()"
-                class="flex-1 bg-red-500 text-white font-bold py-2.5 text-xs uppercase hover:bg-red-600 transition">
-                Delete
+            <button id="confirm-delete-btn" type="button" aria-describedby="hold-hint"
+                class="kt-hold flex-1 font-bold py-2.5 text-xs uppercase">
+                <span class="kt-hold-fill" aria-hidden="true"></span><span class="kt-hold-label">Hold to delete</span>
             </button>
             <button onclick="document.getElementById('delete-modal').classList.add('hidden')"
                 class="flex-1 border border-gray-200 text-gray-500 py-2.5 text-xs font-bold uppercase hover:bg-gray-50 transition">
@@ -586,13 +605,56 @@ function renderReorderList() {
     const list = document.getElementById('ro-product-list');
     if (!reorderProducts.length) { list.innerHTML = '<p class="text-[10px] text-gray-400 italic">No products in this category.</p>'; return; }
     list.innerHTML = reorderProducts.map((p, i) => `
-        <div class="flex items-center gap-2 bg-gray-50 border border-gray-100 px-3 py-2">
+        <div class="flex items-center gap-2 bg-gray-50 border border-gray-100 px-3 py-2" data-i="${i}">
+            <span class="kt-drag" title="Drag to move" aria-hidden="true"><i class="fas fa-grip-vertical"></i></span>
             <span class="text-[10px] text-gray-400 w-4 flex-shrink-0">${i}</span>
             <span class="flex-1 text-xs text-gray-700 truncate">${p.name}</span>
             <button type="button" onclick="moveReorderItem(${i}, -1)" class="text-gray-400 hover:text-brand-maroon w-6 h-6 flex items-center justify-center transition ${i === 0 ? 'opacity-20 pointer-events-none' : ''}"><i class="fas fa-chevron-up text-[10px]"></i></button>
             <button type="button" onclick="moveReorderItem(${i}, 1)" class="text-gray-400 hover:text-brand-maroon w-6 h-6 flex items-center justify-center transition ${i === reorderProducts.length - 1 ? 'opacity-20 pointer-events-none' : ''}"><i class="fas fa-chevron-down text-[10px]"></i></button>
         </div>`).join('');
 }
+
+// Drag lift: hold the grip and drag; the row lifts with a shadow and the
+// others make room. The arrows still work too.
+let roDrag = null;
+function roPointerDown(e) {
+    const h = e.target.closest('.kt-drag');
+    if (!h) return;
+    const row = h.closest('[data-i]');
+    e.preventDefault();
+    row.setPointerCapture && row.setPointerCapture(e.pointerId);
+    roDrag = { row, id: e.pointerId, lastY: e.clientY, off: 0 };
+    row.classList.add('kt-lifted');
+}
+function roPointerMove(e) {
+    if (!roDrag || e.pointerId !== roDrag.id) return;
+    const row = roDrag.row;
+    roDrag.off += e.clientY - roDrag.lastY; roDrag.lastY = e.clientY;
+    const lift = window.matchMedia('(prefers-reduced-motion: reduce)').matches ? '' : ' scale(1.02)';
+    const place = () => { row.style.transform = `translateY(${roDrag.off}px)` + lift; };
+    place();
+    const r = row.getBoundingClientRect(), mid = r.top + r.height / 2;
+    const next = row.nextElementSibling, prev = row.previousElementSibling;
+    let moved = null;
+    if (next && mid > next.getBoundingClientRect().top + next.offsetHeight / 2) moved = () => row.parentNode.insertBefore(next, row);
+    else if (prev && mid < prev.getBoundingClientRect().top + prev.offsetHeight / 2) moved = () => row.parentNode.insertBefore(row, prev);
+    if (moved) { const before = row.getBoundingClientRect().top; moved(); roDrag.off -= row.getBoundingClientRect().top - before; place(); }
+}
+function roPointerUp(e) {
+    if (!roDrag || e.pointerId !== roDrag.id) return;
+    const row = roDrag.row; roDrag = null;
+    row.classList.remove('kt-lifted'); row.style.transform = '';
+    const order = [...row.parentNode.querySelectorAll('[data-i]')].map(el => +el.dataset.i);
+    reorderProducts = order.map(i => reorderProducts[i]);
+    renderReorderList();
+}
+(function wireReorderDrag() {
+    const list = document.getElementById('ro-product-list');
+    if (!list) return;
+    list.addEventListener('pointerdown', roPointerDown);
+    list.addEventListener('pointermove', roPointerMove);
+    ['pointerup', 'pointercancel'].forEach(ev => list.addEventListener(ev, roPointerUp));
+})();
 
 function moveReorderItem(idx, dir) {
     const ni = idx + dir;
@@ -1034,34 +1096,43 @@ function handleDrop(e) {
     const files = [...e.dataTransfer.files].filter(f => f.type.startsWith('image/'));
     if (files.length) handleFileSelect(files);
 }
+// Upload one photo at a time, so they keep the order they were picked in
+// (main photo, benefits, dose), and show real progress inside the drop zone.
+let uploadQueue = Promise.resolve();
 function handleFileSelect(files) {
-    [...files].forEach(uploadImage);
+    const list = [...files];
+    list.forEach((f, i) => { uploadQueue = uploadQueue.then(() => uploadImage(f, i + 1, list.length)); });
+    const inp = document.getElementById('file-input'); if (inp) inp.value = '';
+}
+function setUploadProgress(pct, label) {
+    const zone = document.getElementById('drop-zone');
+    if (!zone) return;
+    let lab = zone.querySelector('.kt-busy-label');
+    if (!lab) { lab = document.createElement('div'); lab.className = 'kt-busy-label'; lab.setAttribute('role', 'status'); zone.appendChild(lab); }
+    zone.classList.toggle('kt-busy', pct !== null);
+    zone.style.setProperty('--kt-pct', (pct || 0) + '%');
+    lab.textContent = label || '';
 }
 
-async function uploadImage(file) {
+async function uploadImage(file, n = 1, total = 1) {
     const blob = await compressImage(file, 800);
-
-    const prog = document.getElementById('upload-progress');
-    const bar  = document.getElementById('progress-bar');
-    const txt  = document.getElementById('progress-text');
-    prog.classList.remove('hidden');
-    bar.style.width = '60%';
-    txt.textContent = `Uploading ${file.name}…`;
-
+    const label = p => `Uploading photo ${n} of ${total} · ${p}%`;
+    setUploadProgress(0, label(0));
     try {
         const formData = new FormData();
         formData.append('file', blob, file.name);
         formData.append('upload_preset', CLOUDINARY_PRESET);
         formData.append('folder', 'khybertraders/products');
-
-        const res  = await fetch(`https://api.cloudinary.com/v1_1/${CLOUDINARY_CLOUD}/image/upload`, {
-            method: 'POST',
-            body: formData
+        const data = await new Promise((resolve, reject) => {
+            const xhr = new XMLHttpRequest();
+            xhr.open('POST', `https://api.cloudinary.com/v1_1/${CLOUDINARY_CLOUD}/image/upload`);
+            xhr.upload.onprogress = e => { if (e.lengthComputable) { const p = Math.round(e.loaded / e.total * 95); setUploadProgress(p, label(p)); } };
+            xhr.onload = () => { try { resolve(JSON.parse(xhr.responseText)); } catch (e) { reject(new Error('unexpected reply from the image server')); } };
+            xhr.onerror = () => reject(new Error('network error'));
+            xhr.send(formData);
         });
-        const data = await res.json();
-
         if (data.secure_url) {
-            bar.style.width = '100%';
+            setUploadProgress(100, `Photo ${n} of ${total} uploaded`);
             currentImages.push(data.secure_url);
             renderImagePreviews();
             showToast('Image uploaded ✓', 'green');
@@ -1071,8 +1142,7 @@ async function uploadImage(file) {
     } catch (err) {
         showToast('Upload failed: ' + err.message, 'red');
     } finally {
-        prog.classList.add('hidden');
-        bar.style.width = '0%';
+        if (n === total) setTimeout(() => setUploadProgress(null), 500);
     }
 }
 
@@ -1272,7 +1342,40 @@ function askDelete(id, name) {
     pendingDeleteId = id;
     document.getElementById('delete-msg').textContent = `"${name}" will be permanently deleted. This cannot be undone.`;
     document.getElementById('delete-modal').classList.remove('hidden');
+    holdReset();
 }
+
+// Hold to confirm: deleting needs a 1-second press, so a stray tap on a phone can't do it.
+let holdTimer = null;
+function holdReset() {
+    clearTimeout(holdTimer); holdTimer = null;
+    const b = document.getElementById('confirm-delete-btn');
+    if (!b) return;
+    b.classList.remove('holding');
+    b.querySelector('.kt-hold-label').textContent = 'Hold to delete';
+}
+function holdStart(e) {
+    if (holdTimer) return;
+    if (e && e.cancelable) e.preventDefault();
+    const b = document.getElementById('confirm-delete-btn');
+    b.classList.add('holding');
+    b.querySelector('.kt-hold-label').textContent = 'Keep holding…';
+    holdTimer = setTimeout(() => {
+        holdTimer = null;
+        b.querySelector('.kt-hold-label').textContent = 'Deleting…';
+        confirmDelete();
+    }, 1000);
+}
+function holdCancel() { if (holdTimer) holdReset(); }
+(function wireHold() {
+    const b = document.getElementById('confirm-delete-btn');
+    if (!b) return;
+    b.addEventListener('pointerdown', e => { b.setPointerCapture && b.setPointerCapture(e.pointerId); holdStart(e); });
+    ['pointerup', 'pointercancel', 'pointerleave'].forEach(ev => b.addEventListener(ev, holdCancel));
+    b.addEventListener('contextmenu', e => e.preventDefault());
+    b.addEventListener('keydown', e => { if ((e.key === 'Enter' || e.key === ' ') && !e.repeat) holdStart(e); });
+    b.addEventListener('keyup', e => { if (e.key === 'Enter' || e.key === ' ') holdCancel(); });
+})();
 
 async function confirmDelete() {
     if (!pendingDeleteId) return;

@@ -274,6 +274,14 @@
         .kt-lang button { flex: 1; min-height: 40px; border: 1px solid #131313; border-radius: 999px; background: #fff; color: #131313; font: 700 15px/1 'Manrope', sans-serif; }
         .kt-lang button .kt-ur { font-size: 19px; line-height: 1; }
         .kt-lang button.on { background: #131313; color: #FFF200; }
+        /* Tap pill glide: the black pill slides between English and اردو (see ktGlide in cart.js). */
+        .kt-lang { position: relative; z-index: 0; }
+        .kt-lang button { position: relative; background: transparent; transition: color .26s ease; }
+        .kt-lang button::before { content: ''; position: absolute; inset: -1px; border-radius: 999px; background: #fff; z-index: -1; }
+        .kt-lang button.on { background: transparent; }
+        .kt-lang button > span { position: relative; z-index: 2; }
+        .kt-lang .kt-glide { background: #131313; }
+        .kt-lang:not(.kt-glide-ready) button.on::before { background: #131313; }  /* until the glide is placed */
         .kt-fkb { display: block; height: 34px; width: auto; margin-left: auto; }
         @media (min-width: 640px) { .kt-fkb { height: 40px; } }
         .kt-ur { font-family: 'KT Nastaliq', 'Noto Nastaliq Urdu', serif; font-weight: 400; }
@@ -911,8 +919,9 @@
                 return `
                 <div class="bg-white border border-[#E7E3D8] hover:border-brand-dark rounded-lg transition flex flex-col overflow-hidden" data-res="${idx}">
                     ${bilingual ? `<div class="kt-lang" role="group" aria-label="Chart language">
-                        <button type="button" class="on" aria-pressed="true" onclick="ktResLang(${idx},0)">English</button>
+                        <button type="button" class="on" aria-pressed="true" onclick="ktResLang(${idx},0)"><span>English</span></button>
                         <button type="button" aria-pressed="false" onclick="ktResLang(${idx},1)"><span class="kt-ur" lang="ur" dir="rtl">اردو</span></button>
+                        <span class="kt-glide" aria-hidden="true"></span>
                     </div>` : ''}
                     <div class="bg-[#F6F3EA] aspect-[3/4] flex items-center justify-center">
                         ${img ? `<img src="${cldOptimize(img,400)}" alt="${p.name.replace(/"/g,'&quot;')}" class="kt-res-img w-full h-full object-contain cursor-zoom-in" onclick="openLightbox(this.dataset.full)" data-full="${img}" loading="lazy">`
@@ -933,6 +942,7 @@
                 </div>`;
             }).join('');
             retriggerFade(container);
+            container.querySelectorAll('.kt-lang').forEach(l => { if (window.ktGlide) window.ktGlide(l, 'button.on', true); });
         }
         // Switch a bilingual chart card between English (0) and Urdu (1).
         window.ktResLang = function (idx, lang) {
@@ -945,7 +955,10 @@
             if (im) { im.src = cldOptimize(url, 400); im.dataset.full = url; }
             const dl = card.querySelector('.kt-res-dl');
             if (dl) dl.href = url.replace(/\.jpg$/, '.pdf');
+            const langBox = card.querySelector('.kt-lang');
+            if (window.ktGlide && langBox && !langBox.classList.contains('kt-glide-ready')) window.ktGlide(langBox, 'button.on', true);
             card.querySelectorAll('.kt-lang button').forEach((b, i) => { b.classList.toggle('on', i === lang); b.setAttribute('aria-pressed', String(i === lang)); });
+            if (window.ktGlide) window.ktGlide(langBox, 'button.on');
         };
 
         window.openCategoryModal = (category, specificItemName = null) => {

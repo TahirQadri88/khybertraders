@@ -121,18 +121,28 @@ If the owner says he saved but Firestore has nothing, the save failed on his pho
 AI tools do not add small craft details unless they are asked for by name. The owner asked for
 this vocabulary to be used.
 
-**On the site** (`assets/cart.js`, "Motion" block): ask for these names and keep them.
-- **Skeleton handoff:** grey card outlines while products load, then the cards fade in.
-- **Checkmark draw:** on "Add", the tick draws itself next to "Added".
-- **Number odometer:** the order-bar counts roll to the new number.
-- **Toast stack:** at most three messages, newest at the bottom.
-- **Delete collapse:** a removed cart row shrinks away.
+**On the site:** ask for these names and keep them.
+- Homepage (`assets/cart.js`, "Motion" block):
+  - **Skeleton handoff:** grey card outlines while products load, then the cards fade in.
+  - **Checkmark draw:** on "Add", the tick draws itself next to "Added"; the tick on the "Your
+    order is ready in WhatsApp" screen draws itself too.
+  - **Number odometer:** the order-bar counts roll to the new number.
+  - **Toast stack:** at most three messages, newest at the bottom.
+  - **Delete collapse:** a removed cart row shrinks away.
+  - **Tap pill glide:** the yellow pill slides between category chips, and the black pill
+    between English and اردو on chart cards (`ktGlide`, `ktGlideFromLast` for lists that are
+    rebuilt). A fallback keeps the chosen chart button black until the pill is placed.
+- Admin (`admin.html`, "Motion" CSS):
+  - **Button to progress:** the photo drop zone fills yellow with "Uploading photo 1 of 3 · 45%",
+    using real XHR progress. Photos upload one at a time, so they keep the order picked (main,
+    benefits, dose). Before, parallel uploads could reorder them.
+  - **Hold to confirm:** "Delete product" needs a 1-second press (pointer and keyboard). A short
+    tap does nothing.
+  - **Drag lift:** a grip on each Reorder row. The row lifts with a shadow and the others make
+    room. The arrows still work.
 
-**Proposed next, not built yet:**
-- **Tap pill glide:** category chips and the chart English/اردو switch.
-- **Button to progress:** "Send order on WhatsApp" and the admin photo upload.
-- **Hold to confirm:** admin "Delete product".
-- **Drag lift:** admin "Reorder".
+The WhatsApp send button disappears the moment it is pressed, so it gets no progress bar; the
+confirmation tick draws itself instead.
 
 **Judged not useful here** (decoration, or desktop-mouse only; most visitors are on phones):
 dark mode wipe, text decode, avatar fan-out, carousel depth, magnetic button, velocity tilt,
