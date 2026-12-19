@@ -35,6 +35,23 @@
    "https://animalhealth.pk/images/products/growvite-plus-dose.jpg"
   ]
  },
+ "utrosan": {
+  "category": "calving & fertility care",
+  "name": "Utrosan Liquid 1 Litre",
+  "desc": "*Utrosan Liquid, 1 Litre*\nComplementary feed for cows and buffaloes. By U.M. Enterprises (Animal Nutrition, Health & Diagnostics).\n\n• Helps expel the afterbirth (jer) on time after calving\n• Aid as uterine tonic\n• Helps to maintain milk yield\n• Helps to maintain immunity & resistance\n• Helps to maintain reproductive performance\n\nAsk us on WhatsApp for the dose.\n\nگائے بھینس میں بچے کی پیدائش کے بعد جیر کو بروقت نکالنے کیلئے مؤثر دوا۔\nبچہ دانی کا ٹانک۔\nدودھ کی پیداوار برقرار رکھنے میں مددگار۔\nقوتِ مدافعت برقرار رکھنے میں مددگار۔\nگابھن ہونے کی صلاحیت برقرار رکھنے میں مددگار۔",
+  "packSizes": [
+   {
+    "size": "1 Litre",
+    "price": "Rs 2000"
+   }
+  ],
+  "inStock": true,
+  "minQty": 1,
+  "images": [
+   "https://animalhealth.pk/images/packs/utrosan-liquid-1-litre.jpg",
+   "https://animalhealth.pk/images/products/utrosan-benefits.jpg"
+  ]
+ },
  "lsd-turkey": {
   "update": true,
   "match": "LSD (lumpy skin disease) Vaccine 10 dose Turkey",
@@ -54,5 +71,15 @@
   "update": true,
   "match": "IVOMEC (Merial/Boehringer, Brazil) 500 ML",
   "desc": "*IVOMEC injection (Merial / Boehringer Ingelheim, Brazil)*\nIvermectin 1%, 500 ml bottle.\n\nآئیوومیک انجیکشن، برازیل۔\nآئیورمیکٹن 1٪، 500 ملی لیٹر کی بوتل۔"
+ },
+ "utrosan-label": {
+  "update": true,
+  "match": "Utrosan Liquid 1 Litre",
+  "images": [
+   "https://animalhealth.pk/images/packs/utrosan-liquid-1-litre.jpg",
+   "https://animalhealth.pk/images/products/utrosan-benefits.jpg",
+   "https://animalhealth.pk/images/products/utrosan-dose.jpg"
+  ],
+  "desc": "*Utrosan Liquid, 1 Litre*\nHerbal tonic for cows and buffaloes that helps the uterus contract and the retained placenta (jer) come out easily. Complementary feed, marketed by U.M. Enterprises (Animal Nutrition, Health & Diagnostics).\n\n*Indications & benefits (from the label):*\n• Timely expulsion of the retained placenta and cleansing of the uterus after calving\n• Good reproductive health; helps ovulation\n• Guards against pyometra, endometritis, repeat breeding and post-calving complications\n• Lowers the risk of fatty liver after calving by supporting post-calving metabolism\n• Antioxidant, anti-stress and anti-inflammatory support for the reproductive tract\n• Immune support; boosts lactation, aids milk letdown, maintains milk fat, protein and total solids\n• In heifers: stimulates reproductive hormones, helps early puberty and lowers first-service age\n• Boosts the body's defences and guards against infection and inflammation after calving\n\n*Dose (by mouth, with feed):*\nRetained placenta (jer): 450 ml, then 450 ml again after 6 hours\nTo bring into heat early: from 54 days after calving, 150 ml a day for 6 to 12 days\nSmall animals: 75 ml a day for 6 days\nOr as directed by your vet.\n\n*Each 5 ml contains:* Citrullus colocynthis 250 mg, Aristolochia indica 250 mg, Asparagus racemosus 40 mg, Terminalia bellerica 20 mg, Terminalia chebula 20 mg, Azadirachta indica 15 mg, Withania somnifera 40 mg, Cedrus deodara 150 mg, Glycyrrhiza glabra extract 15 mg.\n\nShake well before use. Keep tightly closed in a cool, dry place, away from children. For veterinary use only; not for human use.\n\nگائے بھینس میں بچے کی پیدائش کے بعد جیر کو بروقت نکالنے کیلئے مؤثر دوا۔\nبچہ دانی کی صفائی، گابھن ہونے کی صلاحیت اور دودھ کی پیداوار میں مددگار۔\nخوراک (چارے کے ساتھ، منہ کے ذریعے):\nجیر کے لیے: 450 ملی لیٹر، پھر 6 گھنٹے بعد دوبارہ 450 ملی لیٹر۔\nجلد ہیٹ میں لانے کے لیے: بیانے کے 54 دن بعد سے، روزانہ 150 ملی لیٹر، 6 سے 12 دن۔\nچھوٹے جانور: روزانہ 75 ملی لیٹر، 6 دن۔\nاستعمال سے پہلے اچھی طرح ہلائیں۔ ٹھنڈی سوکھی جگہ پر بند کر کے رکھیں۔"
  }
 }

@@ -7,6 +7,7 @@ AnimalHealth.PK and both phones.
 Slide 3 DOSE: one card per animal (English + Urdu name, dose in big numbers),
 then how to give and storage, English left / Urdu right.
 Every line must come from the label or the owner. Add a product to P below.
+A product with no 'doses' gets no dose slide (no dose until it is read off the label).
 
 Usage:
   python3 scripts/tools/info_slides.py OUTDIR     # writes HTML + assets
@@ -36,6 +37,17 @@ P={
   dose_note=('Shake well before use','استعمال سے پہلے اچھی طرح ہلائیں'),
   doses=[('Large animals','بڑے جانور','40–60','ml'),('Small animals','چھوٹے جانور','15–30','ml'),('Ruminants','جگالی کرنے والے جانور','1 ml','per 6–8 kg body weight'),('Poultry','مرغیاں','1 ml','per 4 litres of drinking water')],
   store=('Store below 25 °C, away from light. For veterinary use only.','خشک اور ٹھنڈی جگہ پر رکھیں، دھوپ سے بچائیں۔')),
+ # Benefits from the owner's two posters (Dec 2026). Label dose not readable yet, so no dose slide.
+ 'utrosan':dict(name='UTROSAN',sub='Liquid · U.M. Enterprises',accent='#C9651B',deep='#4A2410',tint='#FDF4E6',pack='utrosan-pack.jpg',
+  chips=['1 Litre','Complementary feed'],
+  benefits=[('f058','Helps expel the afterbirth (jer) on time after calving','بچے کی پیدائش کے بعد جیر بروقت نکالنے میں مددگار'),('f21e','Uterine tonic','بچہ دانی کا ٹانک'),('f043','Helps maintain milk yield','دودھ کی پیداوار برقرار رکھنے میں مددگار'),('f3ed','Helps maintain immunity and resistance','قوتِ مدافعت برقرار رکھنے میں مددگار'),('f4d8','Helps maintain reproductive performance','گابھن ہونے کی صلاحیت برقرار رکھنے میں مددگار')],
+  # Dose from the back label (owner's photo, Dec 2026). The label names no species for the
+  # first two lines; "Small animal" is the third. Given with feed, by mouth.
+  dose_note=('With feed, by mouth. Shake well.','چارے کے ساتھ منہ سے دیں، پہلے خوب ہلائیں'),
+  doses=[('Afterbirth (jer)','جیر نکالنے کے لیے','450','ml','Then 450 ml after 6 hours','پھر 6 گھنٹے بعد دوبارہ 450 ملی لیٹر'),
+         ('Bring into heat early','جلد ہیٹ میں لانے کے لیے','150','ml','Daily, 6–12 days, from day 54 after calving','بیانے کے 54 دن بعد، روزانہ 6 سے 12 دن'),
+         ('Small animals','چھوٹے جانور','75','ml','Daily, 6 days','روزانہ 6 دن')],
+  store=('Keep tightly closed in a cool, dry place. Or as directed by your vet.','ٹھنڈی سوکھی جگہ پر بند کر کے رکھیں۔')),
 }
 CSS='''
 @font-face{font-family:Arch;src:url(Archivo-Variable.ttf);font-weight:100 900;font-stretch:62% 125%}
@@ -68,6 +80,11 @@ FOOT='<div class="foot"><div>AnimalHealth.PK</div><span>0335 2999006 · 0310-299
 def page(p,body,extra=''):
     return f'''<!doctype html><html><head><meta charset="utf-8"><style>{CSS}{extra}</style></head><body style="--a:{p["accent"]};--d:{p["deep"]};--t:{p["tint"]}">{head(p)}{body}{FOOT}
 <script>const h=document.getElementById('pn');let s=80;while(h.getBoundingClientRect().left<430&&s>40){{s-=2;h.style.fontSize=s+'px'}}</script></body></html>'''
+# Faint diagonal mark over the pack picture (owner, Dec 2026): a cropped-out bottle still
+# carries KHYBER TRADERS · animalhealth.pk, as on the main photo.
+WM_UNIT='KHYBER TRADERS<i>·</i>animalhealth.pk<i>·</i>'
+WM_LINES=''.join(f'<p style="margin-left:{(n%2)*-120}px">{WM_UNIT*4}</p>' for n in range(16))
+
 def benefits(p):
     rows=''.join(f'''<div class="row"><div class="ic">&#x{c};</div><div class="tx"><div class="ur">{u}</div><div class="en">{html.escape(e)}</div></div></div>''' for c,e,u in p['benefits'])
     chips=''.join(f'<div class="chip">{html.escape(c)}</div>' for c in p['chips'])
@@ -75,11 +92,15 @@ def benefits(p):
 .row{display:flex;align-items:center;gap:18px;background:var(--t);border-radius:14px;padding:10px 18px}
 .tx{flex:1;text-align:right}.tx .ur{font-size:30px;line-height:1.75;color:#131313}.tx .en{font:600 18px Man;color:#4B5563;margin-top:-4px}
 .pk{position:absolute;right:28px;top:300px;width:330px;height:540px;object-fit:contain}
+.pkwm{position:absolute;right:28px;top:300px;width:330px;height:540px;overflow:hidden;pointer-events:none}
+.pkwm>div{position:absolute;left:-60%;top:-40%;width:220%;height:180%;transform:rotate(-30deg);display:flex;flex-direction:column;justify-content:space-between}
+.pkwm p{white-space:nowrap;color:rgba(90,90,90,.20);font:800 17px Arch;font-stretch:78%;letter-spacing:.02em}
+.pkwm p i{font:400 15px Man;font-style:normal;margin:0 6px}
 .chips{position:absolute;right:40px;top:840px;width:300px;display:none}
 .chip{font:700 17px Man;background:#fff;border:2px solid var(--a);color:var(--a);border-radius:999px;padding:6px 12px;margin-top:8px;text-align:center}
 .cbar{position:absolute;left:40px;right:40px;top:852px;display:flex;gap:12px}
 .cbar .chip{flex:1;margin:0}'''
-    body=f'<div class="ttl"><h2>BENEFITS</h2><div class="ur">اہم فوائد</div></div><div class="list">{rows}</div><img class="pk" src="{p["pack"]}"><div class="cbar">{chips}</div>'
+    body=f'<div class="ttl"><h2>BENEFITS</h2><div class="ur">اہم فوائد</div></div><div class="list">{rows}</div><img class="pk" src="{p["pack"]}"><div class="pkwm" aria-hidden="true"><div>{WM_LINES}</div></div><div class="cbar">{chips}</div>'
     return page(p,body,extra)
 def dose(p):
     n=len(p['doses']); cols=2 if n in (2,4) else 3
@@ -108,4 +129,5 @@ def dose(p):
 <div class="st"><div class="en">{html.escape(p["store"][0])}</div><div class="ur">{p["store"][1]}</div></div></div>'''
     return page(p,body,extra)
 for k,p in P.items():
-    open(f'{D}/{k}-benefits.html','w').write(benefits(p)); open(f'{D}/{k}-dose.html','w').write(dose(p))
+    open(f'{D}/{k}-benefits.html','w').write(benefits(p))
+    if p.get('doses'): open(f'{D}/{k}-dose.html','w').write(dose(p))

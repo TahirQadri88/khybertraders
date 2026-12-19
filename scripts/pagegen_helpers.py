@@ -91,6 +91,7 @@ ICON_OVERRIDES = {
     'feed premix & minerals mixture': 'wheat-awn',
     'gripe water': 'prescription-bottle-medical',
     'calcium & vitamin supplements': 'bottle-droplet',
+    'calving & fertility care': 'heart-pulse',
     'ivomec & other skin inj.': 'syringe',
     'liver tonic / growth promoter / digestive support': 'flask',
     'protocol of artificial insemination (ai)': 'dna',
@@ -142,6 +143,7 @@ PACK_PHOTOS = {
     'growvite-plus-univet-ireland': 'packs/growvite-plus-univet-ireland.jpg',
     'heptasef-liver-tonic-1-and-5-litre': 'packs/heptasef-liver-tonic-1-and-5-litre.jpg',
     'buttery-milk-powder-cmr-26-28-milk-fat-with-34-protein': 'packs/buttery-milk-powder-cmr-26-28-milk-fat-with-34-protein.jpg',
+    'utrosan-liquid-1-litre': 'packs/utrosan-liquid-1-litre.jpg',
 }
 
 CHARTS = {
@@ -194,6 +196,7 @@ CATEGORY_URDU = {
     'feeders and nipples': 'بچھڑوں کے فیڈر اور نپل',
     'gripe water': 'جانوروں کا گرائپ واٹر',
     'calcium & vitamin supplements': 'کیلشیم اور وٹامن',
+    'calving & fertility care': 'بیانے اور گابھن کی دیکھ بھال',
     'ivomec & other skin inj.': 'آئیوومیک اور دیگر انجیکشن',
     'liver tonic / growth promoter / digestive support': 'جگر کا ٹانک اور ہاضمے کی دوا',
     'steel needles and reusable injectors for vet use': 'جانوروں کی سوئیاں اور انجیکٹر',
@@ -231,6 +234,7 @@ CATEGORY_SEO_TITLE = {
     'butter milk for fattening cattle': 'Calf Milk Replacer (Buttery Milk) Price in Pakistan',
     'liver tonic / growth promoter / digestive support': 'Liver Tonic & Growth Promoter Price in Pakistan',
     'calcium & vitamin supplements': 'Calcium Supplement for Cows & Buffaloes Price in Pakistan',
+    'calving & fertility care': 'Calving & Fertility Care for Cows & Buffaloes Price in Pakistan',
 }
 # Added to a product's title when its name doesn't already contain it.
 CATEGORY_PRODUCT_WORD = {

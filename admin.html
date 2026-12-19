@@ -956,6 +956,7 @@ async function openDraftFromLink() {
             openDrawer(p.id);
             document.getElementById('drawer-title').textContent = 'Edit product (suggested text: check and save)';
             if (d.desc) document.getElementById('f-desc').value = d.desc;
+            if (Array.isArray(d.images) && d.images.length) { currentImages = [...d.images]; renderImagePreviews(); }
             return;
         }
         if (allProductsCache.some(p => getCleanSlug(p.name || '') === getCleanSlug(d.name))) {

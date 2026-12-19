@@ -85,6 +85,8 @@ Every new product gets three images, uploaded by the owner in the admin panel
      site shows it first.
 2. **Benefits slide** and 3. **Dose slide** (secondary only): `scripts/tools/info_slides.py`.
    Urdu and English on separate lines, every fact from the label or the owner.
+   The pack picture on the benefits slide carries the same faint diagonal KHYBER TRADERS ·
+   animalhealth.pk mark (owner, Dec 2026), so a cropped-out bottle still shows the name.
 
 How to make the clean pack photo:
 - Prefer the owner's own studio shot on white.
@@ -112,9 +114,9 @@ The owner adds products on his phone, where long forms are hard. So for a new pr
 
 The same link can suggest new text for an existing product: an entry with `"update": true`,
 `"match": "<exact product name>"` and `"desc"` opens that product for editing with the new
-description filled in. Nothing changes until he taps Save. Use it for any change to product or
-medical text, which he must approve first. The keys in use are `lsd-turkey`, `lsd-russia`,
-`ivomec-50` and `ivomec-500`.
+description (and `"images"`, if given) filled in. Nothing changes until he taps Save. Use it for
+any change to product or medical text, which he must approve first. The keys in use are
+`lsd-turkey`, `lsd-russia`, `ivomec-50`, `ivomec-500` and `utrosan-label`.
 
 If the owner says he saved but Firestore has nothing, the save failed on his phone.
 - He uses the Brave browser, whose Shields can stall Firestore writes. `admin.html` now forces
