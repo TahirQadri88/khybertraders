@@ -118,6 +118,10 @@
         .kt-hold .kt-hold-fill { position: absolute; inset: 0; background: rgba(180,35,24,.28); transform: scaleX(0); transform-origin: left; transition: transform .2s ease; }
         .kt-hold.holding .kt-hold-fill { transform: scaleX(1); transition: transform 1s linear; }
         .kt-hold .kt-hold-label { position: relative; }
+        .kt-login-input { font-size: 16px; }   /* 16px or more: iPhone doesn't zoom the page on focus */
+        .kt-login-check { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 24; stroke-dashoffset: 24; animation: ktLoginDraw .32s ease-out forwards; }
+        @keyframes ktLoginDraw { to { stroke-dashoffset: 0; } }
+        @media (prefers-reduced-motion: reduce) { .kt-login-check { animation: none; stroke-dashoffset: 0; } }
         .kt-drag { cursor: grab; touch-action: none; color: #9CA3AF; padding: 4px 6px; display: flex; align-items: center; }
         .kt-lifted { position: relative; z-index: 5; background: #fff !important; box-shadow: 0 10px 24px rgba(0,0,0,.18); cursor: grabbing; }
         @media (prefers-reduced-motion: reduce) {
@@ -139,23 +143,35 @@
                 <div class="text-xs text-brand-maroon uppercase tracking-widest font-bold">Admin panel</div>
             </div>
         </div>
-        <div id="login-error" class="hidden bg-red-50 border border-red-200 text-red-700 text-sm px-4 py-3 mb-4 rounded"></div>
+        <!-- A real form with autocomplete hints, so the phone's password manager
+             (iCloud Keychain, Brave, Google) offers to save and fill the login. -->
+        <form id="login-form" onsubmit="event.preventDefault(); doLogin();" novalidate>
+        <div id="login-error" role="alert" class="hidden bg-red-50 border border-red-200 text-red-700 text-sm px-4 py-3 mb-4 rounded"></div>
+        <div id="login-note" role="status" class="hidden bg-green-50 border border-green-200 text-green-800 text-sm px-4 py-3 mb-4 rounded"></div>
         <div class="mb-4">
-            <label class="block text-xs font-bold uppercase tracking-widest text-gray-500 mb-1">Email</label>
-            <input id="login-email" type="email" placeholder="admin@example.com"
-                class="w-full border border-gray-200 px-3 py-2.5 text-sm focus:outline-none focus:border-brand-maroon transition"
-                onkeydown="if(event.key==='Enter')doLogin()">
+            <label for="login-email" class="block text-xs font-bold uppercase tracking-widest text-gray-500 mb-1">Email</label>
+            <input id="login-email" name="email" type="email" placeholder="admin@example.com"
+                autocomplete="username" inputmode="email" autocapitalize="off" autocorrect="off" spellcheck="false" required
+                class="kt-login-input w-full border border-gray-200 px-3 py-2.5 focus:outline-none focus:border-brand-maroon transition">
         </div>
-        <div class="mb-6">
-            <label class="block text-xs font-bold uppercase tracking-widest text-gray-500 mb-1">Password</label>
-            <input id="login-pass" type="password" placeholder="••••••••"
-                class="w-full border border-gray-200 px-3 py-2.5 text-sm focus:outline-none focus:border-brand-maroon transition"
-                onkeydown="if(event.key==='Enter')doLogin()">
+        <div class="mb-2">
+            <label for="login-pass" class="block text-xs font-bold uppercase tracking-widest text-gray-500 mb-1">Password</label>
+            <div class="relative">
+                <input id="login-pass" name="password" type="password" placeholder="••••••••"
+                    autocomplete="current-password" autocapitalize="off" autocorrect="off" spellcheck="false" required
+                    class="kt-login-input w-full border border-gray-200 pl-3 pr-12 py-2.5 focus:outline-none focus:border-brand-maroon transition">
+                <button type="button" id="login-eye" onclick="toggleLoginPass()" aria-label="Show password" aria-pressed="false"
+                    class="absolute right-0 top-0 h-full w-12 flex items-center justify-center text-gray-500"><i class="fas fa-eye"></i></button>
+            </div>
         </div>
-        <button onclick="doLogin()" id="login-btn"
-            class="w-full bg-brand-maroon text-white font-bold py-3 uppercase tracking-widest text-sm hover:bg-brand-gold hover:text-brand-dark transition">
+        <div class="mb-6 text-right">
+            <button type="button" onclick="resetLoginPass()" class="text-xs text-gray-600 underline underline-offset-4">Forgot password?</button>
+        </div>
+        <button type="submit" id="login-btn"
+            class="w-full bg-brand-maroon text-white font-bold py-3 uppercase tracking-widest text-sm hover:bg-brand-gold hover:text-brand-dark transition inline-flex items-center justify-center gap-2">
             Sign in
         </button>
+        </form>
     </div>
 </div>
 
@@ -538,19 +554,57 @@ auth.onAuthStateChanged(user => {
     }
 });
 
+// Plain-English messages instead of Firebase's codes.
+function loginErrorText(err) {
+    const code = (err && err.code) || '';
+    if (/invalid-credential|wrong-password|user-not-found|invalid-login/.test(code)) return 'Email or password is not correct. Check them and try again, or tap "Forgot password?".';
+    if (/invalid-email/.test(code)) return 'That email address doesn\'t look right.';
+    if (/too-many-requests/.test(code)) return 'Too many tries. Wait a few minutes, or tap "Forgot password?".';
+    if (/network-request-failed/.test(code)) return 'No connection to the server. Check the internet (or turn Brave Shields off for this site) and try again.';
+    if (/user-disabled/.test(code)) return 'This account is switched off.';
+    return 'Could not sign in: ' + ((err && err.message) || 'unknown error');
+}
+function loginMsg(kind, text) {
+    const e = document.getElementById('login-error'), n = document.getElementById('login-note');
+    e.classList.add('hidden'); n.classList.add('hidden');
+    if (!text) return;
+    const el = kind === 'ok' ? n : e;
+    el.textContent = text; el.classList.remove('hidden');
+}
+function toggleLoginPass() {
+    const inp = document.getElementById('login-pass'), eye = document.getElementById('login-eye');
+    const show = inp.type === 'password';
+    inp.type = show ? 'text' : 'password';
+    eye.setAttribute('aria-pressed', String(show));
+    eye.setAttribute('aria-label', show ? 'Hide password' : 'Show password');
+    eye.innerHTML = show ? '<i class="fas fa-eye-slash"></i>' : '<i class="fas fa-eye"></i>';
+    inp.focus();
+}
+async function resetLoginPass() {
+    const email = document.getElementById('login-email').value.trim();
+    if (!email) { loginMsg('err', 'Type your email above first, then tap "Forgot password?" again.'); document.getElementById('login-email').focus(); return; }
+    try {
+        await auth.sendPasswordResetEmail(email);
+        loginMsg('ok', 'A password-reset link has been sent to ' + email + '. Open it, set a new password, then sign in here.');
+    } catch (err) { loginMsg('err', loginErrorText(err)); }
+}
+// Remember the email on this phone, so only the password is needed next time.
+try { const last = localStorage.getItem('kt-admin-email'); if (last) { const e = document.getElementById('login-email'); if (e && !e.value) e.value = last; } } catch (e) {}
+
 async function doLogin() {
     const email = document.getElementById('login-email').value.trim();
     const pass  = document.getElementById('login-pass').value;
-    const errEl = document.getElementById('login-error');
     const btn   = document.getElementById('login-btn');
-    errEl.classList.add('hidden');
+    loginMsg();
+    if (!email || !pass) { loginMsg('err', !email ? 'Type your email.' : 'Type your password.'); document.getElementById(!email ? 'login-email' : 'login-pass').focus(); return; }
     btn.textContent = 'Signing in…';
     btn.disabled = true;
     try {
         await auth.signInWithEmailAndPassword(email, pass);
+        try { localStorage.setItem('kt-admin-email', email); } catch (e) {}
+        btn.innerHTML = '<svg class="kt-login-check" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg> Signed in';
     } catch (err) {
-        errEl.textContent = err.message;
-        errEl.classList.remove('hidden');
+        loginMsg('err', loginErrorText(err));
         btn.textContent = 'Sign in';
         btn.disabled = false;
     }

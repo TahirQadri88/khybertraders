@@ -149,6 +149,15 @@ this vocabulary to be used.
   - **Drag lift:** a grip on each Reorder row. The row lifts with a shadow and the others make
     room. The arrows still work.
 
+Admin login (Dec 2026, from a "soft login" reel; only the parts that help the owner on his phone):
+- a real `<form>` with `autocomplete="username"`/`"current-password"`, so the phone's password
+  manager saves and fills it;
+- inputs at 16px, so iPhone doesn't zoom;
+- a show/hide eye, and the email remembered on the phone (`kt-admin-email`);
+- "Forgot password?" (Firebase reset email);
+- plain-English errors, and a drawn tick on "Signed in".
+The reel's neumorphic grey look, step-by-step fields and fingerprint art were judged decoration.
+
 The WhatsApp send button disappears the moment it is pressed, so it gets no progress bar; the
 confirmation tick draws itself instead.
 
