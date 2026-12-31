@@ -140,6 +140,7 @@ PACK_PHOTOS = {
     'power-v-mix-5kg': 'packs/power-v-mix-5kg.jpg',
     'life-gripe-water-1-and-5-litre': 'packs/life-gripe-water-1-and-5-litre.jpg',
     'calsol-d-1-litre-vetsol': 'packs/calsol-d-1-litre-vetsol.jpg',
+    'alphacal-d-milk-booster-liquid': 'packs/alphacal-d-milk-booster-liquid.jpg',
     'growvite-plus-univet-ireland': 'packs/growvite-plus-univet-ireland.jpg',
     'heptasef-liver-tonic-1-and-5-litre': 'packs/heptasef-liver-tonic-1-and-5-litre.jpg',
     'buttery-milk-powder-cmr-26-28-milk-fat-with-34-protein': 'packs/buttery-milk-powder-cmr-26-28-milk-fat-with-34-protein.jpg',
@@ -250,6 +251,7 @@ CATEGORY_PRODUCT_WORD = {
 # Per-product word when the category word would be wrong for it.
 PRODUCT_WORD = {
     'calsol-d-1-litre-vetsol': 'Calcium Liquid',
+    'alphacal-d-milk-booster-liquid': 'Calcium',
     'growvite-plus-univet-ireland': 'Multivitamin',
 }
 
