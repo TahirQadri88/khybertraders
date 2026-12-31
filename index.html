@@ -1133,7 +1133,7 @@
                             class="kt-btn kt-btn-line kt-btn-block">
                         <i class="fas fa-share-nodes"></i> Share
                     </button>`
-                    : `${(product.minQty || 1) > 1 ? `<p class="kt-note">Minimum order: <strong>${product.minQty} units</strong></p>` : ''}
+                    : `${(window.ktMoqText && window.ktMoqText(product)) ? `<p class="kt-note"><strong>${window.ktMoqText(product).replace(/^Minimum/, 'Minimum order')}</strong></p>` : ((product.minQty || 1) > 1 ? `<p class="kt-note">Minimum order: <strong>${product.minQty} units</strong></p>` : '')}
                 <button onclick="window.addToCart('${product.name.replace(/'/g,"\\'")}', _pdpPackSize);"
                     class="kt-btn kt-btn-dark kt-btn-block">
                     <i class="fas fa-plus"></i> Add to order

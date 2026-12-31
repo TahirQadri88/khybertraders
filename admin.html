@@ -952,6 +952,9 @@ function renderPackSizes() {
             <input type="text" value="${esc(ps.price)}" placeholder="Price (e.g. 500)"
                 class="field flex-1 text-xs" style="padding:6px 8px"
                 oninput="currentPackSizes[${i}].price=this.value; this.closest('.ps-row').querySelector('.ps-hint').innerHTML=priceHint(this.value)">
+            <input type="number" min="1" inputmode="numeric" value="${ps.minQty ? esc(String(ps.minQty)) : ''}" placeholder="Min" title="Minimum order for this size (leave empty to use the product's minimum)"
+                aria-label="Minimum order for this size" class="field text-xs" style="padding:6px 8px;width:64px"
+                oninput="const v=parseInt(this.value,10); if (v>1) currentPackSizes[${i}].minQty=v; else delete currentPackSizes[${i}].minQty;">
             <button type="button" onclick="removePackSizeRow(${i})" aria-label="Remove this size"
                 class="text-red-400 hover:text-red-600 text-2xl leading-none w-9 h-9 flex-shrink-0">&times;</button>
         </div>
@@ -1011,6 +1014,7 @@ async function openDraftFromLink() {
             document.getElementById('drawer-title').textContent = 'Edit product (suggested text: check and save)';
             if (d.desc) document.getElementById('f-desc').value = d.desc;
             if (Array.isArray(d.images) && d.images.length) { currentImages = [...d.images]; renderImagePreviews(); }
+            if (Array.isArray(d.packSizes) && d.packSizes.length) { currentPackSizes = d.packSizes.map(ps => ({ ...ps })); renderPackSizes(); }
             return;
         }
         if (allProductsCache.some(p => getCleanSlug(p.name || '') === getCleanSlug(d.name))) {
@@ -1369,7 +1373,12 @@ async function saveProduct() {
         name,
         desc:         document.getElementById('f-desc').value.trim(),
         priceDisplay: document.getElementById('f-price').value.trim(),
-        packSizes:    currentPackSizes.filter(ps => ps.size && ps.size.trim()),
+        // Per-size minimum order (Dec 2026): kept only when above 1.
+        packSizes:    currentPackSizes.filter(ps => ps.size && ps.size.trim()).map(ps => {
+                          const o = { size: ps.size, price: ps.price };
+                          const m = parseInt(ps.minQty, 10); if (m > 1) o.minQty = m;
+                          return o;
+                      }),
         inStock:      document.getElementById('f-instock').value === 'true',
         isResource:   document.getElementById('f-isresource').value === 'true',
         sortOrder:    parseInt(document.getElementById('f-sort').value) || 0,

@@ -96,6 +96,7 @@ a { color: inherit; text-decoration: none; }
 .stock-out { display: inline-block; background: #fff; color: #B42318; border: 1px solid #B42318; border-radius: 999px; font-size: 14px; font-weight: 700; padding: 4px 12px; margin-bottom: 16px; }
 .product-img { width: 100%; max-width: 380px; display: block; background: #fff; border: 1px solid #E7E3D8; border-radius: 8px; margin-bottom: 10px; }
 #share-canvas { display: none; }
+.pmin { font-weight: 600; opacity: .8; }
 .charts { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; margin-bottom: 24px; }
 .chart figcaption { font-family: 'Archivo', sans-serif; font-weight: 700; font-size: 15px; margin-bottom: 8px; }
 .chart img { width: 100%; height: auto; display: block; border: 1px solid #E7E3D8; border-radius: 8px; margin-bottom: 10px; }
@@ -249,6 +250,14 @@ for r in rows:
     if not r.get('isResource'):
         rows_by_cat.setdefault(r['category'], []).append(r)
 
+def pack_min_html(ps):
+    """' · min 6' after a pack size that has its own minimum order (Dec 2026)."""
+    try:
+        m = int(ps.get('minQty') or 0)
+    except (TypeError, ValueError):
+        m = 0
+    return f'<small class="pmin"> · min {m}</small>' if m > 1 else ''
+
 def related_html(p):
     others = rotated_related(rows_by_cat.get(p['category'], []), p['name'])
     if not others:
@@ -389,12 +398,12 @@ for p in rows:
 
     if len(pack_sizes) > 1:
         price_html = '<div class="packs" id="pack-selector">' + ''.join(
-            f'<button type="button" class="pack-btn" data-idx="{i}" onclick="selectOrderPack({i})">{H.escape(ps.get("size",""))} — {H.escape(ps.get("price",""))}</button>'
+            f'<button type="button" class="pack-btn" data-idx="{i}" onclick="selectOrderPack({i})">{H.escape(ps.get("size",""))} — {H.escape(ps.get("price",""))}{pack_min_html(ps)}</button>'
             for i, ps in enumerate(pack_sizes)
         ) + '</div>'
     elif pack_sizes:
         price_html = '<div class="packs">' + ''.join(
-            f'<span>{H.escape(ps.get("size",""))} — {H.escape(ps.get("price",""))}</span>' for ps in pack_sizes
+            f'<span>{H.escape(ps.get("size",""))} — {H.escape(ps.get("price",""))}{pack_min_html(ps)}</span>' for ps in pack_sizes
         ) + '</div>'
     elif p['priceDisplay']:
         price_html = f'<div class="price">{H.escape(p["priceDisplay"])}</div>'

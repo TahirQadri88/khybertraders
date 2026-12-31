@@ -118,6 +118,12 @@ description (and `"images"`, if given) filled in. Nothing changes until he taps 
 any change to product or medical text, which he must approve first. The keys in use are
 `lsd-turkey`, `lsd-russia`, `ivomec-50`, `ivomec-500` and `utrosan-label`.
 
+Minimum order per size (Dec 2026): a pack size can carry its own `minQty`. Set it in the admin
+"Min" box next to each size's price; leave it empty to use the product's minimum. The cart
+(`ktPackMin`), homepage cards and detail page (`ktMoqText`: "Minimum: 1 Litre 6 · 5 Litre 2")
+and product pages (" · min 6" on the size button) follow it. Edit drafts can set `packSizes`
+(key `alphacal-moq`).
+
 If the owner says he saved but Firestore has nothing, the save failed on his phone.
 - He uses the Brave browser, whose Shields can stall Firestore writes. `admin.html` now forces
   long polling and shows a red message after 20 s.
