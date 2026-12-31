@@ -90,15 +90,16 @@
   "packSizes": [
    {
     "size": "1 Litre",
-    "price": ""
+    "price": "Rs 2200"
    },
    {
     "size": "5 Litre",
-    "price": ""
+    "price": "Rs 10500"
    }
   ],
   "images": [
    "https://animalhealth.pk/images/packs/alphacal-d-milk-booster-liquid.jpg",
+   "https://animalhealth.pk/images/products/alphacal-d-1-litre.jpg",
    "https://animalhealth.pk/images/products/alphacal-d-benefits.jpg",
    "https://animalhealth.pk/images/products/alphacal-d-dose.jpg"
   ],
