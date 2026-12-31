@@ -48,6 +48,13 @@ P={
          ('Bring into heat early','جلد ہیٹ میں لانے کے لیے','150','ml','Daily, 6–12 days, from day 54 after calving','بیانے کے 54 دن بعد، روزانہ 6 سے 12 دن'),
          ('Small animals','چھوٹے جانور','75','ml','Daily, 6 days','روزانہ 6 دن')],
   store=('Keep tightly closed in a cool, dry place. Or as directed by your vet.','ٹھنڈی سوکھی جگہ پر بند کر کے رکھیں۔')),
+ # Alphacal-D (U.M. Enterprises), from the 5 Ltr label photo (Dec 2026).
+ 'alphacal':dict(name='ALPHACAL-D',sub='Milk Booster · U.M. Enterprises',accent='#C2185B',deep='#4A0A24',tint='#FCEEF4',pack='alphacal-pack.jpg',
+  chips=['1 Litre · 5 Litre','Tricalcium phosphate + Vitamins A, D, B1, E'],
+  benefits=[('f3ed','Prevents milk fever','ملک فیور سے بچاؤ'),('e4c4','Rapidly available calcium and energy','فوری کیلشیم اور طاقت'),('f043','Increases milk yield and quality','دودھ کی پیداوار اور معیار میں اضافہ'),('f201','Supports growth and productivity','بہتر بڑھوتری اور پیداوار'),('f6c8','Supports muscle and bone development','ہڈیوں اور پٹھوں کی مضبوطی')],
+  dose_note=('By mouth, once a day. Shake well.','روزانہ ایک بار منہ سے دیں، پہلے خوب ہلائیں'),
+  doses=[('Cow · Buffalo · Horse','گائے، بھینس، گھوڑا','100','ml'),('Calf · Heifer · Foal','بچھڑا، بچھیا، بچھیرا','20','ml'),('Sheep · Goat','بھیڑ، بکری','10','ml')],
+  store=('Keep in a cool, dry place, away from sunlight. Do not exceed the dose without a vet.','ٹھنڈی سوکھی جگہ پر، دھوپ سے بچا کر رکھیں۔'))
 }
 CSS='''
 @font-face{font-family:Arch;src:url(Archivo-Variable.ttf);font-weight:100 900;font-stretch:62% 125%}
