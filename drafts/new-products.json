@@ -104,5 +104,21 @@
    "https://animalhealth.pk/images/products/alphacal-d-dose.jpg"
   ],
   "desc": "*Alphacal-D Milk Booster Liquid*\nTricalcium phosphate with vitamins A, D, B1 and E. Marketed by U.M. Enterprises (AlphaFacts Health Solutions). Available in 1 Litre and 5 Litre.\n\n*Benefits (from the label):*\n• Prevents milk fever\n• Rapidly available calcium and energy\n• Supports growth and productivity\n• Supports muscle and bone development\n• Supports milk yield and quality; increases milk production\n\n*Indications:* lack of vitamins, lack of immunity, poor appetite, weak digestive system.\n\n*Dose (by mouth, once a day):*\nCow, buffalo and horse: 100 ml\nCalf, heifer, foal and colt: 20 ml\nSheep and goat: 10 ml\nDo not exceed the dose without consulting a vet.\n\n*Each 100 ml contains:* Tricalcium phosphate 2466.5 mg, Vitamin A 13,000 IU, Vitamin D 400 IU, Vitamin B1 100 mg, Vitamin E 100 mg, Sodium chloride 1 mg.\n\nShake well before use. Keep in a cool, dry place, away from direct sunlight and away from children. For veterinary use only; not for human use.\n\nایلفا کال۔ڈی: دودھ بڑھانے کیلئے۔\nملک فیور سے بچاؤ، فوری کیلشیم اور طاقت، دودھ کی پیداوار اور معیار میں اضافہ۔\nخوراک (روزانہ ایک بار، منہ کے ذریعے):\nگائے، بھینس، گھوڑا: 100 ملی لیٹر\nبچھڑا، بچھیا، بچھیرا: 20 ملی لیٹر\nبھیڑ، بکری: 10 ملی لیٹر\nاستعمال سے پہلے اچھی طرح ہلائیں۔ ٹھنڈی سوکھی جگہ پر، دھوپ سے بچا کر رکھیں۔"
+ },
+ "alphacal-moq": {
+  "update": true,
+  "match": "Alphacal-D Milk Booster Liquid",
+  "packSizes": [
+   {
+    "size": "1 Litre",
+    "price": "Rs 2200",
+    "minQty": 6
+   },
+   {
+    "size": "5 Litre",
+    "price": "Rs 10500",
+    "minQty": 2
+   }
+  ]
  }
 }
